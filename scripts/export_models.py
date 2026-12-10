@@ -251,7 +251,17 @@ VORSCHAU = {
 
 # Blickwinkel der Vorschau (Grad ab vorne, positiv = von rechts); schmale, lange Modelle eher von der Seite
 VORSCHAU_AZ = {"fahrrad": 64, "taxi": 40, "kombi": 40, "bus": 48, "fahrrad_rad": 70, "pkw_rad": 60,
-               "bus_rad": 60}
+               "bus_rad": 60, "startzimmer": 14}
+# flacher Blick für Räume und Stände, in die man hineinsehen soll (Grad über dem Horizont)
+VORSCHAU_EL = {"startzimmer": 10}
+
+
+def _basis_id(name):
+    """Modell-id aus dem Namen einer Vorschau-Collection (auch Prüfbilder: _json_<id>, _m_m_<id>[_hinten])."""
+    for vor in ("_m_m_", "_json_"):
+        if name.startswith(vor):
+            name = name[len(vor):]
+    return name[:-7] if name.endswith("_hinten") else name
 
 
 def _hex_lin(h):
@@ -379,9 +389,9 @@ def vorschau_rendern(coll, pfad, st, alle, hinten=False, az=None, el=None):
     mitte = (mn + mx) / 2
     dreh = 180 if hinten else 0
     if az is None:
-        az = VORSCHAU_AZ.get(mid, 32)
+        az = VORSCHAU_AZ.get(_basis_id(mid), 32)
     if el is None:
-        el = 22 if (mx.z - mn.z) > 1.2 * max(mx.x - mn.x, mx.y - mn.y) else 30
+        el = VORSCHAU_EL.get(_basis_id(mid), 22 if (mx.z - mn.z) > 1.2 * max(mx.x - mn.x, mx.y - mn.y) else 30)
     d = _blick(az + dreh, el)
     rot = (-d).to_track_quat('-Z', 'Y')
     Rm = rot.to_matrix()

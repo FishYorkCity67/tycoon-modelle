@@ -18,6 +18,8 @@ import math
 
 from mathutils import Vector
 
+import bau
+
 V = Vector
 
 MIN_KANTE = 0.0008      # kürzere Kanten in Aufklebern werden zusammengelegt
@@ -602,6 +604,96 @@ def band_auf(m, fy, pfad, breite, mat, seite=-1, abstand=0.002, dicke=0.0):
             punkte.append((px, fy(px, pz) + seite * (abstand + dicke), pz))
     flaechen = [[2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(n - 1)]
     m.netz(punkte, _richten(punkte, flaechen, lambda i, mt: (0.0, seite, 0.0)), mat)
+
+
+# ------------------------------------------------------------------------------
+# Wände mit Öffnungen, Risse, Flecken
+# ------------------------------------------------------------------------------
+
+def wand(m, x0, x1, y0, y1, z0, z1, loecher, mat, oben=True, unten=False, links=True, rechts=True):
+    """Wand entlang X (Dicke y0…y1) von z0 bis z1 mit rechteckigen Öffnungen loecher = [(xa, xb, za, zb), …].
+    Zerlegt in Säulen und Stücke; verdeckte Flächen fallen weg, die Laibungen bleiben.
+    oben/unten/links/rechts: die Stirnflächen der ganzen Wand bauen."""
+    xs = sorted({x0, x1} | {x for l_ in loecher for x in (l_[0], l_[1]) if x0 < x < x1})
+    spalten = []
+    for xa, xb in zip(xs, xs[1:]):
+        fest = [(z0, z1)]
+        for l_ in loecher:
+            if l_[0] <= xa + 1e-9 and l_[1] >= xb - 1e-9:
+                neu = []
+                for fa, fb in fest:
+                    if l_[3] <= fa or l_[2] >= fb:
+                        neu.append((fa, fb))
+                        continue
+                    if l_[2] > fa:
+                        neu.append((fa, l_[2]))
+                    if l_[3] < fb:
+                        neu.append((l_[3], fb))
+                fest = neu
+        spalten.append((xa, xb, [f for f in fest if f[1] - f[0] > 1e-6]))
+
+    def deckt(stuecke, a, b):
+        return any(fa <= a + 1e-9 and fb >= b - 1e-9 for fa, fb in stuecke)
+    for i, (xa, xb, fest) in enumerate(spalten):
+        for fa, fb in fest:
+            ohne = []
+            if (i > 0 and deckt(spalten[i - 1][2], fa, fb)) or (i == 0 and not links):
+                ohne.append("-x")
+            if (i < len(spalten) - 1 and deckt(spalten[i + 1][2], fa, fb)) or (i == len(spalten) - 1 and not rechts):
+                ohne.append("+x")
+            if fa <= z0 + 1e-9 and not unten:
+                ohne.append("-z")
+            if fb >= z1 - 1e-9 and not oben:
+                ohne.append("+z")
+            m.quader((xa, y0, fa), (xb, y1, fb), mat, ohne=" ".join(ohne))
+
+
+def wand_y(m, y0, y1, x0, x1, z0, z1, loecher, mat, **kw):
+    """Wie wand, aber entlang Y (Dicke x0…x1); loecher = [(ya, yb, za, zb), …]. links = Ende bei y0."""
+    with m.trafo(bau.R(90, 'Z')):          # lokal x → global y, lokal y → global −x
+        wand(m, y0, y1, -x1, -x0, z0, z1, loecher, mat, **kw)
+
+
+def ebene(m, punkte_uv, mat, achse, wert, richtung):
+    """Vieleck in einer achsparallelen Ebene: punkte_uv = [(u, v), …] mit (u, v) = die beiden anderen Achsen in
+    der Reihenfolge x, y, z; richtung = +1/−1: zeigt zur positiven/negativen Achse."""
+    ax = "xyz".index(achse)
+    andere = [i for i in range(3) if i != ax]
+    pts = []
+    for u, v in punkte_uv:
+        p = [0.0, 0.0, 0.0]
+        p[ax], p[andere[0]], p[andere[1]] = wert, u, v
+        pts.append(tuple(p))
+    nrm = [0.0, 0.0, 0.0]
+    nrm[ax] = float(richtung)
+    if _ist_konvex(punkte_uv):
+        m.poly(pts, mat, nrm)
+    else:
+        for t in _ohren(punkte_uv):
+            ebene(m, t, mat, achse, wert, richtung)
+
+
+def riss(m, punkte_uv, breite, mat, achse, wert, richtung):
+    """Riss als Zickzack-Band (breite) in einer achsparallelen Ebene (siehe ebene)."""
+    n = len(punkte_uv)
+    for i in range(n - 1):
+        a, b = punkte_uv[i], punkte_uv[i + 1]
+        du, dv = b[0] - a[0], b[1] - a[1]
+        lg = math.hypot(du, dv) or 1.0
+        w = breite * (1.0 - 0.5 * i / max(n - 1, 1))
+        qu, qv = -dv / lg * w / 2, du / lg * w / 2
+        ebene(m, [(a[0] - qu, a[1] - qv), (b[0] - qu, b[1] - qv), (b[0] + qu, b[1] + qv), (a[0] + qu, a[1] + qv)],
+              mat, achse, wert, richtung)
+
+
+def fleck(mitte, r, n=7, seed=1, zack=0.35, streck=(1.0, 1.0)):
+    """Unregelmäßiger, konvexer Umriss um mitte (für Flecken, Pfützen, Moos)."""
+    pts = []
+    for k in range(n):
+        w = 2 * math.pi * k / n
+        f = 1.0 - zack * 0.5 * (1 + math.sin(seed * 12.9898 + k * 78.233))
+        pts.append((mitte[0] + r * streck[0] * f * math.cos(w), mitte[1] + r * streck[1] * f * math.sin(w)))
+    return pts
 
 
 # ------------------------------------------------------------------------------

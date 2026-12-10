@@ -2,5 +2,6 @@
  "spieler1": {"spieler1_arm_l": [0.18, 0.0, 1.395], "spieler1_arm_r": [-0.18, 0.0, 1.395], "spieler1_bein_l": [0.094, 0.0, 0.915], "spieler1_bein_r": [-0.094, 0.0, 0.915], "spieler1_kopf": [0.0, 0.0, 1.452], "spieler1_rumpf": [0.0, 0.0, 0.915]},
  "kunde_normal": {"kunde_normal_arm_l": [0.165, 0.0, 1.325], "kunde_normal_arm_r": [-0.165, 0.0, 1.325], "kunde_normal_bein_l": [0.09, 0.0, 0.875], "kunde_normal_bein_r": [-0.09, 0.0, 0.875], "kunde_normal_kopf": [0.0, 0.0, 1.3894], "kunde_normal_rumpf": [0.0, 0.0, 0.875]},
  "kunde_eilig": {"kunde_eilig_arm_l": [0.1851, 0.0, 1.4346], "kunde_eilig_arm_r": [-0.1851, 0.0, 1.4346], "kunde_eilig_bein_l": [0.0967, 0.0, 0.941], "kunde_eilig_bein_r": [-0.0967, 0.0, 0.941], "kunde_eilig_kopf": [0.0, 0.0, 1.5102], "kunde_eilig_rumpf": [0.0, 0.0, 0.941]},
- "taube": {"taube_fluegel_l": [0.05, -0.05, 0.172], "taube_fluegel_r": [-0.05, -0.05, 0.172], "taube_kopf": [0.0, -0.066, 0.172], "taube_rumpf": [0.0, 0.01, 0.1]}
+ "taube": {"taube_fluegel_l": [0.05, -0.05, 0.172], "taube_fluegel_r": [-0.05, -0.05, 0.172], "taube_kopf": [0.0, -0.066, 0.172], "taube_rumpf": [0.0, 0.01, 0.1]},
+ "startzimmer": {"fenster_klebeband": [-0.76, 1.6, 0.0], "startzimmer_tuer": [0.62, 1.545, 0.0]}
 }
