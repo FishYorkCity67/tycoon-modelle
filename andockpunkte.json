@@ -3,5 +3,10 @@
  "kunde_normal": {"kunde_normal_arm_l": [0.165, 0.0, 1.325], "kunde_normal_arm_r": [-0.165, 0.0, 1.325], "kunde_normal_bein_l": [0.09, 0.0, 0.875], "kunde_normal_bein_r": [-0.09, 0.0, 0.875], "kunde_normal_kopf": [0.0, 0.0, 1.3894], "kunde_normal_rumpf": [0.0, 0.0, 0.875]},
  "kunde_eilig": {"kunde_eilig_arm_l": [0.1851, 0.0, 1.4346], "kunde_eilig_arm_r": [-0.1851, 0.0, 1.4346], "kunde_eilig_bein_l": [0.0967, 0.0, 0.941], "kunde_eilig_bein_r": [-0.0967, 0.0, 0.941], "kunde_eilig_kopf": [0.0, 0.0, 1.5102], "kunde_eilig_rumpf": [0.0, 0.0, 0.941]},
  "taube": {"taube_fluegel_l": [0.05, -0.05, 0.172], "taube_fluegel_r": [-0.05, -0.05, 0.172], "taube_kopf": [0.0, -0.066, 0.172], "taube_rumpf": [0.0, 0.01, 0.1]},
- "startzimmer": {"fenster_klebeband": [-0.76, 1.6, 0.0], "startzimmer_tuer": [0.62, 1.545, 0.0]}
+ "startzimmer": {"fenster_klebeband": [-0.76, 1.6, 0.0], "startzimmer_tuer": [0.62, 1.545, 0.0]},
+ "waffelstand_1": {"waffeleisen_deckel": [0.475, -0.61, 0.82]},
+ "waffelstand_2": {"kasse_schublade": [0.62, -0.213, 1.002], "waffeleisen_deckel": [-0.55, -0.603, 1.07], "waffeleisen_deckel_2": [-0.12, -0.603, 1.07]},
+ "waffelstand_3": {"kasse_schublade": [1.09, -0.258, 1.462], "waffeleisen_deckel": [0.19, -0.648, 1.53], "waffeleisen_deckel_2": [0.56, -0.648, 1.53]},
+ "waffeleisen": {"waffeleisen_deckel": [0.0, -0.199, 0.08]},
+ "kasse": {"kasse_schublade": [0.0, 0.2, 0.012]}
 }
