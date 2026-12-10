@@ -1,0 +1,220 @@
+# Byte Tycoon – Modelle
+
+3D-Modelle für ein Tycoon-Browserspiel mit eigener kleiner WebGL-Engine: vom Zimmer mit Matratze über den
+Waffelstand auf dem Marktplatz bis zu Garage, Laden, Büro, Casino, Fabrik und Wolkenkratzer, dazu Figuren,
+Fahrzeuge, ein Stadt-Baukasten und Wetter-Kleinkram.
+
+Stil: realistisches Low-Poly. Echte Proportionen, flache Flächen, gedeckte natürliche Farben, aber viele
+Details (Schilder, Kabel, Blumentöpfe, Mülleimer, Risse, Graffiti, Pappkartons, Preistafeln). Details entstehen
+aus wenigen Dreiecken: Fasen, eigene Teile, Farben. Keine Fototexturen.
+
+Gebaut mit Blender 5.2 + Claude Code. Jedes Modell entsteht per Skript aus einfachen Formen (bmesh/bpy),
+ohne Bilddateien und ohne fremde Modelle.
+
+## Dateien
+
+<!-- DATEIEN -->
+| Datei | Inhalt | Modelle | Dreiecke | Größe |
+|---|---|---:|---:|---:|
+| `models.json` | Figuren: Spieler, erste Kunden, Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 22 | 4.755 | 0,22 MB |
+| `models_figuren.json` | Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund | – | – | noch nicht gebaut |
+| `models_welt2.json` | Welt 2: Garage mit 3D-Druckern | – | – | noch nicht gebaut |
+| `models_welt3.json` | Welt 3: Laden und Foodtruck | – | – | noch nicht gebaut |
+| `models_welt4.json` | Welt 4: Büro | – | – | noch nicht gebaut |
+| `models_welt5.json` | Welt 5: Casino | – | – | noch nicht gebaut |
+| `models_welt6.json` | Welt 6: Fabrik und Wolkenkratzer | – | – | noch nicht gebaut |
+| `models_wohnen.json` | Wohnen | – | – | noch nicht gebaut |
+| `models_fahrzeuge.json` | Fahrzeuge | – | – | noch nicht gebaut |
+| `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | – | – | noch nicht gebaut |
+<!-- /DATEIEN -->
+
+Außerdem:
+
+| Datei | Inhalt |
+|---|---|
+| `andockpunkte.json` | wo bewegliche und wechselbare Teile an ihrem Rahmen sitzen (Türen, Deckel, Räder, Figurgelenke) |
+| `models/<id>.json` | jedes Modell einzeln, gleiches Format wie die großen Dateien |
+| `previews/<id>.png` | Vorschaubild 512 × 512 bei Tageslicht |
+| `blender/tycoon_modelle.blend` | die Blender-Datei, jedes Modell in einer Collection mit dem Namen der id |
+| `scripts/` | Bau-, Export- und Prüfskripte (siehe unten) |
+
+Höchstens 130 Modelle und 3 MB pro Datei; darum sind die Modelle auf mehrere Dateien verteilt. Alle haben
+denselben Aufbau und können einfach nacheinander geladen werden.
+
+## Format
+
+```json
+{"version": 1, "spiel": "tycoon", "models": {
+  "waffel": {"teile": [
+    {"mat": "essen", "farbe": "#d39a52", "emit": 0,
+     "pos": [x, y, z, ...], "nor": [nx, ny, nz, ...], "uv": [u, v, ...], "idx": [a, b, c, ...]}]}}}
+```
+
+- **id:** `a–z`, `0–9`, `_`, höchstens 24 Zeichen.
+- **`teile`:** 1 bis 6 pro Modell; ein Teil = ein Material + eine Farbe.
+- **`mat`:** eins von `holz, metall, lack, plastik, keramik, chrom, stoff, pflanze, glas, leuchtend, schild,
+  stein, beton, essen, gold`.
+- **`farbe`:** `#rrggbb` (sRGB).
+- **`emit`:** Leuchtstärke 0 … 3, nur bei `leuchtend` größer als 0. Alles, was nachts leuchtet (Fenster,
+  Lampen, Bildschirme, Leuchtschrift), ist ein eigenes Teil mit `leuchtend`.
+- **`pos`:** Millimeter als ganze Zahlen, Blender-Koordinaten (Z oben), jeder Wert zwischen −6000 und 6000.
+- **`nor`:** Normale pro Ecke, ganze Zahlen −127 … 127.
+- **`uv`:** × 1000 als ganze Zahlen.
+- **`idx`:** Dreiecke, Ecken gegen den Uhrzeigersinn von außen gesehen.
+
+### Achsen, Maßstab, Ursprung
+
+Z zeigt nach oben, der Boden ist Z = 0, die Vorderseite zeigt nach −Y. Maßstab 1 : 1 in echten Maßen:
+Figur 1,75 m, Tür 2,10 m, Stockwerk 3 m, Marktstand 2,5 m breit.
+
+| Art | Ursprung | Beispiele |
+|---|---|---|
+| frei | auf dem Boden in der Mitte der Grundfläche | Stand, Bank, Kühlschrank, Waffel |
+| hoch | auf dem Boden unter dem Ding; das Ding sitzt auf seiner echten Höhe | Fenster, Wäscheleine, Kronleuchter |
+| stock | Gebäude-Stück: Grundfläche genau B × T um den Ursprung, Unterkante 0, Oberkante genau H. Stücke werden gestapelt (Erdgeschoss bei 0, nächstes Stück bei 3 m, …). Vor der Fassade (−Y) darf bis 1,2 m etwas überstehen (Gesims, Markise, Vordach). | Altbau, Plattenbau, Hochhaus |
+| raster | Bodenstück auf dem 4-m-Raster, genau ±2,00 m in X und Y | Pflaster, Straße, Kreuzung |
+| teil | Andockteil: Ursprung im Dreh- oder Gleitpunkt, in Ruhelage (geschlossen) gebaut | Tür, Deckel, Klappe, Rolltor |
+| rad | Radmitte, Achse entlang X, links und rechts gleich verwendbar | Autoräder |
+| gelenk | Figurteil: Ursprung im Gelenk (Hals, Schulter, Hüfte) | `spieler1_arm_l` |
+
+Wegen der ±6-m-Grenze sind hohe Gebäude Stockwerk-Stücke, die das Spiel stapelt (z. B. `hochhaus_eingang`,
+beliebig viele `hochhaus_etage`, `hochhaus_dach`).
+
+### Materialien
+
+| Material | wofür | UV |
+|---|---|---|
+| `holz` | Stände, Möbel, Kisten, Paletten | Meter (Box-Projektion, 1 UV = 1 m) |
+| `metall` | Gestelle, Geräte, Laternen, Rohre | Meter |
+| `lack` | lackierte Flächen: Autos, Kühlschrank, Tische | Meter |
+| `plastik` | Kunststoff: Tonnen, Becher, Gehäuse | Meter |
+| `keramik` | Teller, Tassen, Fliesen, Waschbecken | Meter |
+| `chrom` | Griffe, Felgen, Zierleisten | Meter |
+| `stoff` | Kleidung, Polster, Markisen, Wäsche | Meter |
+| `pflanze` | Blätter, Blumen, Hecken | Meter |
+| `glas` | Fensterscheiben, Vitrinen | 0–1 |
+| `leuchtend` | alles, was nachts leuchtet | 0–1 |
+| `schild` | Schilder, Preistafeln, Plakate (Text malt das Spiel darauf) | 0–1 |
+| `stein` | Pflaster, Bordsteine, Mauern, Brunnen | Meter |
+| `beton` | Wände, Sockel, Treppen, Fahrbahn | Meter |
+| `essen` | Waffeln, Obst, Getränke | Meter |
+| `gold` | Münzen, Ketten, Pokale, Casino-Zierde | Meter |
+
+UV 0–1: jede Fläche (bzw. jede zusammenhängende Flächengruppe in einer Blickrichtung) geht über das ganze
+Bild, u nach rechts, v nach oben, wie ein Betrachter vor der Fläche sie sieht. So kann das Spiel Text oder
+einen Bildschirminhalt darauf zeichnen.
+
+## Andockpunkte
+
+`andockpunkte.json`: `{"rahmen_id": {"teil_id": [x, y, z]}}` in Metern, im Raum des Rahmens. Das Spiel setzt
+den Ursprung des Teils auf diesen Punkt; Drehungen gibt es keine, jedes Teil ist in Ruhelage gebaut und wird
+vom Spiel um seinen Ursprung gedreht oder verschoben. Höchstens 6 Teile pro Rahmen.
+
+- **Kopien:** kommt dasselbe Modell mehrmals vor, heißen die Schlüssel `<id>`, `<id>_2`, `<id>_3`, …
+  (z. B. vier Räder `pkw_rad` … `pkw_rad_4`).
+- **Fahrzeuge:** die Karosserie schwebt ohne Räder; erst mit den Rädern an ihren Punkten steht alles auf Z = 0.
+- **Figuren:** der Rahmen ist der Figurtyp (z. B. `spieler1`), ohne eigenes Modell. Die Teile heißen
+  `<figur>_<teil>`: `kopf` (Hals), `rumpf` (Hüfte), `arm_l`/`arm_r` (Schulter), `bein_l`/`bein_r` (Hüfte).
+  `_l` ist die eigene linke Seite der Figur; sie schaut nach −Y, also liegt links bei +X. Zusammengesetzt
+  steht die Figur auf Z = 0, mittig, Arme hängend, Beine gerade. Arme und Beine sind am Gelenk geschlossen
+  und reichen in den Rumpf hinein, damit beim Drehen keine Lücke aufgeht.
+- **Dreiecke:** bei Figuren gilt die Grenze für die Summe aller Teile.
+
+<!-- PUNKTE -->
+| Rahmen | Andockteil (Modell) | Punkt X, Y, Z (m) | Art |
+|---|---|---|---|
+| `spieler1` | `spieler1_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
+| `spieler1` | `spieler1_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
+| `spieler1` | `spieler1_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
+| `spieler1` | `spieler1_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
+| `spieler1` | `spieler1_kopf` | 0,000, 0,000, 1,452 | Gelenk |
+| `spieler1` | `spieler1_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
+| `kunde_normal` | `kunde_normal_arm_l` | 0,165, 0,000, 1,325 | Gelenk |
+| `kunde_normal` | `kunde_normal_arm_r` | -0,165, 0,000, 1,325 | Gelenk |
+| `kunde_normal` | `kunde_normal_bein_l` | 0,090, 0,000, 0,875 | Gelenk |
+| `kunde_normal` | `kunde_normal_bein_r` | -0,090, 0,000, 0,875 | Gelenk |
+| `kunde_normal` | `kunde_normal_kopf` | 0,000, 0,000, 1,389 | Gelenk |
+| `kunde_normal` | `kunde_normal_rumpf` | 0,000, 0,000, 0,875 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_arm_l` | 0,185, 0,000, 1,435 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_arm_r` | -0,185, 0,000, 1,435 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_bein_l` | 0,097, 0,000, 0,941 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_bein_r` | -0,097, 0,000, 0,941 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_kopf` | 0,000, 0,000, 1,510 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_rumpf` | 0,000, 0,000, 0,941 | Gelenk |
+| `taube` | `taube_fluegel_l` | 0,050, -0,050, 0,172 | Gelenk |
+| `taube` | `taube_fluegel_r` | -0,050, -0,050, 0,172 | Gelenk |
+| `taube` | `taube_kopf` | 0,000, -0,066, 0,172 | Gelenk |
+| `taube` | `taube_rumpf` | 0,000, 0,010, 0,100 | Gelenk |
+<!-- /PUNKTE -->
+
+## Modelle
+
+<!-- MODELLE -->
+22 von 288 Modellen gebaut, zusammen 4.755 Dreiecke.
+
+### Figuren: Spieler, erste Kunden, Taube (`models.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/spieler1_kopf.png" width="110" alt="spieler1_kopf"> | **Spieler, Stufe 1 – Kopf**<br>`spieler1_kopf` | 367 / 1500 | 0,20 × 0,23 × 0,33 | plastik, stoff |
+| <img src="previews/spieler1_rumpf.png" width="110" alt="spieler1_rumpf"> | **Spieler, Stufe 1 – Rumpf**<br>`spieler1_rumpf` | 428 / 1500 | 0,39 × 0,29 × 0,65 | plastik, stoff |
+| <img src="previews/spieler1_arm_l.png" width="110" alt="spieler1_arm_l"> | **Spieler, Stufe 1 – linker Arm**<br>`spieler1_arm_l` | 149 / 1500 | 0,15 × 0,12 × 0,79 | plastik, stoff |
+| <img src="previews/spieler1_arm_r.png" width="110" alt="spieler1_arm_r"> | **Spieler, Stufe 1 – rechter Arm**<br>`spieler1_arm_r` | 149 / 1500 | 0,15 × 0,12 × 0,79 | plastik, stoff |
+| <img src="previews/spieler1_bein_l.png" width="110" alt="spieler1_bein_l"> | **Spieler, Stufe 1 – linkes Bein**<br>`spieler1_bein_l` | 174 / 1500 | 0,16 × 0,30 × 0,98 | plastik, stoff |
+| <img src="previews/spieler1_bein_r.png" width="110" alt="spieler1_bein_r"> | **Spieler, Stufe 1 – rechtes Bein**<br>`spieler1_bein_r` | 174 / 1500 | 0,16 × 0,30 × 0,98 | plastik, stoff |
+| <img src="previews/kunde_normal_kopf.png" width="110" alt="kunde_normal_kopf"> | **Kundin – Kopf**<br>`kunde_normal_kopf` | 377 / 1500 | 0,17 × 0,26 × 0,32 | plastik, stoff |
+| <img src="previews/kunde_normal_rumpf.png" width="110" alt="kunde_normal_rumpf"> | **Kundin – Rumpf**<br>`kunde_normal_rumpf` | 472 / 1500 | 0,34 × 0,27 × 0,63 | plastik, stoff |
+| <img src="previews/kunde_normal_arm_l.png" width="110" alt="kunde_normal_arm_l"> | **Kundin – linker Arm**<br>`kunde_normal_arm_l` | 149 / 1500 | 0,13 × 0,10 × 0,72 | plastik, stoff |
+| <img src="previews/kunde_normal_arm_r.png" width="110" alt="kunde_normal_arm_r"> | **Kundin – rechter Arm**<br>`kunde_normal_arm_r` | 149 / 1500 | 0,13 × 0,10 × 0,72 | plastik, stoff |
+| <img src="previews/kunde_normal_bein_l.png" width="110" alt="kunde_normal_bein_l"> | **Kundin – linkes Bein**<br>`kunde_normal_bein_l` | 174 / 1500 | 0,16 × 0,27 × 0,94 | plastik, stoff |
+| <img src="previews/kunde_normal_bein_r.png" width="110" alt="kunde_normal_bein_r"> | **Kundin – rechtes Bein**<br>`kunde_normal_bein_r` | 174 / 1500 | 0,16 × 0,27 × 0,94 | plastik, stoff |
+| <img src="previews/kunde_eilig_kopf.png" width="110" alt="kunde_eilig_kopf"> | **Kunde – Kopf**<br>`kunde_eilig_kopf` | 369 / 1500 | 0,20 × 0,23 × 0,33 | plastik, stoff |
+| <img src="previews/kunde_eilig_rumpf.png" width="110" alt="kunde_eilig_rumpf"> | **Kunde – Rumpf**<br>`kunde_eilig_rumpf` | 414 / 1500 | 0,40 × 0,25 × 0,68 | plastik, stoff |
+| <img src="previews/kunde_eilig_arm_l.png" width="110" alt="kunde_eilig_arm_l"> | **Kunde – linker Arm**<br>`kunde_eilig_arm_l` | 179 / 1500 | 0,15 × 0,48 × 0,39 | leuchtend, plastik, stoff |
+| <img src="previews/kunde_eilig_arm_r.png" width="110" alt="kunde_eilig_arm_r"> | **Kunde – rechter Arm**<br>`kunde_eilig_arm_r` | 209 / 1500 | 0,16 × 0,41 × 1,11 | metall, plastik, stoff |
+| <img src="previews/kunde_eilig_bein_l.png" width="110" alt="kunde_eilig_bein_l"> | **Kunde – linkes Bein**<br>`kunde_eilig_bein_l` | 142 / 1500 | 0,16 × 0,32 × 1,00 | lack, plastik, stoff |
+| <img src="previews/kunde_eilig_bein_r.png" width="110" alt="kunde_eilig_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_eilig_bein_r` | 142 / 1500 | 0,16 × 0,32 × 1,00 | lack, plastik, stoff |
+| <img src="previews/taube_rumpf.png" width="110" alt="taube_rumpf"> | **Taube – Rumpf**<br>`taube_rumpf` | 164 / 400 | 0,10 × 0,30 × 0,20 | plastik, stoff |
+| <img src="previews/taube_kopf.png" width="110" alt="taube_kopf"> | **Taube – Kopf**<br>`taube_kopf` | 112 / 400 | 0,060 × 0,104 × 0,123 | plastik, stoff |
+| <img src="previews/taube_fluegel_l.png" width="110" alt="taube_fluegel_l"> | **Taube – linker Flügel**<br>`taube_fluegel_l` | 44 / 400 | 0,050 × 0,251 × 0,078 | stoff |
+| <img src="previews/taube_fluegel_r.png" width="110" alt="taube_fluegel_r"> | **Taube – rechter Flügel**<br>`taube_fluegel_r` | 44 / 400 | 0,050 × 0,251 × 0,078 | stoff |
+
+Figuren zusammen (Summe der Teile, Grenze 1.500):
+
+- `spieler1` – Spieler, Stufe 1: Hoodie mit Loch, Jogginghose: 1.441 Dreiecke (Grenze 1.500)
+- `kunde_normal` – Kundin: normal: 1.495 Dreiecke (Grenze 1.500)
+- `kunde_eilig` – Kunde: eilig, mit Aktentasche und Handy: 1.455 Dreiecke (Grenze 1.500)
+- `taube` – Taube: 364 Dreiecke (Grenze 400)
+
+Noch nicht gebaut (266): `startzimmer`, `startzimmer_tuer`, `fenster_klebeband`, `matratze`, `campingkocher`, `roehrenfernseher`, `waescheleine`, `pizzakarton`, `altbau_eg`, `altbau_og`, `altbau_dach`, `plattenbau_eg`, `plattenbau_og`, `plattenbau_dach`, `kiosk`, `bushaltestelle`, `laterne`, `muelltonne`, `fahrradstaender`, `gully`, `hydrant`, `bauzaun`, `pflaster`, `brunnen`, `bank`, `marktstand_obst`, `marktstand_blumen`, `marktstand_fisch`, `marktschirm`, `waffelstand_1`, `waffelstand_2`, `waffelstand_3`, `waffeleisen`, `waffeleisen_deckel`, `waffel`, `waffel_puderzucker`, `waffel_schoko`, `waffel_erdbeeren`, `waffel_sahne`, `teller`, `becher`, `getraenkekuehlschrank`, `kaffeemaschine`, `kasse`, `kasse_schublade`, `geldschein`, `muenze`, `muenzstapel`, `kauf_feld`, `fahrrad`, `fahrrad_rad`, `taxi`, `kombi`, `bus`, `pkw_rad`, `bus_rad`, `spieler2_kopf`, `spieler2_rumpf`, `spieler2_arm_l`, `spieler2_arm_r`, `spieler2_bein_l`, `spieler2_bein_r`, `spieler3_kopf`, `spieler3_rumpf`, `spieler3_arm_l`, `spieler3_arm_r`, `spieler3_bein_l`, `spieler3_bein_r`, `spieler4_kopf`, `spieler4_rumpf`, `spieler4_arm_l`, `spieler4_arm_r`, `spieler4_bein_l`, `spieler4_bein_r`, `kunde_vip_kopf`, `kunde_vip_rumpf`, `kunde_vip_arm_l`, `kunde_vip_arm_r`, `kunde_vip_bein_l`, `kunde_vip_bein_r`, `kunde_kritiker_kopf`, `kunde_kritiker_rumpf`, `kunde_kritiker_arm_l`, `kunde_kritiker_arm_r`, `kunde_kritiker_bein_l`, `kunde_kritiker_bein_r`, `kunde_kind_kopf`, `kunde_kind_rumpf`, `kunde_kind_arm_l`, `kunde_kind_arm_r`, `kunde_kind_bein_l`, `kunde_kind_bein_r`, `kunde_rentner_kopf`, `kunde_rentner_rumpf`, `kunde_rentner_arm_l`, `kunde_rentner_arm_r`, `kunde_rentner_bein_l`, `kunde_rentner_bein_r`, `hund_rumpf`, `hund_kopf`, `hund_bein_v`, `hund_bein_h`, `verkaeufer_kopf`, `verkaeufer_rumpf`, `verkaeufer_arm_l`, `verkaeufer_arm_r`, `verkaeufer_bein_l`, `verkaeufer_bein_r`, `buero_kopf`, `buero_rumpf`, `buero_arm_l`, `buero_arm_r`, `buero_bein_l`, `buero_bein_r`, `arbeiter_kopf`, `arbeiter_rumpf`, `arbeiter_arm_l`, `arbeiter_arm_r`, `arbeiter_bein_l`, `arbeiter_bein_r`, `croupier_kopf`, `croupier_rumpf`, `croupier_arm_l`, `croupier_arm_r`, `croupier_bein_l`, `croupier_bein_r`, `tuersteher_kopf`, `tuersteher_rumpf`, `tuersteher_arm_l`, `tuersteher_arm_r`, `tuersteher_bein_l`, `tuersteher_bein_r`, `garage`, `garage_rolltor`, `werkbank`, `regal`, `neonroehre`, `laptop`, `drucker_1`, `drucker_1_kopf`, `drucker_1_bett`, `drucker_2`, `drucker_2_kopf`, `drucker_2_bett`, `drucker_3`, `drucker_3_kopf`, `drucker_3_bett`, `druck_figur`, `druck_handyhalter`, `druck_vase`, `druck_rakete`, `druck_schachfigur`, `druck_helm`, `paket`, `paketstapel`, `laden_1`, `laden_2`, `laden_3`, `theke`, `tisch`, `stuhl`, `ampel`, `zebrastreifen`, `foodtruck`, `foodtruck_klappe`, `glasfassade`, `empfangstresen`, `schreibtisch`, `buerostuhl`, `monitor`, `bueropflanze`, `kaffeekueche`, `besprechungstisch`, `chefschreibtisch`, `aufzugtuer`, `aufzugtuer_fluegel`, `spielautomat`, `spielautomat_walze`, `roulette_tisch`, `roulette_kessel`, `blackjack_tisch`, `poker_tisch`, `videopoker`, `plinko_wand`, `gluecksrad`, `gluecksrad_scheibe`, `wuerfeltisch`, `keno_bildschirm`, `rubbellos_automat`, `crash_monitor`, `kisten_station`, `kisten_deckel`, `chip_kasse`, `bar`, `kronleuchter`, `roter_teppich`, `casino_schild`, `fabrikhalle`, `fliessband_gerade`, `fliessband_kurve`, `roboterarm`, `roboterarm_drehteil`, `roboterarm_oberarm`, `roboterarm_unterarm`, `roboterarm_greifer`, `gabelstapler`, `gabelstapler_gabel`, `palette`, `lkw`, `lkw_rad`, `laderampe`, `hochhaus_eingang`, `hochhaus_etage`, `hochhaus_dach`, `wohnung_raum`, `wohnung_fassade`, `loft_raum`, `loft_fassade`, `villa_raum`, `villa_fassade`, `sofa`, `bett`, `fernseher`, `kueche`, `pool`, `gartenzaun`, `villa_garage`, `villa_garagentor`, `vitrine`, `sammel_waffeleisen`, `sammel_pokal`, `sammel_statue`, `sammel_modellauto`, `sammel_drucker`, `e_roller`, `roller_rad`, `kleinwagen`, `lieferwagen`, `sportwagen`, `sportwagen_rad`, `limousine`, `strasse_gerade`, `strasse_kurve`, `strasse_kreuzung`, `gehweg`, `rasen`, `baum_linde`, `baum_tanne`, `baum_birke`, `hecke`, `blumenbeet`, `statue`, `kleines_haus`, `kleiner_laden`, `pfuetze`, `regenschirm`, `lichterkette`, `weihnachtsbaum`, `schnee_waffelstand_1`, `schnee_waffelstand_2`, `schnee_waffelstand_3`, `schnee_marktstand`, `schnee_kiosk`, `schnee_bushaltestelle`, `schnee_altbau`, `schnee_plattenbau`
+<!-- /MODELLE -->
+
+## Annahmen
+
+- **Höhe:** `pos` darf höchstens 6 m vom Ursprung entfernt sein. Gebäude sind darum Stockwerk-Stücke zum
+  Stapeln, Bus und Lkw sind höchstens 12 m lang.
+- **Figuren** stehen in Ruhehaltung; Animationen macht das Spiel. Requisiten, die eine Figur immer trägt
+  (Aktentasche, Handy, Notizblock, Leine), sind Teil des Arms, der sie hält.
+- **Haut und Haare:** die Materialliste hat dafür nichts Eigenes. Haut ist `plastik` (glatt, leicht
+  glänzend), Haare, Fell und Federn sind `stoff` (matt), Augen `plastik` in Dunkelbraun.
+- **Schrift:** feste Aufschriften (KIOSK, WAFFELN, TAXI …) sind aus Rechtecken gebaut. Wo das Spiel eigenen
+  Text braucht (Preistafeln, Namensschild am Hochhaus), gibt es leere `schild`-Flächen mit UV 0–1.
+- **Leuchtstärken:** Fenster und Bildschirme 0,6–1,2, Lampen und Leuchtschrift 1,5–2,0, kräftige Reklame
+  bis 2,5.
+- **Farben** sind sRGB-Grundfarben; Licht und Schatten rechnet das Spiel.
+
+## Neu bauen
+
+Blender 5.2, alles per Skript:
+
+```
+blender -b blender/tycoon_modelle.blend --python scripts/run.py -- auftrag.json
+python scripts/check_models.py
+python scripts/readme.py
+```
+
+`auftrag.json` sagt, was gebaut wird (`{"bauen": ["block:Welt 1: Startzimmer"], "export": true,
+"vorschau": "gebaut", "speichern": true}`). `scripts/spez.py` enthält alle Vorgaben (Größe, Dreiecksgrenze,
+Art, Leuchtstärken, Zieldatei), `scripts/modelle_*.py` die Bau-Funktionen, `scripts/bau.py` die Bausteine.
+`check_models.py` prüft alle Dateien gegen die Vorgaben (Format, Grenzen, Größe, Ursprung, Andockpunkte,
+zusammengesetzte Figuren und Fahrzeuge).
