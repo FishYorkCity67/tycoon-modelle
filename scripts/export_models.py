@@ -251,9 +251,10 @@ VORSCHAU = {
 
 # Blickwinkel der Vorschau (Grad ab vorne, positiv = von rechts); schmale, lange Modelle eher von der Seite
 VORSCHAU_AZ = {"fahrrad": 64, "taxi": 40, "kombi": 40, "bus": 48, "fahrrad_rad": 70, "pkw_rad": 60,
-               "bus_rad": 60, "startzimmer": 14}
+               "bus_rad": 60, "startzimmer": 14, "wohnung_raum": 14, "loft_raum": 14, "villa_raum": 14,
+               "foodtruck": -48}
 # flacher Blick für Räume und Stände, in die man hineinsehen soll (Grad über dem Horizont)
-VORSCHAU_EL = {"startzimmer": 10}
+VORSCHAU_EL = {"startzimmer": 10, "wohnung_raum": 10, "loft_raum": 10, "villa_raum": 10}
 
 
 def _basis_id(name):
