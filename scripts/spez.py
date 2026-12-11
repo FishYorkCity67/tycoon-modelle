@@ -79,7 +79,9 @@ BLOECKE = [B_START, B_ZIMMER, B_STRASSE, B_MARKT, B_STAND, B_ZUB, B_VERKEHR, B_F
 MENSCH = ("kopf", "rumpf", "arm_l", "arm_r", "bein_l", "bein_r")
 TEILNAMEN = {"kopf": "Kopf", "rumpf": "Rumpf", "arm_l": "linker Arm", "arm_r": "rechter Arm",
              "bein_l": "linkes Bein", "bein_r": "rechtes Bein", "fluegel_l": "linker Flügel",
-             "fluegel_r": "rechter Flügel", "bein_v": "Vorderbein", "bein_h": "Hinterbein"}
+             "fluegel_r": "rechter Flügel", "bein_v": "Vorderbein", "bein_h": "Hinterbein",
+             "bein_vl": "linkes Vorderbein", "bein_vr": "rechtes Vorderbein", "bein_hl": "linkes Hinterbein",
+             "bein_hr": "rechtes Hinterbein"}
 
 # figur: (Name, Block, Datei, Grenze Summe, Höhe in m, Teile)
 FIGUREN = {
@@ -94,7 +96,7 @@ FIGUREN = {
     "kunde_kritiker": ("Kunde: Restaurantkritiker mit Notizblock", B_FIG, DF, FIGUR, 1.78, MENSCH),
     "kunde_kind": ("Kunde: Kind", B_FIG, DF, FIGUR, 1.30, MENSCH),
     "kunde_rentner": ("Kunde: Rentner mit Hundeleine", B_FIG, DF, FIGUR, 1.70, MENSCH),
-    "hund": ("Hund", B_FIG, DF, FIGUR, 0.62, ("rumpf", "kopf", "bein_v", "bein_h")),
+    "hund": ("Hund", B_FIG, DF, FIGUR, 0.62, ("rumpf", "kopf", "bein_vl", "bein_vr", "bein_hl", "bein_hr")),
     "verkaeufer": ("Mitarbeiterin: Verkäuferin mit Schürze und Cap", B_FIG, DF, FIGUR, 1.70, MENSCH),
     "buero": ("Mitarbeiter: Büroangestellter", B_FIG, DF, FIGUR, 1.78, MENSCH),
     "arbeiter": ("Mitarbeiter: Fabrikarbeiter mit Helm", B_FIG, DF, FIGUR, 1.82, MENSCH),
@@ -439,6 +441,18 @@ REIHENFOLGE = [mid for mid, _ in _LISTE]
 FIGUR_EMIT = {"kunde_eilig_arm_l": (0.8,)}
 for _mid, _e in FIGUR_EMIT.items():
     SPEZ[_mid]["emit"] = tuple(_e)
+
+# Hinweise zu einzelnen Figurteilen (README)
+FIGUR_HINWEIS = {
+    "kunde_rentner_arm_r": "hält die Leine; ihr Karabiner hängt bei (−0,45, −0,73, 0,51) m im Raum der Figur an der "
+                           "Öse des Halsbands, wenn der Hund (Rahmen hund) mit Ursprung (−0,45, −0,55, 0) neben ihm läuft",
+    "hund_kopf": "mit Halsband; dessen Öse (für die Leine des Rentners) liegt bei (0, −0,18, 0,51) m im Raum des "
+                 "Hundes",
+    "kunde_kritiker_arm_l": "Unterarm nach vorne, hält den Notizblock (Papier als schild-Fläche mit UV 0–1)",
+    "kunde_kritiker_arm_r": "Unterarm nach vorne, hält den Stift",
+}
+for _mid, _h in FIGUR_HINWEIS.items():
+    SPEZ[_mid]["hinweis"] = _h
 
 
 def ids_im_block(*bloecke):
