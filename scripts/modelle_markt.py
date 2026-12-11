@@ -240,6 +240,7 @@ def stand_gestell(m, holz, plane, schrift_mat, name):
     teile.schrift(m, name, (0.0, YV - 0.016, 2.05), 0.09, schrift_mat)
     for k in range(2):
         kiste(m, 0.55, 0.42, k * 0.26, 1.05, 0.76, 0.25, holz)
+    m.punkt("schnee_marktstand", (0.0, 0.0, 0.0))           # Schneehaube (modelle_wetter.py)
 
 
 def preisschild(m, x, y, z, text, karte, farbe):

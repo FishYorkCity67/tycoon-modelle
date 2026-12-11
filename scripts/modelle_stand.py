@@ -132,6 +132,7 @@ def waffelstand_1(m):
     m.quader((0.41, 0.065, zt), (0.57, 0.215, zt + 0.08), metall, fase=0.006, kanten="+z")
     m.sweep([(0.46, 0.14, zt + 0.078), (0.46, 0.14, zt + 0.10), (0.52, 0.14, zt + 0.10), (0.52, 0.14, zt + 0.078)],
             bau.rechteck(-0.005, -0.005, 0.005, 0.005), dunkel, normale=(0.0, 1.0, 0.0), deckel=(False, False))
+    m.punkt("schnee_waffelstand_1", (0.0, 0.0, 0.0))        # Schneehaube (modelle_wetter.py)
 
 
 # ------------------------------------------------------------------------------
@@ -241,6 +242,7 @@ def waffelstand_2(m):
     m.sweep(pfad, bau.kreis(0.004, 3), grau, glatt=None)
     for b in birnen:
         m.kugel(b, 0.022, 4, 2, licht, rz=0.03, glatt=None)
+    m.punkt("schnee_waffelstand_2", (0.0, 0.0, 0.0))        # Schneehaube (modelle_wetter.py)
 
 
 # ------------------------------------------------------------------------------
@@ -362,3 +364,4 @@ def waffelstand_3(m):
            M=bau.T(-2.40, 0.0, 0.07) @ bau.R(90.0, 'X'), glatt=40)
     m.quader((-2.36, -0.30, zb - 0.03), (-2.08, 0.30, zb + 0.37), creme, fase=0.02, kanten="+z")
     m.rf("-x", -2.362, (-0.25, 0.25), (zb + 0.24, zb + 0.29), bordeaux)
+    m.punkt("schnee_waffelstand_3", (0.0, 0.0, 0.0))        # Schneehaube (modelle_wetter.py)
