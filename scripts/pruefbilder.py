@@ -145,9 +145,10 @@ def bogen(ids, ordner, hinten=False, name="blender", spalten=6, az=None):
                          ordner=ordner)
 
 
-def szene(stuecke, ordner, name="szene", az=None, el=None, hinten=False, aufloesung=1024):
+def szene(stuecke, ordner, name="szene", az=None, el=None, hinten=False, aufloesung=1024, schnitt=None):
     """Mehrere Modelle aus den JSON-Dateien an festen Orten in einem Bild (Stockwerk-Stapel, Straßenzug):
-    stuecke = [[id, x, y, z, drehung_um_z_in_grad], …]; fehlende Werte sind 0."""
+    stuecke = [[id, x, y, z, drehung_um_z_in_grad], …]; fehlende Werte sind 0.
+    schnitt (m): alles weiter als schnitt vor der Bildmitte wird weggeschnitten (Blick in Räume)."""
     daten = alle_json()
     fehlt = [st[0] for st in stuecke if st[0] not in daten]
     if fehlt:
@@ -171,7 +172,7 @@ def szene(stuecke, ordner, name="szene", az=None, el=None, hinten=False, aufloes
         alle = ex.modell_collections() + [c]
         os.makedirs(ordner, exist_ok=True)
         try:
-            ex.vorschau_rendern(c, pfad, st_, alle, hinten=hinten, az=az, el=el)
+            ex.vorschau_rendern(c, pfad, st_, alle, hinten=hinten, az=az, el=el, schnitt=schnitt)
         finally:
             for k in alle:
                 k.hide_render = False

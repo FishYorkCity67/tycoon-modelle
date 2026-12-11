@@ -379,8 +379,10 @@ def _blick(az, el):
     return Vector((math.cos(el) * math.sin(az), -math.cos(el) * math.cos(az), math.sin(el)))
 
 
-def vorschau_rendern(coll, pfad, st, alle, hinten=False, az=None, el=None):
-    """Ein Vorschaubild von coll: schräg von vorne oben. hinten=True: von hinten."""
+def vorschau_rendern(coll, pfad, st, alle, hinten=False, az=None, el=None, schnitt=None):
+    """Ein Vorschaubild von coll: schräg von vorne oben. hinten=True: von hinten.
+    schnitt (m): alles, was mehr als schnitt vor der Mitte (zur Kamera hin) liegt, wird weggeschnitten,
+    z. B. Dach und Vorderwand, um in Räume zu sehen."""
     for c in alle:
         c.hide_render = (c != coll)
     mid = coll.name
@@ -407,7 +409,7 @@ def vorschau_rendern(coll, pfad, st, alle, hinten=False, az=None, el=None):
     cam = st["cam"]
     cam.rotation_euler = rot.to_euler()
     cam.location = mitte + d * ab
-    cam.data.clip_start = max(0.001, ab * 0.01)
+    cam.data.clip_start = max(0.001, ab * 0.01) if schnitt is None else max(0.001, ab - schnitt)
     # Sonne von vorne links oben (folgt der Blickrichtung, damit die Vorderseite immer Licht hat)
     sd = _blick(az + dreh - 55, 50)
     st["sonne"].rotation_euler = (-sd).to_track_quat('-Z', 'Y').to_euler()

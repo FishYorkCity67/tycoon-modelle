@@ -10,7 +10,8 @@ auftrag.json, alles optional:
      "export": true,
      "vorschau": ["id", ...] | "gebaut",
      "pruef": {"ordner": "…", "json": [ids], "montage": [rahmen], "blender": [ids], "hinten": false, "name": "…",
-               "szene": [[id, x, y, z, grad], …] oder {"name": [[…], …]}, "az": …, "el": …},
+               "szene": [[id, x, y, z, grad], …] oder {"name": [[…], …]}, "az": …, "el": …,
+               "schnitt": m (nur Szenen: schneidet alles weg, was weiter als m vor der Mitte liegt)},
      "speichern": true}
 Am Ende steht eine Zeile „ERGEBNIS {json}“ in der Ausgabe.
 """
@@ -98,7 +99,7 @@ def main():
             szenen = {"szene": szenen}
         for sname, stuecke in (szenen or {}).items():
             bilder.append(pruefbilder.szene(stuecke, ordner, name="%s_%s" % (name, sname), az=p.get("az"),
-                                            el=p.get("el"), hinten=hinten))
+                                            el=p.get("el"), hinten=hinten, schnitt=p.get("schnitt")))
         erg["bilder"] = bilder
     print("ERGEBNIS " + json.dumps(erg, ensure_ascii=False))
 
