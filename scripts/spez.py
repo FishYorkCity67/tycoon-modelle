@@ -355,17 +355,26 @@ _LISTE = (
         _m("sammel_drucker", "Sammelobjekt: goldener 3D-Drucker", B_WOHNEN, DW, "frei", KLEIN, (0.20, 0.20, 0.22),
            tol=0.3),
         # --- Fahrzeuge -------------------------------------------------------------------------------------
-        _m("e_roller", "E-Roller (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (0.50, 1.15, 1.20), emit=(1.5, 1.0), tol=0.12),
-        _m("roller_rad", "Roller-Rad", B_FAHRZ, DV, "rad", KLEIN, (0.05, 0.22, 0.22), tol=0.15),
-        _m("kleinwagen", "Kleinwagen (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (1.72, 3.85, 1.50), emit=(1.5, 1.0),
-           tol=0.06),
-        _m("lieferwagen", "Lieferwagen (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (2.05, 5.40, 2.45), emit=(1.5, 1.0),
-           tol=0.06),
-        _m("sportwagen", "Sportwagen (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (1.95, 4.55, 1.20), emit=(1.5, 1.0),
-           tol=0.06),
-        _m("sportwagen_rad", "Sportwagen-Rad", B_FAHRZ, DV, "rad", KLEIN, (0.26, 0.68, 0.68), tol=0.1),
-        _m("limousine", "Limousine (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (1.90, 5.30, 1.50), emit=(1.5, 1.0),
-           tol=0.06),
+        _m("e_roller", "E-Roller (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (0.49, 1.09, 1.11), emit=(1.5, 1.0),
+           tol=0.04, hinweis="Maße ohne Räder (Lenker bis Rücklicht); Trittbrett 0,14 m hoch, Lenker 1,16 m. "
+                             "roller_rad vorne, roller_rad_2 hinten; Lenker fest"),
+        _m("roller_rad", "Roller-Rad", B_FAHRZ, DV, "rad", KLEIN, (0.05, 0.216, 0.216), tol=0.03),
+        _m("kleinwagen", "Kleinwagen (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (1.72, 3.93, 1.39), emit=(1.5, 1.0),
+           tol=0.03, hinweis="Maße der Karosserie allein, Breite über die Spiegel, Höhe mit Antenne. Sie schwebt "
+                             "0,24 m über dem Boden, mit Rädern 1,46 m hoch (Dach). Räder: pkw_rad vorne links (+X), "
+                             "_2 vorne rechts, _3 hinten links, _4 hinten rechts"),
+        _m("lieferwagen", "Lieferwagen (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (2.12, 5.39, 2.20), emit=(1.5, 1.0),
+           tol=0.03, hinweis="Maße des Aufbaus allein, Breite über die Spiegel (Wagen 1,90 m). Er schwebt 0,26 m über "
+                             "dem Boden, mit Rädern 2,46 m hoch. Schiebetür rechts (−X). Räder wie beim Kleinwagen "
+                             "(pkw_rad … pkw_rad_4)"),
+        _m("sportwagen", "Sportwagen (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (2.00, 4.61, 1.04), emit=(1.5, 1.0),
+           tol=0.03, hinweis="Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,15 m über dem Boden, "
+                             "mit Rädern 1,19 m hoch. Räder: sportwagen_rad vorne links (+X), _2 vorne rechts, "
+                             "_3 hinten links, _4 hinten rechts"),
+        _m("sportwagen_rad", "Sportwagen-Rad", B_FAHRZ, DV, "rad", KLEIN, (0.26, 0.667, 0.667), tol=0.03),
+        _m("limousine", "Limousine (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (2.06, 5.43, 1.29), emit=(1.5, 1.0),
+           tol=0.03, hinweis="Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,24 m über dem Boden, "
+                             "mit Rädern 1,48 m hoch (Dach). Räder wie beim Kleinwagen (pkw_rad … pkw_rad_4)"),
         # --- Stadt-Baukasten (4-m-Raster) ------------------------------------------------------------------
         _m("strasse_gerade", "Straße gerade", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6),
         _m("strasse_kurve", "Straße Kurve", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6),
