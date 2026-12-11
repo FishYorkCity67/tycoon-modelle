@@ -90,6 +90,8 @@ def punkteliste(erg):
             mid = check_models.teil_modell(schl, spez.SPEZ) or "?"
             art = {"gelenk": "Gelenk", "rad": "Rad", "teil": "beweglich"}.get(spez.SPEZ.get(mid, {}).get("art"),
                                                                               "wechselbar")
+            if mid.startswith("schnee_"):
+                art = "ein-/ausblendbar"
             zeilen.append("| `%s` | `%s`%s | %s | %s |" % (rahmen, schl, "" if schl == mid else " (= `%s`)" % mid,
                                                           ", ".join(_de(c, 3) for c in p), art))
     return "\n".join(zeilen) if len(zeilen) > 2 else "(noch keine)"

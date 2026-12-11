@@ -523,7 +523,11 @@ def blend_speichern(repo=None, pruef_kopie=None):
                     sp.params.directory = b"//"
                     sp.params.filename = ""
     bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
-    bpy.context.scene.render.filepath = "//../previews/"
+    # Der Render-Pfad ist ein fester Puffer: hinter dem neuen, kürzeren Pfad stünde sonst der alte (z. B. ein
+    # Prüfbild-Ordner) noch in der Datei. Erst mit Füllzeichen überschreiben, dann setzen.
+    for sc in bpy.data.scenes:
+        sc.render.filepath = "x" * 1000
+        sc.render.filepath = "//../previews/"
     ziel = os.path.join(repo, "blender", "tycoon_modelle.blend")
     os.makedirs(os.path.dirname(ziel), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=ziel, compress=True, relative_remap=True)
