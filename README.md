@@ -17,15 +17,15 @@ ohne Bilddateien und ohne fremde Modelle.
 | Datei | Inhalt | Modelle | Dreiecke | Größe |
 |---|---|---:|---:|---:|
 | `models.json` | Figuren: Spieler, erste Kunden, Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 78 | 31.662 | 2,05 MB |
-| `models_figuren.json` | Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund | – | – | noch nicht gebaut |
+| `models_figuren.json` | Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund | 78 | 17.968 | 0,81 MB |
 | `models_welt2.json` | Welt 2: Garage mit 3D-Druckern | 23 | 6.403 | 0,43 MB |
-| `models_welt3.json` | Welt 3: Laden und Foodtruck | – | – | noch nicht gebaut |
-| `models_welt4.json` | Welt 4: Büro | – | – | noch nicht gebaut |
-| `models_welt5.json` | Welt 5: Casino | – | – | noch nicht gebaut |
-| `models_welt6.json` | Welt 6: Fabrik und Wolkenkratzer | – | – | noch nicht gebaut |
-| `models_wohnen.json` | Wohnen | – | – | noch nicht gebaut |
-| `models_fahrzeuge.json` | Fahrzeuge | – | – | noch nicht gebaut |
-| `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | – | – | noch nicht gebaut |
+| `models_welt3.json` | Welt 3: Laden und Foodtruck | 10 | 7.391 | 0,51 MB |
+| `models_welt4.json` | Welt 4: Büro | 11 | 6.074 | 0,41 MB |
+| `models_welt5.json` | Welt 5: Casino | 21 | 12.953 | 0,87 MB |
+| `models_welt6.json` | Welt 6: Fabrik und Wolkenkratzer | 17 | 9.626 | 0,67 MB |
+| `models_wohnen.json` | Wohnen | 20 | 10.282 | 0,68 MB |
+| `models_fahrzeuge.json` | Fahrzeuge | 7 | 5.272 | 0,38 MB |
+| `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | 25 | 7.709 | 0,65 MB |
 <!-- /DATEIEN -->
 
 Außerdem:
@@ -119,6 +119,18 @@ vom Spiel um seinen Ursprung gedreht oder verschoben. Höchstens 6 Teile pro Rah
   steht die Figur auf Z = 0, mittig, Arme hängend, Beine gerade. Arme und Beine sind am Gelenk geschlossen
   und reichen in den Rumpf hinein, damit beim Drehen keine Lücke aufgeht.
 - **Dreiecke:** bei Figuren gilt die Grenze für die Summe aller Teile.
+- **Hund:** `hund_rumpf`, `hund_kopf` und vier Beine `hund_bein_vl`, `hund_bein_vr`, `hund_bein_hl`,
+  `hund_bein_hr` (jedes Bein hat ein eigenes Gelenk, darum vier Modelle).
+- **Schneehauben:** `schnee_*` sind Andockteile ihrer Dächer; das Spiel blendet sie bei Schnee ein. Die drei
+  Marktstände teilen sich `schnee_marktstand`.
+
+### Straßen-Raster
+
+Straßen-Stücke liegen im 4-m-Raster, gefahren wird entlang Y. Die Asphalt-Oberkante ist z = 0 (dort stehen die
+Räder), Gehweg und Rasen haben ihre Oberkante bei 0,15 m. Ein Stück ist ein Fahrstreifen: am Rand −X die Rinne
+vor dem Bordstein (der Bordstein gehört zum Gehweg-Stück), am Rand +X die halbe Mittellinie. Eine zweispurige
+Straße sind zwei Stücke nebeneinander, das zweite um 180° gedreht. Kurve und Kreuzung sind Felder aus 2 × 2
+Stücken; wie sie gedreht werden, steht in den Hinweisen der Modelle und in `scripts/modelle_stadt.py`.
 
 ### Waffelstände: wo Kunde und Verkäufer stehen
 
@@ -160,13 +172,101 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 | `taube` | `taube_fluegel_r` | -0,050, -0,050, 0,172 | Gelenk |
 | `taube` | `taube_kopf` | 0,000, -0,066, 0,172 | Gelenk |
 | `taube` | `taube_rumpf` | 0,000, 0,010, 0,100 | Gelenk |
+| `spieler2` | `spieler2_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
+| `spieler2` | `spieler2_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
+| `spieler2` | `spieler2_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
+| `spieler2` | `spieler2_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
+| `spieler2` | `spieler2_kopf` | 0,000, 0,000, 1,452 | Gelenk |
+| `spieler2` | `spieler2_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
+| `spieler3` | `spieler3_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
+| `spieler3` | `spieler3_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
+| `spieler3` | `spieler3_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
+| `spieler3` | `spieler3_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
+| `spieler3` | `spieler3_kopf` | 0,000, 0,000, 1,454 | Gelenk |
+| `spieler3` | `spieler3_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
+| `spieler4` | `spieler4_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
+| `spieler4` | `spieler4_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
+| `spieler4` | `spieler4_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
+| `spieler4` | `spieler4_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
+| `spieler4` | `spieler4_kopf` | 0,000, 0,000, 1,454 | Gelenk |
+| `spieler4` | `spieler4_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
+| `kunde_vip` | `kunde_vip_arm_l` | 0,171, 0,000, 1,372 | Gelenk |
+| `kunde_vip` | `kunde_vip_arm_r` | -0,171, 0,000, 1,372 | Gelenk |
+| `kunde_vip` | `kunde_vip_bein_l` | 0,093, 0,000, 0,906 | Gelenk |
+| `kunde_vip` | `kunde_vip_bein_r` | -0,093, 0,000, 0,906 | Gelenk |
+| `kunde_vip` | `kunde_vip_kopf` | 0,000, 0,000, 1,446 | Gelenk |
+| `kunde_vip` | `kunde_vip_rumpf` | 0,000, 0,000, 0,906 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_arm_l` | 0,182, 0,000, 1,411 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_arm_r` | -0,182, 0,000, 1,411 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_bein_l` | 0,095, 0,000, 0,925 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_bein_r` | -0,095, 0,000, 0,925 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_kopf` | 0,000, 0,000, 1,481 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_rumpf` | 0,000, 0,000, 0,925 | Gelenk |
+| `kunde_kind` | `kunde_kind_arm_l` | 0,120, 0,000, 0,968 | Gelenk |
+| `kunde_kind` | `kunde_kind_arm_r` | -0,120, 0,000, 0,968 | Gelenk |
+| `kunde_kind` | `kunde_kind_bein_l` | 0,069, 0,000, 0,600 | Gelenk |
+| `kunde_kind` | `kunde_kind_bein_r` | -0,069, 0,000, 0,600 | Gelenk |
+| `kunde_kind` | `kunde_kind_kopf` | 0,000, 0,000, 1,017 | Gelenk |
+| `kunde_kind` | `kunde_kind_rumpf` | 0,000, 0,000, 0,600 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_arm_l` | 0,174, 0,000, 1,347 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_arm_r` | -0,174, 0,000, 1,347 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_bein_l` | 0,091, 0,000, 0,884 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_bein_r` | -0,091, 0,000, 0,884 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_kopf` | 0,000, 0,000, 1,389 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_rumpf` | 0,000, 0,000, 0,884 | Gelenk |
+| `hund` | `hund_bein_hl` | 0,084, 0,230, 0,375 | Gelenk |
+| `hund` | `hund_bein_hr` | -0,084, 0,230, 0,375 | Gelenk |
+| `hund` | `hund_bein_vl` | 0,080, -0,220, 0,370 | Gelenk |
+| `hund` | `hund_bein_vr` | -0,080, -0,220, 0,370 | Gelenk |
+| `hund` | `hund_kopf` | 0,000, -0,220, 0,410 | Gelenk |
+| `hund` | `hund_rumpf` | 0,000, 0,000, 0,380 | Gelenk |
+| `verkaeufer` | `verkaeufer_arm_l` | 0,167, 0,000, 1,341 | Gelenk |
+| `verkaeufer` | `verkaeufer_arm_r` | -0,167, 0,000, 1,341 | Gelenk |
+| `verkaeufer` | `verkaeufer_bein_l` | 0,091, 0,000, 0,885 | Gelenk |
+| `verkaeufer` | `verkaeufer_bein_r` | -0,091, 0,000, 0,885 | Gelenk |
+| `verkaeufer` | `verkaeufer_kopf` | 0,000, 0,000, 1,399 | Gelenk |
+| `verkaeufer` | `verkaeufer_rumpf` | 0,000, 0,000, 0,885 | Gelenk |
+| `buero` | `buero_arm_l` | 0,182, 0,000, 1,411 | Gelenk |
+| `buero` | `buero_arm_r` | -0,182, 0,000, 1,411 | Gelenk |
+| `buero` | `buero_bein_l` | 0,095, 0,000, 0,925 | Gelenk |
+| `buero` | `buero_bein_r` | -0,095, 0,000, 0,925 | Gelenk |
+| `buero` | `buero_kopf` | 0,000, 0,000, 1,475 | Gelenk |
+| `buero` | `buero_rumpf` | 0,000, 0,000, 0,925 | Gelenk |
+| `arbeiter` | `arbeiter_arm_l` | 0,186, 0,000, 1,443 | Gelenk |
+| `arbeiter` | `arbeiter_arm_r` | -0,186, 0,000, 1,443 | Gelenk |
+| `arbeiter` | `arbeiter_bein_l` | 0,097, 0,000, 0,946 | Gelenk |
+| `arbeiter` | `arbeiter_bein_r` | -0,097, 0,000, 0,946 | Gelenk |
+| `arbeiter` | `arbeiter_kopf` | 0,000, 0,000, 1,486 | Gelenk |
+| `arbeiter` | `arbeiter_rumpf` | 0,000, 0,000, 0,946 | Gelenk |
+| `croupier` | `croupier_arm_l` | 0,169, 0,000, 1,357 | Gelenk |
+| `croupier` | `croupier_arm_r` | -0,169, 0,000, 1,357 | Gelenk |
+| `croupier` | `croupier_bein_l` | 0,092, 0,000, 0,896 | Gelenk |
+| `croupier` | `croupier_bein_r` | -0,092, 0,000, 0,896 | Gelenk |
+| `croupier` | `croupier_kopf` | 0,000, 0,000, 1,432 | Gelenk |
+| `croupier` | `croupier_rumpf` | 0,000, 0,000, 0,896 | Gelenk |
+| `tuersteher` | `tuersteher_arm_l` | 0,230, 0,000, 1,522 | Gelenk |
+| `tuersteher` | `tuersteher_arm_r` | -0,230, 0,000, 1,522 | Gelenk |
+| `tuersteher` | `tuersteher_bein_l` | 0,117, 0,000, 0,998 | Gelenk |
+| `tuersteher` | `tuersteher_bein_r` | -0,117, 0,000, 0,998 | Gelenk |
+| `tuersteher` | `tuersteher_kopf` | 0,000, 0,000, 1,623 | Gelenk |
+| `tuersteher` | `tuersteher_rumpf` | 0,000, 0,000, 0,998 | Gelenk |
 | `startzimmer` | `fenster_klebeband` | -0,760, 1,600, 0,000 | wechselbar |
 | `startzimmer` | `startzimmer_tuer` | 0,620, 1,545, 0,000 | beweglich |
+| `altbau_dach` | `schnee_altbau` | 0,000, 0,000, 0,000 | ein-/ausblendbar |
+| `plattenbau_dach` | `schnee_plattenbau` | 0,000, 0,000, 0,000 | ein-/ausblendbar |
+| `kiosk` | `schnee_kiosk` | -0,120, 0,176, 0,000 | ein-/ausblendbar |
+| `bushaltestelle` | `schnee_bushaltestelle` | -0,220, 0,070, 0,000 | ein-/ausblendbar |
+| `marktstand_obst` | `schnee_marktstand` | 0,000, 0,007, 0,000 | ein-/ausblendbar |
+| `marktstand_blumen` | `schnee_marktstand` | 0,000, 0,007, 0,000 | ein-/ausblendbar |
+| `marktstand_fisch` | `schnee_marktstand` | 0,000, 0,007, 0,000 | ein-/ausblendbar |
+| `waffelstand_1` | `schnee_waffelstand_1` | 0,275, -0,400, 0,000 | ein-/ausblendbar |
 | `waffelstand_1` | `waffeleisen_deckel` | 0,475, -0,610, 0,820 | beweglich |
 | `waffelstand_2` | `kasse_schublade` | 0,620, -0,213, 1,002 | beweglich |
+| `waffelstand_2` | `schnee_waffelstand_2` | 0,000, 0,007, 0,000 | ein-/ausblendbar |
 | `waffelstand_2` | `waffeleisen_deckel` | -0,550, -0,603, 1,070 | beweglich |
 | `waffelstand_2` | `waffeleisen_deckel_2` (= `waffeleisen_deckel`) | -0,120, -0,603, 1,070 | beweglich |
 | `waffelstand_3` | `kasse_schublade` | 1,090, -0,258, 1,462 | beweglich |
+| `waffelstand_3` | `schnee_waffelstand_3` | 0,140, 0,292, 0,000 | ein-/ausblendbar |
 | `waffelstand_3` | `waffeleisen_deckel` | 0,190, -0,648, 1,530 | beweglich |
 | `waffelstand_3` | `waffeleisen_deckel_2` (= `waffeleisen_deckel`) | 0,560, -0,648, 1,530 | beweglich |
 | `waffeleisen` | `waffeleisen_deckel` | 0,000, -0,199, 0,080 | beweglich |
@@ -194,12 +294,56 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 | `drucker_2` | `drucker_2_kopf` | 0,010, -0,059, 0,300 | beweglich |
 | `drucker_3` | `drucker_3_bett` | -0,131, -0,005, 0,840 | beweglich |
 | `drucker_3` | `drucker_3_kopf` | -0,131, -0,005, 0,842 | beweglich |
+| `theke` | `kasse_schublade` | 0,550, 0,223, 0,972 | beweglich |
+| `foodtruck` | `foodtruck_klappe` | -1,085, 0,358, 2,330 | beweglich |
+| `foodtruck` | `pkw_rad` | 0,900, -1,742, 0,314 | Rad |
+| `foodtruck` | `pkw_rad_2` (= `pkw_rad`) | -0,900, -1,742, 0,314 | Rad |
+| `foodtruck` | `pkw_rad_3` (= `pkw_rad`) | 0,900, 1,808, 0,314 | Rad |
+| `foodtruck` | `pkw_rad_4` (= `pkw_rad`) | -0,900, 1,808, 0,314 | Rad |
+| `aufzugtuer` | `aufzugtuer_fluegel` | -0,275, -0,030, 0,010 | beweglich |
+| `aufzugtuer` | `aufzugtuer_fluegel_2` (= `aufzugtuer_fluegel`) | 0,275, -0,030, 0,010 | beweglich |
+| `spielautomat` | `spielautomat_walze` | -0,180, -0,088, 1,160 | beweglich |
+| `spielautomat` | `spielautomat_walze_2` (= `spielautomat_walze`) | -0,040, -0,088, 1,160 | beweglich |
+| `spielautomat` | `spielautomat_walze_3` (= `spielautomat_walze`) | 0,100, -0,088, 1,160 | beweglich |
+| `roulette_tisch` | `roulette_kessel` | -0,800, 0,000, 0,890 | beweglich |
+| `gluecksrad` | `gluecksrad_scheibe` | 0,000, -0,049, 1,700 | beweglich |
+| `kisten_station` | `kisten_deckel` | 0,000, 0,230, 1,120 | beweglich |
+| `roboterarm` | `roboterarm_drehteil` | 0,000, 0,000, 0,450 | beweglich |
+| `roboterarm` | `roboterarm_greifer` | 0,000, -0,720, 1,600 | beweglich |
+| `roboterarm` | `roboterarm_oberarm` | 0,000, 0,000, 0,850 | beweglich |
+| `roboterarm` | `roboterarm_unterarm` | 0,000, 0,000, 1,600 | beweglich |
+| `gabelstapler` | `gabelstapler_gabel` | 0,000, -1,260, 0,000 | beweglich |
+| `lkw` | `lkw_rad` | 1,060, -3,668, 0,510 | Rad |
+| `lkw` | `lkw_rad_2` (= `lkw_rad`) | -1,060, -3,668, 0,510 | Rad |
+| `lkw` | `lkw_rad_3` (= `lkw_rad`) | 1,060, 1,932, 0,510 | Rad |
+| `lkw` | `lkw_rad_4` (= `lkw_rad`) | -1,060, 1,932, 0,510 | Rad |
+| `lkw` | `lkw_rad_5` (= `lkw_rad`) | 0,730, 1,932, 0,510 | Rad |
+| `lkw` | `lkw_rad_6` (= `lkw_rad`) | -0,730, 1,932, 0,510 | Rad |
+| `villa_garage` | `villa_garagentor` | 0,010, -2,954, 2,330 | beweglich |
+| `e_roller` | `roller_rad` | 0,000, -0,430, 0,108 | Rad |
+| `e_roller` | `roller_rad_2` (= `roller_rad`) | 0,000, 0,410, 0,108 | Rad |
+| `kleinwagen` | `pkw_rad` | 0,700, -1,198, 0,314 | Rad |
+| `kleinwagen` | `pkw_rad_2` (= `pkw_rad`) | -0,700, -1,198, 0,314 | Rad |
+| `kleinwagen` | `pkw_rad_3` (= `pkw_rad`) | 0,700, 1,222, 0,314 | Rad |
+| `kleinwagen` | `pkw_rad_4` (= `pkw_rad`) | -0,700, 1,222, 0,314 | Rad |
+| `lieferwagen` | `pkw_rad` | 0,800, -1,723, 0,314 | Rad |
+| `lieferwagen` | `pkw_rad_2` (= `pkw_rad`) | -0,800, -1,723, 0,314 | Rad |
+| `lieferwagen` | `pkw_rad_3` (= `pkw_rad`) | 0,800, 1,557, 0,314 | Rad |
+| `lieferwagen` | `pkw_rad_4` (= `pkw_rad`) | -0,800, 1,557, 0,314 | Rad |
+| `sportwagen` | `sportwagen_rad` | 0,800, -1,375, 0,334 | Rad |
+| `sportwagen` | `sportwagen_rad_2` (= `sportwagen_rad`) | -0,800, -1,375, 0,334 | Rad |
+| `sportwagen` | `sportwagen_rad_3` (= `sportwagen_rad`) | 0,800, 1,305, 0,334 | Rad |
+| `sportwagen` | `sportwagen_rad_4` (= `sportwagen_rad`) | -0,800, 1,305, 0,334 | Rad |
+| `limousine` | `pkw_rad` | 0,810, -1,617, 0,314 | Rad |
+| `limousine` | `pkw_rad_2` (= `pkw_rad`) | -0,810, -1,617, 0,314 | Rad |
+| `limousine` | `pkw_rad_3` (= `pkw_rad`) | 0,810, 1,603, 0,314 | Rad |
+| `limousine` | `pkw_rad_4` (= `pkw_rad`) | -0,810, 1,603, 0,314 | Rad |
 <!-- /PUNKTE -->
 
 ## Modelle
 
 <!-- MODELLE -->
-101 von 288 Modellen gebaut, zusammen 38.065 Dreiecke.
+290 von 290 Modellen gebaut, zusammen 115.340 Dreiecke.
 
 ### Figuren: Spieler, erste Kunden, Taube (`models.json`)
 
@@ -321,6 +465,105 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 | <img src="previews/pkw_rad.png" width="110" alt="pkw_rad"> | **Auto-Rad**<br>`pkw_rad` | 286 / 300 | 0,21 × 0,63 × 0,63 | chrom, metall, plastik |
 | <img src="previews/bus_rad.png" width="110" alt="bus_rad"> | **Bus-Rad**<br>`bus_rad` | 288 / 300 | 0,30 × 0,98 × 0,98<br>(vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander) | chrom, metall, plastik |
 
+### Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund (`models_figuren.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/spieler2_kopf.png" width="110" alt="spieler2_kopf"> | **Spieler, Stufe 2 – Kopf**<br>`spieler2_kopf` | 367 / 1500 | 0,20 × 0,23 × 0,34 | plastik, stoff |
+| <img src="previews/spieler2_rumpf.png" width="110" alt="spieler2_rumpf"> | **Spieler, Stufe 2 – Rumpf**<br>`spieler2_rumpf` | 374 / 1500 | 0,38 × 0,24 × 0,65 | stoff |
+| <img src="previews/spieler2_arm_l.png" width="110" alt="spieler2_arm_l"> | **Spieler, Stufe 2 – linker Arm**<br>`spieler2_arm_l` | 149 / 1500 | 0,14 × 0,11 × 0,78 | plastik, stoff |
+| <img src="previews/spieler2_arm_r.png" width="110" alt="spieler2_arm_r"> | **Spieler, Stufe 2 – rechter Arm**<br>`spieler2_arm_r` | 149 / 1500 | 0,14 × 0,11 × 0,78 | plastik, stoff |
+| <img src="previews/spieler2_bein_l.png" width="110" alt="spieler2_bein_l"> | **Spieler, Stufe 2 – linkes Bein**<br>`spieler2_bein_l` | 142 / 1500 | 0,16 × 0,30 × 0,97 | plastik, stoff |
+| <img src="previews/spieler2_bein_r.png" width="110" alt="spieler2_bein_r"> | **Spieler, Stufe 2 – rechtes Bein**<br>`spieler2_bein_r` | 142 / 1500 | 0,16 × 0,30 × 0,97 | plastik, stoff |
+| <img src="previews/spieler3_kopf.png" width="110" alt="spieler3_kopf"> | **Spieler, Stufe 3 – Kopf**<br>`spieler3_kopf` | 367 / 1500 | 0,20 × 0,23 × 0,34 | plastik, stoff |
+| <img src="previews/spieler3_rumpf.png" width="110" alt="spieler3_rumpf"> | **Spieler, Stufe 3 – Rumpf**<br>`spieler3_rumpf` | 431 / 1500 | 0,39 × 0,24 × 0,65 | gold, plastik, stoff |
+| <img src="previews/spieler3_arm_l.png" width="110" alt="spieler3_arm_l"> | **Spieler, Stufe 3 – linker Arm**<br>`spieler3_arm_l` | 165 / 1500 | 0,15 × 0,12 × 0,78 | plastik, stoff |
+| <img src="previews/spieler3_arm_r.png" width="110" alt="spieler3_arm_r"> | **Spieler, Stufe 3 – rechter Arm**<br>`spieler3_arm_r` | 165 / 1500 | 0,15 × 0,12 × 0,78 | plastik, stoff |
+| <img src="previews/spieler3_bein_l.png" width="110" alt="spieler3_bein_l"> | **Spieler, Stufe 3 – linkes Bein**<br>`spieler3_bein_l` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
+| <img src="previews/spieler3_bein_r.png" width="110" alt="spieler3_bein_r"> | **Spieler, Stufe 3 – rechtes Bein**<br>`spieler3_bein_r` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
+| <img src="previews/spieler4_kopf.png" width="110" alt="spieler4_kopf"> | **Spieler, Stufe 4 – Kopf**<br>`spieler4_kopf` | 381 / 1500 | 0,20 × 0,23 × 0,34 | lack, plastik, stoff |
+| <img src="previews/spieler4_rumpf.png" width="110" alt="spieler4_rumpf"> | **Spieler, Stufe 4 – Rumpf**<br>`spieler4_rumpf` | 403 / 1500 | 0,39 × 0,25 × 0,65 | plastik, stoff |
+| <img src="previews/spieler4_arm_l.png" width="110" alt="spieler4_arm_l"> | **Spieler, Stufe 4 – linker Arm**<br>`spieler4_arm_l` | 197 / 1500 | 0,16 × 0,11 × 0,78 | gold, keramik, plastik, stoff |
+| <img src="previews/spieler4_arm_r.png" width="110" alt="spieler4_arm_r"> | **Spieler, Stufe 4 – rechter Arm**<br>`spieler4_arm_r` | 149 / 1500 | 0,15 × 0,11 × 0,78 | plastik, stoff |
+| <img src="previews/spieler4_bein_l.png" width="110" alt="spieler4_bein_l"> | **Spieler, Stufe 4 – linkes Bein**<br>`spieler4_bein_l` | 142 / 1500 | 0,16 × 0,31 × 0,98 | lack, plastik, stoff |
+| <img src="previews/spieler4_bein_r.png" width="110" alt="spieler4_bein_r"> | **Spieler, Stufe 4 – rechtes Bein**<br>`spieler4_bein_r` | 142 / 1500 | 0,16 × 0,31 × 0,98 | lack, plastik, stoff |
+| <img src="previews/kunde_vip_kopf.png" width="110" alt="kunde_vip_kopf"> | **Kundin – Kopf**<br>`kunde_vip_kopf` | 417 / 1500 | 0,18 × 0,22 × 0,37 | plastik, stoff |
+| <img src="previews/kunde_vip_rumpf.png" width="110" alt="kunde_vip_rumpf"> | **Kundin – Rumpf**<br>`kunde_vip_rumpf` | 421 / 1500 | 0,48 × 0,31 × 0,86 | gold, stoff |
+| <img src="previews/kunde_vip_arm_l.png" width="110" alt="kunde_vip_arm_l"> | **Kundin – linker Arm**<br>`kunde_vip_arm_l` | 209 / 1500 | 0,17 × 0,24 × 0,89 | gold, lack, plastik, stoff |
+| <img src="previews/kunde_vip_arm_r.png" width="110" alt="kunde_vip_arm_r"> | **Kundin – rechter Arm**<br>`kunde_vip_arm_r` | 149 / 1500 | 0,17 × 0,13 × 0,76 | plastik, stoff |
+| <img src="previews/kunde_vip_bein_l.png" width="110" alt="kunde_vip_bein_l"> | **Kundin – linkes Bein**<br>`kunde_vip_bein_l` | 142 / 1500 | 0,16 × 0,30 × 0,97 | lack, plastik, stoff |
+| <img src="previews/kunde_vip_bein_r.png" width="110" alt="kunde_vip_bein_r"> | **Kundin – rechtes Bein**<br>`kunde_vip_bein_r` | 142 / 1500 | 0,16 × 0,30 × 0,97 | lack, plastik, stoff |
+| <img src="previews/kunde_kritiker_kopf.png" width="110" alt="kunde_kritiker_kopf"> | **Kunde – Kopf**<br>`kunde_kritiker_kopf` | 421 / 1500 | 0,20 × 0,23 × 0,33 | metall, plastik, stoff |
+| <img src="previews/kunde_kritiker_rumpf.png" width="110" alt="kunde_kritiker_rumpf"> | **Kunde – Rumpf**<br>`kunde_kritiker_rumpf` | 404 / 1500 | 0,38 × 0,24 × 0,67 | plastik, stoff |
+| <img src="previews/kunde_kritiker_arm_l.png" width="110" alt="kunde_kritiker_arm_l"> | **Kunde – linker Arm**<br>`kunde_kritiker_arm_l` | 191 / 1500 | 0,24 × 0,43 × 0,38<br>(Unterarm nach vorne, hält den Notizblock (Papier als schild-Fläche mit UV 0–1)) | lack, metall, plastik, schild, stoff |
+| <img src="previews/kunde_kritiker_arm_r.png" width="110" alt="kunde_kritiker_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kritiker_arm_r` | 187 / 1500 | 0,30 × 0,42 × 0,38<br>(Unterarm nach vorne, hält den Stift) | plastik, stoff |
+| <img src="previews/kunde_kritiker_bein_l.png" width="110" alt="kunde_kritiker_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kritiker_bein_l` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
+| <img src="previews/kunde_kritiker_bein_r.png" width="110" alt="kunde_kritiker_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kritiker_bein_r` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
+| <img src="previews/kunde_kind_kopf.png" width="110" alt="kunde_kind_kopf"> | **Kunde – Kopf**<br>`kunde_kind_kopf` | 359 / 1500 | 0,18 × 0,21 × 0,31 | plastik, stoff |
+| <img src="previews/kunde_kind_rumpf.png" width="110" alt="kunde_kind_rumpf"> | **Kunde – Rumpf**<br>`kunde_kind_rumpf` | 456 / 1500 | 0,28 × 0,33 × 0,49 | plastik, stoff |
+| <img src="previews/kunde_kind_arm_l.png" width="110" alt="kunde_kind_arm_l"> | **Kunde – linker Arm**<br>`kunde_kind_arm_l` | 149 / 1500 | 0,095 × 0,088 × 0,574 | plastik, stoff |
+| <img src="previews/kunde_kind_arm_r.png" width="110" alt="kunde_kind_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kind_arm_r` | 149 / 1500 | 0,095 × 0,088 × 0,574 | plastik, stoff |
+| <img src="previews/kunde_kind_bein_l.png" width="110" alt="kunde_kind_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kind_bein_l` | 174 / 1500 | 0,12 × 0,22 × 0,64 | plastik, stoff |
+| <img src="previews/kunde_kind_bein_r.png" width="110" alt="kunde_kind_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kind_bein_r` | 174 / 1500 | 0,12 × 0,22 × 0,64 | plastik, stoff |
+| <img src="previews/kunde_rentner_kopf.png" width="110" alt="kunde_rentner_kopf"> | **Kunde – Kopf**<br>`kunde_rentner_kopf` | 438 / 1500 | 0,20 × 0,27 × 0,34 | plastik, stoff |
+| <img src="previews/kunde_rentner_rumpf.png" width="110" alt="kunde_rentner_rumpf"> | **Kunde – Rumpf**<br>`kunde_rentner_rumpf` | 426 / 1500 | 0,39 × 0,25 × 0,61 | plastik, stoff |
+| <img src="previews/kunde_rentner_arm_l.png" width="110" alt="kunde_rentner_arm_l"> | **Kunde – linker Arm**<br>`kunde_rentner_arm_l` | 149 / 1500 | 0,15 × 0,12 × 0,76 | plastik, stoff |
+| <img src="previews/kunde_rentner_arm_r.png" width="110" alt="kunde_rentner_arm_r"> | **Kunde – rechter Arm**<br>`kunde_rentner_arm_r` | 197 / 1500 | 0,34 × 0,79 × 0,88<br>(hält die Leine; ihr Karabiner hängt bei (−0,45, −0,73, 0,51) m im Raum der Figur an der Öse des Halsbands, wenn der Hund (Rahmen hund) mit Ursprung (−0,45, −0,55, 0) neben ihm läuft) | metall, plastik, stoff |
+| <img src="previews/kunde_rentner_bein_l.png" width="110" alt="kunde_rentner_bein_l"> | **Kunde – linkes Bein**<br>`kunde_rentner_bein_l` | 142 / 1500 | 0,17 × 0,31 × 0,95 | lack, plastik, stoff |
+| <img src="previews/kunde_rentner_bein_r.png" width="110" alt="kunde_rentner_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_rentner_bein_r` | 142 / 1500 | 0,17 × 0,31 × 0,95 | lack, plastik, stoff |
+| <img src="previews/hund_rumpf.png" width="110" alt="hund_rumpf"> | **Hund – Rumpf**<br>`hund_rumpf` | 147 / 1500 | 0,24 × 0,88 × 0,23 | stoff |
+| <img src="previews/hund_kopf.png" width="110" alt="hund_kopf"> | **Hund – Kopf**<br>`hund_kopf` | 220 / 1500 | 0,20 × 0,42 × 0,28<br>(mit Halsband; dessen Öse (für die Leine des Rentners) liegt bei (0, −0,18, 0,51) m im Raum des Hundes) | gold, plastik, stoff |
+| <img src="previews/hund_bein_vl.png" width="110" alt="hund_bein_vl"> | **Hund – linkes Vorderbein**<br>`hund_bein_vl` | 80 / 1500 | 0,092 × 0,125 × 0,435 | stoff |
+| <img src="previews/hund_bein_vr.png" width="110" alt="hund_bein_vr"> | **Hund – rechtes Vorderbein**<br>`hund_bein_vr` | 80 / 1500 | 0,092 × 0,125 × 0,435 | stoff |
+| <img src="previews/hund_bein_hl.png" width="110" alt="hund_bein_hl"> | **Hund – linkes Hinterbein**<br>`hund_bein_hl` | 80 / 1500 | 0,11 × 0,18 × 0,44 | stoff |
+| <img src="previews/hund_bein_hr.png" width="110" alt="hund_bein_hr"> | **Hund – rechtes Hinterbein**<br>`hund_bein_hr` | 80 / 1500 | 0,11 × 0,18 × 0,44 | stoff |
+| <img src="previews/verkaeufer_kopf.png" width="110" alt="verkaeufer_kopf"> | **Mitarbeiterin – Kopf**<br>`verkaeufer_kopf` | 457 / 1500 | 0,20 × 0,34 × 0,33 | plastik, stoff |
+| <img src="previews/verkaeufer_rumpf.png" width="110" alt="verkaeufer_rumpf"> | **Mitarbeiterin – Rumpf**<br>`verkaeufer_rumpf` | 430 / 1500 | 0,34 × 0,25 × 0,81 | stoff |
+| <img src="previews/verkaeufer_arm_l.png" width="110" alt="verkaeufer_arm_l"> | **Mitarbeiterin – linker Arm**<br>`verkaeufer_arm_l` | 149 / 1500 | 0,128 × 0,099 × 0,731 | plastik, stoff |
+| <img src="previews/verkaeufer_arm_r.png" width="110" alt="verkaeufer_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`verkaeufer_arm_r` | 149 / 1500 | 0,128 × 0,099 × 0,731 | plastik, stoff |
+| <img src="previews/verkaeufer_bein_l.png" width="110" alt="verkaeufer_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`verkaeufer_bein_l` | 142 / 1500 | 0,16 × 0,28 × 0,95 | plastik, stoff |
+| <img src="previews/verkaeufer_bein_r.png" width="110" alt="verkaeufer_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`verkaeufer_bein_r` | 142 / 1500 | 0,16 × 0,28 × 0,95 | plastik, stoff |
+| <img src="previews/buero_kopf.png" width="110" alt="buero_kopf"> | **Mitarbeiter – Kopf**<br>`buero_kopf` | 453 / 1500 | 0,20 × 0,23 × 0,33 | plastik, stoff |
+| <img src="previews/buero_rumpf.png" width="110" alt="buero_rumpf"> | **Mitarbeiter – Rumpf**<br>`buero_rumpf` | 330 / 1500 | 0,38 × 0,24 × 0,66 | plastik, schild, stoff |
+| <img src="previews/buero_arm_l.png" width="110" alt="buero_arm_l"> | **Mitarbeiter – linker Arm**<br>`buero_arm_l` | 149 / 1500 | 0,15 × 0,12 × 0,79 | plastik, stoff |
+| <img src="previews/buero_arm_r.png" width="110" alt="buero_arm_r"> | **Mitarbeiter – rechter Arm**<br>`buero_arm_r` | 213 / 1500 | 0,19 × 0,45 × 0,37 | plastik, stoff |
+| <img src="previews/buero_bein_l.png" width="110" alt="buero_bein_l"> | **Mitarbeiter – linkes Bein**<br>`buero_bein_l` | 142 / 1500 | 0,16 × 0,32 × 0,99 | lack, plastik, stoff |
+| <img src="previews/buero_bein_r.png" width="110" alt="buero_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`buero_bein_r` | 142 / 1500 | 0,16 × 0,32 × 0,99 | lack, plastik, stoff |
+| <img src="previews/arbeiter_kopf.png" width="110" alt="arbeiter_kopf"> | **Mitarbeiter – Kopf**<br>`arbeiter_kopf` | 475 / 1500 | 0,23 × 0,32 × 0,37 | lack, plastik, stoff |
+| <img src="previews/arbeiter_rumpf.png" width="110" alt="arbeiter_rumpf"> | **Mitarbeiter – Rumpf**<br>`arbeiter_rumpf` | 368 / 1500 | 0,43 × 0,27 × 0,65 | plastik, stoff |
+| <img src="previews/arbeiter_arm_l.png" width="110" alt="arbeiter_arm_l"> | **Mitarbeiter – linker Arm**<br>`arbeiter_arm_l` | 149 / 1500 | 0,17 × 0,13 × 0,81 | stoff |
+| <img src="previews/arbeiter_arm_r.png" width="110" alt="arbeiter_arm_r"> | **Mitarbeiter – rechter Arm**<br>`arbeiter_arm_r` | 149 / 1500 | 0,17 × 0,13 × 0,81 | stoff |
+| <img src="previews/arbeiter_bein_l.png" width="110" alt="arbeiter_bein_l"> | **Mitarbeiter – linkes Bein**<br>`arbeiter_bein_l` | 174 / 1500 | 0,18 × 0,31 × 1,02 | plastik, stoff |
+| <img src="previews/arbeiter_bein_r.png" width="110" alt="arbeiter_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`arbeiter_bein_r` | 174 / 1500 | 0,18 × 0,31 × 1,02 | plastik, stoff |
+| <img src="previews/croupier_kopf.png" width="110" alt="croupier_kopf"> | **Mitarbeiterin – Kopf**<br>`croupier_kopf` | 443 / 1500 | 0,17 × 0,27 × 0,32 | gold, plastik, stoff |
+| <img src="previews/croupier_rumpf.png" width="110" alt="croupier_rumpf"> | **Mitarbeiterin – Rumpf**<br>`croupier_rumpf` | 308 / 1500 | 0,35 × 0,25 × 0,65 | gold, stoff |
+| <img src="previews/croupier_arm_l.png" width="110" alt="croupier_arm_l"> | **Mitarbeiterin – linker Arm**<br>`croupier_arm_l` | 149 / 1500 | 0,12 × 0,43 × 0,43 | plastik, stoff |
+| <img src="previews/croupier_arm_r.png" width="110" alt="croupier_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`croupier_arm_r` | 149 / 1500 | 0,12 × 0,43 × 0,43 | plastik, stoff |
+| <img src="previews/croupier_bein_l.png" width="110" alt="croupier_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`croupier_bein_l` | 142 / 1500 | 0,17 × 0,30 × 0,96 | lack, plastik, stoff |
+| <img src="previews/croupier_bein_r.png" width="110" alt="croupier_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`croupier_bein_r` | 142 / 1500 | 0,17 × 0,30 × 0,96 | lack, plastik, stoff |
+| <img src="previews/tuersteher_kopf.png" width="110" alt="tuersteher_kopf"> | **Türsteher – Kopf**<br>`tuersteher_kopf` | 518 / 1500 | 0,21 × 0,23 × 0,33 | plastik, stoff |
+| <img src="previews/tuersteher_rumpf.png" width="110" alt="tuersteher_rumpf"> | **Türsteher – Rumpf**<br>`tuersteher_rumpf` | 390 / 1500 | 0,51 × 0,30 × 0,75 | plastik, stoff |
+| <img src="previews/tuersteher_arm_l.png" width="110" alt="tuersteher_arm_l"> | **Türsteher – linker Arm**<br>`tuersteher_arm_l` | 149 / 1500 | 0,41 × 0,35 × 0,61 | plastik, stoff |
+| <img src="previews/tuersteher_arm_r.png" width="110" alt="tuersteher_arm_r"> | **Türsteher – rechter Arm**<br>`tuersteher_arm_r` | 149 / 1500 | 0,41 × 0,33 × 0,64 | plastik, stoff |
+| <img src="previews/tuersteher_bein_l.png" width="110" alt="tuersteher_bein_l"> | **Türsteher – linkes Bein**<br>`tuersteher_bein_l` | 142 / 1500 | 0,21 × 0,36 × 1,08 | lack, plastik, stoff |
+| <img src="previews/tuersteher_bein_r.png" width="110" alt="tuersteher_bein_r"> | **Türsteher – rechtes Bein**<br>`tuersteher_bein_r` | 142 / 1500 | 0,21 × 0,36 × 1,08 | lack, plastik, stoff |
+
+Figuren zusammen (Summe der Teile, Grenze 1.500):
+
+- `spieler2` – Spieler, Stufe 2: saubere Freizeitkleidung: 1.323 Dreiecke (Grenze 1.500)
+- `spieler3` – Spieler, Stufe 3: Hemd mit Weste: 1.412 Dreiecke (Grenze 1.500)
+- `spieler4` – Spieler, Stufe 4: Anzug, Uhr, Sonnenbrille: 1.414 Dreiecke (Grenze 1.500)
+- `kunde_vip` – Kundin: VIP mit Pelzmantel und Goldkette: 1.480 Dreiecke (Grenze 1.500)
+- `kunde_kritiker` – Kunde: Restaurantkritiker mit Notizblock: 1.487 Dreiecke (Grenze 1.500)
+- `kunde_kind` – Kunde: Kind: 1.461 Dreiecke (Grenze 1.500)
+- `kunde_rentner` – Kunde: Rentner mit Hundeleine: 1.494 Dreiecke (Grenze 1.500)
+- `hund` – Hund: 687 Dreiecke (Grenze 1.500)
+- `verkaeufer` – Mitarbeiterin: Verkäuferin mit Schürze und Cap: 1.469 Dreiecke (Grenze 1.500)
+- `buero` – Mitarbeiter: Büroangestellter: 1.429 Dreiecke (Grenze 1.500)
+- `arbeiter` – Mitarbeiter: Fabrikarbeiter mit Helm: 1.489 Dreiecke (Grenze 1.500)
+- `croupier` – Mitarbeiterin: Croupière: 1.333 Dreiecke (Grenze 1.500)
+- `tuersteher` – Türsteher: 1.490 Dreiecke (Grenze 1.500)
+
 ### Welt 2: Garage mit 3D-Druckern (`models_welt2.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
@@ -349,7 +592,156 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 | <img src="previews/paket.png" width="110" alt="paket"> | **Paket**<br>`paket` | 52 / 300 | 0,40 × 0,30 × 0,25 | holz, plastik, schild |
 | <img src="previews/paketstapel.png" width="110" alt="paketstapel"> | **Paketstapel**<br>`paketstapel` | 344 / 1000 | 1,20 × 0,80 × 1,30 | holz, plastik, schild |
 
-Noch nicht gebaut (187): `spieler2_kopf`, `spieler2_rumpf`, `spieler2_arm_l`, `spieler2_arm_r`, `spieler2_bein_l`, `spieler2_bein_r`, `spieler3_kopf`, `spieler3_rumpf`, `spieler3_arm_l`, `spieler3_arm_r`, `spieler3_bein_l`, `spieler3_bein_r`, `spieler4_kopf`, `spieler4_rumpf`, `spieler4_arm_l`, `spieler4_arm_r`, `spieler4_bein_l`, `spieler4_bein_r`, `kunde_vip_kopf`, `kunde_vip_rumpf`, `kunde_vip_arm_l`, `kunde_vip_arm_r`, `kunde_vip_bein_l`, `kunde_vip_bein_r`, `kunde_kritiker_kopf`, `kunde_kritiker_rumpf`, `kunde_kritiker_arm_l`, `kunde_kritiker_arm_r`, `kunde_kritiker_bein_l`, `kunde_kritiker_bein_r`, `kunde_kind_kopf`, `kunde_kind_rumpf`, `kunde_kind_arm_l`, `kunde_kind_arm_r`, `kunde_kind_bein_l`, `kunde_kind_bein_r`, `kunde_rentner_kopf`, `kunde_rentner_rumpf`, `kunde_rentner_arm_l`, `kunde_rentner_arm_r`, `kunde_rentner_bein_l`, `kunde_rentner_bein_r`, `hund_rumpf`, `hund_kopf`, `hund_bein_v`, `hund_bein_h`, `verkaeufer_kopf`, `verkaeufer_rumpf`, `verkaeufer_arm_l`, `verkaeufer_arm_r`, `verkaeufer_bein_l`, `verkaeufer_bein_r`, `buero_kopf`, `buero_rumpf`, `buero_arm_l`, `buero_arm_r`, `buero_bein_l`, `buero_bein_r`, `arbeiter_kopf`, `arbeiter_rumpf`, `arbeiter_arm_l`, `arbeiter_arm_r`, `arbeiter_bein_l`, `arbeiter_bein_r`, `croupier_kopf`, `croupier_rumpf`, `croupier_arm_l`, `croupier_arm_r`, `croupier_bein_l`, `croupier_bein_r`, `tuersteher_kopf`, `tuersteher_rumpf`, `tuersteher_arm_l`, `tuersteher_arm_r`, `tuersteher_bein_l`, `tuersteher_bein_r`, `laden_1`, `laden_2`, `laden_3`, `theke`, `tisch`, `stuhl`, `ampel`, `zebrastreifen`, `foodtruck`, `foodtruck_klappe`, `glasfassade`, `empfangstresen`, `schreibtisch`, `buerostuhl`, `monitor`, `bueropflanze`, `kaffeekueche`, `besprechungstisch`, `chefschreibtisch`, `aufzugtuer`, `aufzugtuer_fluegel`, `spielautomat`, `spielautomat_walze`, `roulette_tisch`, `roulette_kessel`, `blackjack_tisch`, `poker_tisch`, `videopoker`, `plinko_wand`, `gluecksrad`, `gluecksrad_scheibe`, `wuerfeltisch`, `keno_bildschirm`, `rubbellos_automat`, `crash_monitor`, `kisten_station`, `kisten_deckel`, `chip_kasse`, `bar`, `kronleuchter`, `roter_teppich`, `casino_schild`, `fabrikhalle`, `fliessband_gerade`, `fliessband_kurve`, `roboterarm`, `roboterarm_drehteil`, `roboterarm_oberarm`, `roboterarm_unterarm`, `roboterarm_greifer`, `gabelstapler`, `gabelstapler_gabel`, `palette`, `lkw`, `lkw_rad`, `laderampe`, `hochhaus_eingang`, `hochhaus_etage`, `hochhaus_dach`, `wohnung_raum`, `wohnung_fassade`, `loft_raum`, `loft_fassade`, `villa_raum`, `villa_fassade`, `sofa`, `bett`, `fernseher`, `kueche`, `pool`, `gartenzaun`, `villa_garage`, `villa_garagentor`, `vitrine`, `sammel_waffeleisen`, `sammel_pokal`, `sammel_statue`, `sammel_modellauto`, `sammel_drucker`, `e_roller`, `roller_rad`, `kleinwagen`, `lieferwagen`, `sportwagen`, `sportwagen_rad`, `limousine`, `strasse_gerade`, `strasse_kurve`, `strasse_kreuzung`, `gehweg`, `rasen`, `baum_linde`, `baum_tanne`, `baum_birke`, `hecke`, `blumenbeet`, `statue`, `kleines_haus`, `kleiner_laden`, `pfuetze`, `regenschirm`, `lichterkette`, `weihnachtsbaum`, `schnee_waffelstand_1`, `schnee_waffelstand_2`, `schnee_waffelstand_3`, `schnee_marktstand`, `schnee_kiosk`, `schnee_bushaltestelle`, `schnee_altbau`, `schnee_plattenbau`
+### Welt 3: Laden und Foodtruck (`models_welt3.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/laden_1.png" width="110" alt="laden_1"> | **Laden 1: leer**<br>`laden_1` | 1218 / 1500 | 8,00 × 9,10 × 3,00 | beton, glas, metall, schild, stein, stoff |
+| <img src="previews/laden_2.png" width="110" alt="laden_2"> | **Laden 2: eingerichtet**<br>`laden_2` | 1388 / 1500 | 8,00 × 9,10 × 3,00 | beton, glas, holz, leuchtend, metall, stoff |
+| <img src="previews/laden_3.png" width="110" alt="laden_3"> | **Laden 3: edel**<br>`laden_3` | 1456 / 1500 | 8,00 × 9,11 × 3,00 | glas, gold, leuchtend, pflanze, stein, stoff |
+| <img src="previews/theke.png" width="110" alt="theke"> | **Ladentheke**<br>`theke` | 568 / 1000 | 2,06 × 0,79 × 1,25<br>(Kundenseite −Y, Verkäufer steht dahinter (+Y); Arbeitsplatte 0,96 m hoch. Die Kassen-Schublade dockt an (fährt nach +Y heraus)) | essen, glas, holz, leuchtend, plastik, stein |
+| <img src="previews/tisch.png" width="110" alt="tisch"> | **Bistrotisch**<br>`tisch` | 484 / 1000 | 0,70 × 0,70 × 0,98<br>(Platte 0,75 m hoch (mit Vase und Blume 0,98 m)) | keramik, metall, pflanze, schild, stein |
+| <img src="previews/stuhl.png" width="110" alt="stuhl"> | **Bistrostuhl**<br>`stuhl` | 480 / 1000 | 0,42 × 0,51 × 0,89<br>(Sitzhöhe 0,46 m, Vorderseite −Y) | holz |
+| <img src="previews/ampel.png" width="110" alt="ampel"> | **Ampel**<br>`ampel` | 294 / 400 | 0,41 × 0,43 × 3,37<br>(Autoampel schaut nach −Y, Fußgängerampel nach +X. Rot, Gelb und Grün sind eigene Teile (Farbe #d8352a, #e8a52a, #3fbf6a): das Spiel schaltet die Phasen über die Farbe) | lack, leuchtend, metall |
+| <img src="previews/zebrastreifen.png" width="110" alt="zebrastreifen"> | **Zebrastreifen-Stück**<br>`zebrastreifen` | 78 / 400 | 4,00 × 4,00 × 0,16<br>(Fahrstreifen entlang Y, Asphalt-Oberkante z = 0, Rinne am Rand −X, Straßenmitte am Rand +X; zweite Spur = dasselbe Stück um 180° gedreht) | beton, lack, metall, stein |
+| <img src="previews/foodtruck.png" width="110" alt="foodtruck"> | **Foodtruck (ohne Räder)**<br>`foodtruck` | 1275 / 1500 | 2,34 × 6,13 × 2,76<br>(Maße der Karosserie allein, Breite über Spiegel und Ablage. Sie schwebt 0,34 m über dem Boden, mit Rädern 3,10 m hoch. Räder wie beim Taxi (pkw_rad vorne links … _4 hinten rechts). Verkaufsluke rechts (−X), 2,40 × 1,05 m, innen Theke auf 1,25 m, Boden 0,55 m) | glas, lack, leuchtend, plastik |
+| <img src="previews/foodtruck_klappe.png" width="110" alt="foodtruck_klappe"> | **Foodtruck-Seitenklappe**<br>`foodtruck_klappe` | 150 / 300 | 0,10 × 2,46 × 1,13<br>(Ursprung in der Scharnierlinie (Oberkante), geschlossen gebaut. Öffnen: um +Y drehen, bei 90° steht sie waagrecht als Vordach nach −X) | lack, plastik |
+
+### Welt 4: Büro (`models_welt4.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/glasfassade.png" width="110" alt="glasfassade"> | **Glasfassaden-Stück**<br>`glasfassade` | 484 / 1500 | 8,00 × 0,82 × 3,00<br>(fünf Felder zu 1,60 m, an den Rändern halbe Pfosten; Sonnenschutz-Lamelle steht 0,42 m vor, zwei Felder leuchten nachts; stapelbar) | beton, glas, lack, leuchtend, metall, plastik |
+| <img src="previews/empfangstresen.png" width="110" alt="empfangstresen"> | **Empfangstresen**<br>`empfangstresen` | 642 / 1000 | 2,66 × 1,03 × 1,25<br>(hohe Theke 1,10 m für Besucher (−Y), Arbeitsplatte 0,75 m auf der +Y-Seite; Prospekte stehen bis 1,25 m) | chrom, holz, lack, leuchtend, pflanze, plastik |
+| <img src="previews/schreibtisch.png" width="110" alt="schreibtisch"> | **Schreibtisch**<br>`schreibtisch` | 602 / 1000 | 1,60 × 0,80 × 0,90<br>(Platte 0,75 m hoch, Bedienseite −Y; der Monitor steht hinten auf der Platte) | keramik, lack, plastik, stoff |
+| <img src="previews/buerostuhl.png" width="110" alt="buerostuhl"> | **Bürostuhl**<br>`buerostuhl` | 788 / 1000 | 0,64 × 0,67 × 1,10<br>(Sitzfläche 0,55 m hoch, Rückenlehne hinten (+Y)) | chrom, metall, plastik, stoff |
+| <img src="previews/monitor.png" width="110" alt="monitor"> | **Monitor**<br>`monitor` | 114 / 1000 | 0,62 × 0,21 × 0,46<br>(Bildschirm nach −Y: eine leuchtende Fläche mit UV 0–1 für den Inhalt) | leuchtend, metall, plastik |
+| <img src="previews/bueropflanze.png" width="110" alt="bueropflanze"> | **Büropflanze**<br>`bueropflanze` | 532 / 600 | 0,64 × 0,62 × 1,59 | holz, keramik, pflanze, stein |
+| <img src="previews/kaffeekueche.png" width="110" alt="kaffeekueche"> | **Kaffeeküche**<br>`kaffeekueche` | 962 / 1000 | 2,40 × 0,65 × 2,20<br>(Arbeitsplatte 0,91 m hoch; steht mit der Rückseite (+Y) an der Wand) | chrom, holz, keramik, lack, leuchtend, plastik |
+| <img src="previews/besprechungstisch.png" width="110" alt="besprechungstisch"> | **Besprechungstisch**<br>`besprechungstisch` | 628 / 1000 | 3,00 × 1,20 × 1,01<br>(Platte 0,76 m hoch, Platz für sechs (Bürostühle daneben stellen); Flaschen bis 1,02 m) | glas, holz, lack, metall, plastik, schild |
+| <img src="previews/chefschreibtisch.png" width="110" alt="chefschreibtisch"> | **Chef-Schreibtisch**<br>`chefschreibtisch` | 934 / 1000 | 2,20 × 1,00 × 1,15<br>(Platte 0,78 m hoch; Schubladen zur Bedienseite −Y, Kassettenfront und Namensschild zu den Besuchern (+Y); die Lampe leuchtet nach unten) | glas, gold, holz, leuchtend, plastik, stoff |
+| <img src="previews/aufzugtuer.png" width="110" alt="aufzugtuer"> | **Aufzugtür (Rahmen)**<br>`aufzugtuer` | 344 / 1000 | 2,20 × 0,30 × 2,70<br>(Türöffnung 1,10 × 2,10 m, dahinter eine flache Kabine; aufzugtuer_fluegel (links) und _2 (rechts) docken an) | glas, holz, leuchtend, metall, plastik, stein |
+| <img src="previews/aufzugtuer_fluegel.png" width="110" alt="aufzugtuer_fluegel"> | **Aufzugtür-Flügel**<br>`aufzugtuer_fluegel` | 44 / 300 | 0,550 × 0,032 × 2,100<br>(Ursprung = Mitte der Unterkante, links und rechts gleich. Öffnen: linken Flügel 0,55 m nach −X, rechten 0,55 m nach +X schieben (hinter die Verkleidung)) | metall, plastik |
+
+### Welt 5: Casino (`models_welt5.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/spielautomat.png" width="110" alt="spielautomat"> | **Spielautomat**<br>`spielautomat` | 392 / 1500 | 0,71 × 0,70 × 1,93<br>(Walzenfenster offen (ohne Glas); die drei Walzen docken von links nach rechts an (spielautomat_walze, _2, _3). Hebel rechts (+X), Tasten auf dem schrägen Pult) | chrom, gold, lack, leuchtend, plastik |
+| <img src="previews/spielautomat_walze.png" width="110" alt="spielautomat_walze"> | **Spielautomat-Walze**<br>`spielautomat_walze` | 210 / 300 | 0,12 × 0,19 × 0,19<br>(Ursprung in der Walzenmitte, Achse entlang X; dreht um X. Zwölf Symbole zu je 30°, in Ruhelage zeigt die rote 7 nach vorne (−Y)) | chrom, gold, lack, plastik |
+| <img src="previews/roulette_tisch.png" width="110" alt="roulette_tisch"> | **Roulette-Tisch**<br>`roulette_tisch` | 836 / 1500 | 2,60 × 1,40 × 0,95<br>(Filz auf 0,84 m; der Kessel dockt links in der Mulde an (Boden 0,89 m). Spieler stehen auf der Seite −Y) | gold, holz, lack, stoff |
+| <img src="previews/roulette_kessel.png" width="110" alt="roulette_kessel"> | **Roulette-Kessel**<br>`roulette_kessel` | 442 / 500 | 0,70 × 0,71 × 0,19<br>(Ursprung unten in der Mitte; dreht um Z. 37 Fächer in europäischer Folge, in Ruhelage liegt die grüne 0 bei −Y) | chrom, gold, holz, lack |
+| <img src="previews/blackjack_tisch.png" width="110" alt="blackjack_tisch"> | **Blackjack-Tisch**<br>`blackjack_tisch` | 961 / 1000 | 2,10 × 1,21 × 0,89<br>(Filz auf 0,78 m; sieben Spielfelder an der runden Seite (−Y), Croupier an der geraden Seite (+Y)) | gold, holz, lack, plastik, stoff |
+| <img src="previews/poker_tisch.png" width="110" alt="poker_tisch"> | **Poker-Tisch**<br>`poker_tisch` | 684 / 1000 | 2,60 × 1,40 × 0,80<br>(Filz auf 0,74 m; sieben Plätze, Croupier in der Mitte der Seite +Y) | gold, holz, lack, plastik, stoff |
+| <img src="previews/videopoker.png" width="110" alt="videopoker"> | **Video-Poker-Automat**<br>`videopoker` | 394 / 1000 | 0,60 × 0,67 × 1,55 | gold, lack, leuchtend, plastik |
+| <img src="previews/plinko_wand.png" width="110" alt="plinko_wand"> | **Plinko-Wand**<br>`plinko_wand` | 1252 / 1500 | 1,80 × 0,50 × 2,64<br>(Spielfläche vorne bei y = −0,02 (nach dem Zentrieren), Stifte bis 5,5 cm davor; neun Fächer unten mit Wertschildern (schild, UV 0–1)) | chrom, gold, holz, lack, leuchtend, schild |
+| <img src="previews/gluecksrad.png" width="110" alt="gluecksrad"> | **Glücksrad (Gestell)**<br>`gluecksrad` | 572 / 1500 | 2,40 × 0,80 × 2,98<br>(die Scheibe dockt in der Nabe (1,70 m) an; Zeiger oben) | chrom, gold, holz, lack, leuchtend, stoff |
+| <img src="previews/gluecksrad_scheibe.png" width="110" alt="gluecksrad_scheibe"> | **Glücksrad-Scheibe**<br>`gluecksrad_scheibe` | 514 / 1000 | 2,02 × 0,13 × 2,02<br>(Ursprung in der Nabe; dreht um Y. 24 Felder zu je 15° mit Wertschildern (schild, UV 0–1), in Ruhelage steht ein goldenes Jackpot-Feld oben unter dem Zeiger) | chrom, gold, lack, schild |
+| <img src="previews/wuerfeltisch.png" width="110" alt="wuerfeltisch"> | **Würfeltisch**<br>`wuerfeltisch` | 896 / 1000 | 3,20 × 1,60 × 0,95<br>(Wanne mit Filzboden auf 0,78 m, Rand 0,95 m) | gold, holz, lack, stoff |
+| <img src="previews/keno_bildschirm.png" width="110" alt="keno_bildschirm"> | **Keno-Bildschirm**<br>`keno_bildschirm` | 292 / 1000 | 1,80 × 0,40 × 2,40<br>(80 Zahlenfelder (8 × 10), jedes eine eigene leuchtende Fläche mit UV 0–1) | gold, lack, leuchtend, metall |
+| <img src="previews/rubbellos_automat.png" width="110" alt="rubbellos_automat"> | **Rubbellos-Automat**<br>`rubbellos_automat` | 278 / 1000 | 0,64 × 0,58 × 1,75 | chrom, gold, lack, leuchtend, plastik, schild |
+| <img src="previews/crash_monitor.png" width="110" alt="crash_monitor"> | **Crash-Monitor**<br>`crash_monitor` | 198 / 1000 | 1,80 × 0,50 × 2,30 | gold, lack, leuchtend, metall |
+| <img src="previews/kisten_station.png" width="110" alt="kisten_station"> | **Kisten-Station**<br>`kisten_station` | 324 / 1000 | 1,20 × 1,20 × 1,12<br>(Schatzkiste auf dem Sockel, innen leuchtet der Schatz; der Deckel dockt hinten oben an, mit Deckel 1,35 m hoch) | gold, holz, lack, leuchtend, stoff |
+| <img src="previews/kisten_deckel.png" width="110" alt="kisten_deckel"> | **Kisten-Deckel**<br>`kisten_deckel` | 84 / 300 | 0,70 × 0,48 × 0,28<br>(Ursprung in der Scharnierachse hinten oben; dreht um X, die Vorderkante hebt sich (bis −110°)) | gold, holz |
+| <img src="previews/chip_kasse.png" width="110" alt="chip_kasse"> | **Chip-Kasse**<br>`chip_kasse` | 838 / 1500 | 2,60 × 1,40 × 2,60<br>(Theke 1,10 m hoch, zwei Schalter im Gitter; innen zwei Kurstafeln (schild, UV 0–1)) | gold, holz, lack, leuchtend, schild, stein |
+| <img src="previews/bar.png" width="110" alt="bar"> | **Bar**<br>`bar` | 1172 / 1500 | 3,40 × 2,15 × 2,50<br>(Theke 1,07 m hoch, Gäste auf der Seite −Y, Barkeeper zwischen Theke und Buffet) | glas, gold, holz, leuchtend, stein, stoff |
+| <img src="previews/kronleuchter.png" width="110" alt="kronleuchter"> | **Kronleuchter**<br>`kronleuchter` | 960 / 1000 | 1,25 × 1,26 × 1,20<br>(hängt an einer Decke in 4,00 m Höhe) | glas, gold, leuchtend |
+| <img src="previews/roter_teppich.png" width="110" alt="roter_teppich"> | **Roter Teppich mit Absperrung**<br>`roter_teppich` | 686 / 1000 | 1,86 × 6,00 × 1,00<br>(Teppich 1,2 × 6 m entlang Y, links und rechts je vier Pfosten mit Kordeln) | gold, stoff |
+| <img src="previews/casino_schild.png" width="110" alt="casino_schild"> | **Leuchtreklame CASINO**<br>`casino_schild` | 968 / 1500 | 5,82 × 0,52 × 2,19<br>(zum Aufstellen auf Dach oder Vordach, Füße nach hinten (+Y)) | gold, lack, leuchtend, metall |
+
+### Welt 6: Fabrik und Wolkenkratzer (`models_welt6.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/fabrikhalle.png" width="110" alt="fabrikhalle"> | **Fabrikhallen-Stück**<br>`fabrikhalle` | 1249 / 1500 | 11,60 × 6,46 × 5,90<br>(Sheddach, Oberlichter nach +Y; Stirnseiten offen: Stücke im Abstand 11,60 m in X aneinanderreihen. Toröffnung 3,60 × 3,60 m, Gehtür vorne, Notausgang hinten) | beton, lack, leuchtend, metall |
+| <img src="previews/fliessband_gerade.png" width="110" alt="fliessband_gerade"> | **Fließband gerade**<br>`fliessband_gerade` | 464 / 1000 | 0,95 × 2,00 × 0,95<br>(Bandoberkante 0,865 m, Band 0,60 m breit; Ein- und Auslauf an den Kanten y = ±1,00 bei x = 0) | lack, metall, plastik |
+| <img src="previews/fliessband_kurve.png" width="110" alt="fliessband_kurve"> | **Fließband Kurve**<br>`fliessband_kurve` | 612 / 1000 | 2,00 × 2,00 × 1,00<br>(füllt ein 2 × 2-m-Feld: Einlauf an der Kante −Y bei x = 0, Auslauf an der Kante +X bei y = 0 (Mittellinie Radius 1 m um die Ecke +X/−Y); Bedienpult in der Ecke −X/+Y) | lack, metall, plastik |
+| <img src="previews/roboterarm.png" width="110" alt="roboterarm"> | **Roboterarm: Sockel**<br>`roboterarm` | 272 / 400 | 0,90 × 0,90 × 0,45<br>(Rahmen für die Kette Drehteil (dreht um Z) → Oberarm (Schulter, um X) → Unterarm (Ellbogen, um X) → Greifer (Handgelenk, um X); alle Punkte in Ruhelage, zusammen 1,73 m hoch) | chrom, lack, metall, plastik |
+| <img src="previews/roboterarm_drehteil.png" width="110" alt="roboterarm_drehteil"> | **Roboterarm: Drehteil**<br>`roboterarm_drehteil` | 386 / 400 | 0,65 × 0,54 × 0,55<br>(Ursprung Mitte Drehteller (0,45 m über dem Boden); dreht um Z und trägt die übrigen Teile) | lack, metall, plastik |
+| <img src="previews/roboterarm_oberarm.png" width="110" alt="roboterarm_oberarm"> | **Roboterarm: Oberarm**<br>`roboterarm_oberarm` | 272 / 400 | 0,27 × 0,30 × 0,97<br>(Ursprung im Schultergelenk; dreht um X; in Ruhe senkrecht, Ellbogen 0,75 m darüber) | lack, metall, plastik |
+| <img src="previews/roboterarm_unterarm.png" width="110" alt="roboterarm_unterarm"> | **Roboterarm: Unterarm**<br>`roboterarm_unterarm` | 254 / 400 | 0,32 × 1,06 × 0,24<br>(Ursprung im Ellbogen; dreht um X; in Ruhe waagrecht nach vorne (−Y), Handgelenk 0,72 m davor) | lack, metall, plastik |
+| <img src="previews/roboterarm_greifer.png" width="110" alt="roboterarm_greifer"> | **Roboterarm: Greifer**<br>`roboterarm_greifer` | 202 / 300 | 0,19 × 0,15 × 0,42<br>(Ursprung im Handgelenk; dreht um X; zeigt in Ruhe nach unten, Fingerspitzen 0,36 m tiefer) | chrom, lack, metall, plastik |
+| <img src="previews/gabelstapler.png" width="110" alt="gabelstapler"> | **Gabelstapler**<br>`gabelstapler` | 1267 / 1500 | 1,07 × 2,44 × 2,24<br>(Maße ohne Gabel (mit Gabel 3,46 m lang); steht auf eigenen Rädern, Gabel vorne (−Y)) | chrom, lack, leuchtend, metall, plastik |
+| <img src="previews/gabelstapler_gabel.png" width="110" alt="gabelstapler_gabel"> | **Gabelstapler-Gabel**<br>`gabelstapler_gabel` | 208 / 300 | 0,96 × 1,01 × 1,25<br>(Ursprung Mitte Gabelrücken an der Unterkante (Gabeln liegen auf dem Boden); gleitet am Mast in Z, 0 … 1,90 m) | lack, metall, plastik |
+| <img src="previews/palette.png" width="110" alt="palette"> | **Europalette**<br>`palette` | 242 / 400 | 1,20 × 0,80 × 0,14 | holz |
+| <img src="previews/lkw.png" width="110" alt="lkw"> | **Lkw (ohne Räder)**<br>`lkw` | 1358 / 1500 | 2,96 × 10,12 × 3,50<br>(Maße der Karosserie allein, Breite über die Spiegel (Koffer 2,55 m). Sie schwebt 0,30 m über dem Boden, mit Rädern 3,80 m hoch. Räder: lkw_rad vorne links (+X), _2 vorne rechts, hinten Zwillingsreifen _3/_5 links, _4/_6 rechts. Kofferseiten sind Schild-Flächen (UV 0–1)) | glas, lack, leuchtend, plastik, schild |
+| <img src="previews/lkw_rad.png" width="110" alt="lkw_rad"> | **Lkw-Rad**<br>`lkw_rad` | 288 / 300 | 0,32 × 1,02 × 1,02<br>(vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander) | chrom, metall, plastik |
+| <img src="previews/laderampe.png" width="110" alt="laderampe"> | **Laderampe**<br>`laderampe` | 370 / 1500 | 6,00 × 3,77 × 1,26<br>(Rampe 1,25 m hoch (Ladeboden); Lkw setzen von −Y an die Puffer zurück; Treppe rechts (+X)) | beton, lack, leuchtend, metall, plastik, schild |
+| <img src="previews/hochhaus_eingang.png" width="110" alt="hochhaus_eingang"> | **Hochhaus: Eingang**<br>`hochhaus_eingang` | 942 / 1500 | 11,60 × 11,60 × 3,00<br>(Erdgeschoss; Eingangsnische 5,80 m breit und 2 m tief in der Mitte der Vorderseite) | glas, lack, leuchtend, metall, pflanze, stein |
+| <img src="previews/hochhaus_etage.png" width="110" alt="hochhaus_etage"> | **Hochhaus: Etage**<br>`hochhaus_etage` | 440 / 1500 | 11,60 × 11,60 × 3,00<br>(beliebig oft stapeln (je 3 m)) | glas, lack, leuchtend, metall, stoff |
+| <img src="previews/hochhaus_dach.png" width="110" alt="hochhaus_dach"> | **Hochhaus: Dach mit Landeplatz**<br>`hochhaus_dach` | 800 / 1500 | 11,60 × 11,60 × 3,96<br>(Landeplatz 7,60 × 7,60 m auf 1,65 m Höhe; leeres Namensschild 8,40 × 1,20 m (schild, UV 0–1) an der Vorderkante, 1,75 … 2,95 m hoch) | beton, lack, leuchtend, metall, schild |
+
+### Wohnen (`models_wohnen.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/wohnung_raum.png" width="110" alt="wohnung_raum"> | **Wohnung: Raum**<br>`wohnung_raum` | 896 / 1500 | 5,24 × 4,12 × 2,82<br>(vorne offen; innen 5,00 × 4,00 m, 2,70 m hoch, Boden auf z = 0) | beton, glas, holz, leuchtend, plastik |
+| <img src="previews/wohnung_fassade.png" width="110" alt="wohnung_fassade"> | **Wohnung: Fassade**<br>`wohnung_fassade` | 566 / 1500 | 8,00 × 9,15 × 3,00<br>(Geschoss zum Stapeln; Balkon steht 1,15 m vor) | beton, glas, leuchtend, pflanze, plastik |
+| <img src="previews/loft_raum.png" width="110" alt="loft_raum"> | **Loft: Raum**<br>`loft_raum` | 1338 / 1500 | 8,24 × 6,12 × 4,12<br>(vorne offen; innen 8,00 × 6,00 m, 4,00 m hoch, Boden auf z = 0) | beton, glas, leuchtend, metall, stein |
+| <img src="previews/loft_fassade.png" width="110" alt="loft_fassade"> | **Loft: Fassade**<br>`loft_fassade` | 572 / 1500 | 8,00 × 8,55 × 4,00<br>(Geschoss 4 m zum Stapeln) | beton, glas, leuchtend, metall, stein |
+| <img src="previews/villa_raum.png" width="110" alt="villa_raum"> | **Villa: Raum**<br>`villa_raum` | 1472 / 1500 | 8,24 × 6,12 × 3,12<br>(vorne offen; innen 8,00 × 6,00 m, 3,00 m hoch, Boden auf z = 0) | glas, gold, holz, lack, leuchtend |
+| <img src="previews/villa_fassade.png" width="110" alt="villa_fassade"> | **Villa: Fassade**<br>`villa_fassade` | 660 / 1500 | 11,60 × 9,00 × 5,80<br>(ganzes Haus: Erdgeschoss, Obergeschoss (links 0,8 m auskragend) und Flachdach) | beton, glas, holz, leuchtend, metall, pflanze |
+| <img src="previews/sofa.png" width="110" alt="sofa"> | **Sofa**<br>`sofa` | 760 / 1000 | 2,21 × 0,96 × 0,87 | holz, stoff |
+| <img src="previews/bett.png" width="110" alt="bett"> | **Bett**<br>`bett` | 648 / 1000 | 1,80 × 2,11 × 1,00 | holz, stoff |
+| <img src="previews/fernseher.png" width="110" alt="fernseher"> | **Flachbildfernseher**<br>`fernseher` | 122 / 1000 | 1,45 × 0,30 × 0,90 | leuchtend, metall, plastik |
+| <img src="previews/kueche.png" width="110" alt="kueche"> | **Küchenzeile**<br>`kueche` | 728 / 1000 | 3,00 × 0,66 × 2,20<br>(Rückseite (+Y) an die Wand; Arbeitsplatte 0,90 m hoch) | holz, keramik, lack, leuchtend, metall, plastik |
+| <img src="previews/pool.png" width="110" alt="pool"> | **Pool-Stück**<br>`pool` | 332 / 1500 | 4,00 × 4,00 × 2,23<br>(Rand auf z = 0,03, Wasser bei −0,12, Beckenboden bei −1,40; die Leiter reicht bis 0,82 hoch) | chrom, glas, keramik, stein |
+| <img src="previews/gartenzaun.png" width="110" alt="gartenzaun"> | **Gartenzaun**<br>`gartenzaun` | 152 / 400 | 4,00 × 0,10 × 1,02<br>(alle 4 m aneinanderreihen; Pfosten links und in der Mitte) | holz, metall |
+| <img src="previews/villa_garage.png" width="110" alt="villa_garage"> | **Villa-Garage**<br>`villa_garage` | 366 / 1500 | 6,48 × 6,60 × 3,00<br>(innen 6,00 × 6,10 m, 2,65 m hoch, Toröffnung 5,10 × 2,30 m; das Tor dockt mit seiner Oberkante hinter dem Sturz an) | beton, glas, holz, leuchtend, metall |
+| <img src="previews/villa_garagentor.png" width="110" alt="villa_garagentor"> | **Villa-Garagentor**<br>`villa_garagentor` | 354 / 400 | 5,32 × 0,12 × 2,33<br>(Ursprung = Oberkante, Mitte. Öffnen: um X um +90° drehen (unten schwenkt nach innen, +Y), dann liegt es waagrecht unter der Decke) | glas, lack, metall, plastik |
+| <img src="previews/vitrine.png" width="110" alt="vitrine"> | **Vitrine**<br>`vitrine` | 178 / 1000 | 1,20 × 0,52 × 1,90<br>(drei Fächer für die Sammelobjekte: Böden (Oberkante) bei z = 0,30 / 0,81 / 1,32 m, lichte Höhe je 0,48 m, innen 1,12 × 0,40 m; Glastüren fest) | glas, gold, holz, leuchtend, stoff |
+| <img src="previews/sammel_waffeleisen.png" width="110" alt="sammel_waffeleisen"> | **Sammelobjekt: goldenes Waffeleisen**<br>`sammel_waffeleisen` | 150 / 300 | 0,200 × 0,281 × 0,072 | gold, lack |
+| <img src="previews/sammel_pokal.png" width="110" alt="sammel_pokal"> | **Sammelobjekt: Pokal**<br>`sammel_pokal` | 278 / 300 | 0,19 × 0,12 × 0,31 | gold, lack |
+| <img src="previews/sammel_statue.png" width="110" alt="sammel_statue"> | **Sammelobjekt: Statue**<br>`sammel_statue` | 260 / 300 | 0,11 × 0,12 × 0,32 | gold, lack |
+| <img src="previews/sammel_modellauto.png" width="110" alt="sammel_modellauto"> | **Sammelobjekt: Modellauto**<br>`sammel_modellauto` | 198 / 300 | 0,090 × 0,220 × 0,063 | chrom, glas, lack, plastik |
+| <img src="previews/sammel_drucker.png" width="110" alt="sammel_drucker"> | **Sammelobjekt: goldener 3D-Drucker**<br>`sammel_drucker` | 252 / 300 | 0,20 × 0,20 × 0,26 | gold, lack |
+
+### Fahrzeuge (`models_fahrzeuge.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/e_roller.png" width="110" alt="e_roller"> | **E-Roller (ohne Räder)**<br>`e_roller` | 690 / 1500 | 0,49 × 1,09 × 1,11<br>(Maße ohne Räder (Lenker bis Rücklicht); Trittbrett 0,14 m hoch, Lenker 1,16 m. roller_rad vorne, roller_rad_2 hinten; Lenker fest) | lack, leuchtend, metall, plastik |
+| <img src="previews/roller_rad.png" width="110" alt="roller_rad"> | **Roller-Rad**<br>`roller_rad` | 286 / 300 | 0,050 × 0,216 × 0,216 | chrom, metall, plastik |
+| <img src="previews/kleinwagen.png" width="110" alt="kleinwagen"> | **Kleinwagen (ohne Räder)**<br>`kleinwagen` | 980 / 1500 | 1,72 × 3,93 × 1,39<br>(Maße der Karosserie allein, Breite über die Spiegel, Höhe mit Antenne. Sie schwebt 0,24 m über dem Boden, mit Rädern 1,46 m hoch (Dach). Räder: pkw_rad vorne links (+X), _2 vorne rechts, _3 hinten links, _4 hinten rechts) | glas, lack, leuchtend, plastik, schild |
+| <img src="previews/lieferwagen.png" width="110" alt="lieferwagen"> | **Lieferwagen (ohne Räder)**<br>`lieferwagen` | 1162 / 1500 | 2,12 × 5,39 × 2,20<br>(Maße des Aufbaus allein, Breite über die Spiegel (Wagen 1,90 m). Er schwebt 0,26 m über dem Boden, mit Rädern 2,46 m hoch. Schiebetür rechts (−X). Räder wie beim Kleinwagen (pkw_rad … pkw_rad_4)) | glas, lack, leuchtend, plastik |
+| <img src="previews/sportwagen.png" width="110" alt="sportwagen"> | **Sportwagen (ohne Räder)**<br>`sportwagen` | 810 / 1500 | 2,00 × 4,61 × 1,04<br>(Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,15 m über dem Boden, mit Rädern 1,19 m hoch. Räder: sportwagen_rad vorne links (+X), _2 vorne rechts, _3 hinten links, _4 hinten rechts) | glas, lack, leuchtend, plastik, schild |
+| <img src="previews/sportwagen_rad.png" width="110" alt="sportwagen_rad"> | **Sportwagen-Rad**<br>`sportwagen_rad` | 292 / 300 | 0,26 × 0,67 × 0,67 | chrom, metall, plastik |
+| <img src="previews/limousine.png" width="110" alt="limousine"> | **Limousine (ohne Räder)**<br>`limousine` | 1052 / 1500 | 2,06 × 5,43 × 1,29<br>(Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,24 m über dem Boden, mit Rädern 1,48 m hoch (Dach). Räder wie beim Kleinwagen (pkw_rad … pkw_rad_4)) | chrom, glas, lack, leuchtend, schild |
+
+### Stadt-Baukasten (`models_stadt.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/strasse_gerade.png" width="110" alt="strasse_gerade"> | **Straße gerade**<br>`strasse_gerade` | 51 / 600 | 4,00 × 4,00 × 0,15<br>(ein Fahrstreifen entlang Y, Asphalt bei z = 0, Rinne am Rand −X, halbe Mittellinie am Rand +X; zweispurig: zweites Stück um 180° gedreht daneben) | beton, lack, stein |
+| <img src="previews/strasse_kurve.png" width="110" alt="strasse_kurve"> | **Straße Kurve**<br>`strasse_kurve` | 182 / 600 | 4,00 × 4,00 × 0,30<br>(Außenecke einer zweispurigen Kurve (Feld 2 × 2): Bordstein im Viertelkreis um die Ecke +X+Y, außen Gehweg bis 0,15; innen strasse_kreuzung um 180° gedreht, daneben zwei strasse_gerade) | beton, metall, stein |
+| <img src="previews/strasse_kreuzung.png" width="110" alt="strasse_kreuzung"> | **Straße Kreuzung**<br>`strasse_kreuzung` | 56 / 600 | 4,00 × 4,00 × 0,15<br>(Asphaltfeld mit halber Mittellinie an +X und +Y; Kreuzung = 2 × 2 Stücke, Kanten +X/+Y zur Mitte; auch Innenecke der Kurve) | beton, lack, metall |
+| <img src="previews/gehweg.png" width="110" alt="gehweg"> | **Gehweg**<br>`gehweg` | 104 / 600 | 4,00 × 4,00 × 0,15<br>(Oberkante 0,15; Bordstein am Rand +X (zur Rinne der Straße)) | beton, metall, stein |
+| <img src="previews/rasen.png" width="110" alt="rasen"> | **Rasen**<br>`rasen` | 158 / 600 | 4,00 × 4,00 × 0,23<br>(Oberkante 0,15 wie der Gehweg) | pflanze, stein |
+| <img src="previews/baum_linde.png" width="110" alt="baum_linde"> | **Baum: Linde**<br>`baum_linde` | 348 / 400 | 3,79 × 3,56 × 5,78 | holz, pflanze |
+| <img src="previews/baum_tanne.png" width="110" alt="baum_tanne"> | **Baum: Tanne**<br>`baum_tanne` | 192 / 400 | 2,66 × 2,73 × 5,80 | holz, pflanze |
+| <img src="previews/baum_birke.png" width="110" alt="baum_birke"> | **Baum: Birke**<br>`baum_birke` | 368 / 400 | 2,68 × 2,69 × 5,80 | holz, pflanze |
+| <img src="previews/hecke.png" width="110" alt="hecke"> | **Hecke**<br>`hecke` | 284 / 400 | 4,00 × 0,85 × 1,39 | holz, pflanze |
+| <img src="previews/blumenbeet.png" width="110" alt="blumenbeet"> | **Blumenbeet**<br>`blumenbeet` | 366 / 400 | 3,60 × 3,60 × 0,52 | pflanze, stein |
+| <img src="previews/statue.png" width="110" alt="statue"> | **Statue**<br>`statue` | 672 / 1000 | 1,60 × 1,60 × 4,42 | gold, lack, metall, stein |
+| <img src="previews/kleines_haus.png" width="110" alt="kleines_haus"> | **Kleines Haus**<br>`kleines_haus` | 650 / 1500 | 7,28 × 7,51 × 5,80 | beton, glas, holz, keramik, lack, leuchtend |
+| <img src="previews/kleiner_laden.png" width="110" alt="kleiner_laden"> | **Kleiner Laden**<br>`kleiner_laden` | 1024 / 1500 | 7,72 × 7,93 × 4,50 | beton, glas, holz, leuchtend, metall, stoff |
+
+### Wetter und Jahreszeit (`models_stadt.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/pfuetze.png" width="110" alt="pfuetze"> | **Pfütze**<br>`pfuetze` | 94 / 300 | 1,559 × 1,071 × 0,004<br>(liegt flach auf dem Boden (Rand bei z = 0, Wasser 3 mm darüber)) | glas, stein |
+| <img src="previews/regenschirm.png" width="110" alt="regenschirm"> | **Regenschirm**<br>`regenschirm` | 222 / 300 | 1,00 × 1,00 × 0,95<br>(aufgespannt, Griff unten (Haken bei z 0 … 0,13); zum Halten die Hand bei z ≈ 0,15 an den Stock) | chrom, holz, metall, stoff |
+| <img src="previews/lichterkette.png" width="110" alt="lichterkette"> | **Lichterkette**<br>`lichterkette` | 370 / 400 | 4,006 × 0,052 × 0,493<br>(zwei Bögen, Aufhängepunkte oben bei x = −2, 0, +2; Ursprung am tiefsten Punkt (das Spiel hängt sie in die gewünschte Höhe)) | leuchtend, plastik |
+| <img src="previews/weihnachtsbaum.png" width="110" alt="weihnachtsbaum"> | **Weihnachtsbaum**<br>`weihnachtsbaum` | 1268 / 1500 | 3,12 × 3,15 × 5,80 | gold, holz, lack, leuchtend, pflanze |
+| <img src="previews/schnee_waffelstand_1.png" width="110" alt="schnee_waffelstand_1"> | **Schneehaube Waffelstand 1**<br>`schnee_waffelstand_1` | 104 / 400 | 2,02 × 2,02 × 0,60<br>(Schnee auf dem Sonnenschirm; dockt an waffelstand_1 an, im Winter einblenden) | glas, stoff |
+| <img src="previews/schnee_waffelstand_2.png" width="110" alt="schnee_waffelstand_2"> | **Schneehaube Waffelstand 2**<br>`schnee_waffelstand_2` | 160 / 400 | 2,62 × 1,94 × 0,81<br>(Schnee auf Satteldach und Schild, Eiszapfen; dockt an waffelstand_2 an) | glas, stoff |
+| <img src="previews/schnee_waffelstand_3.png" width="110" alt="schnee_waffelstand_3"> | **Schneehaube Waffelstand 3**<br>`schnee_waffelstand_3` | 156 / 400 | 4,07 × 2,76 × 0,74<br>(Schnee auf Dach, Leuchtschrift und Vordach, Eiszapfen; dockt an waffelstand_3 an) | glas, stoff |
+| <img src="previews/schnee_marktstand.png" width="110" alt="schnee_marktstand"> | **Schneehaube Marktstand**<br>`schnee_marktstand` | 108 / 400 | 2,56 × 1,88 × 0,53<br>(passt auf alle drei Deko-Stände (gleiches Gestell); dockt an marktstand_obst, _blumen, _fisch an) | glas, stoff |
+| <img src="previews/schnee_kiosk.png" width="110" alt="schnee_kiosk"> | **Schneehaube Kiosk**<br>`schnee_kiosk` | 128 / 400 | 2,76 × 2,27 × 0,50<br>(Schnee auf Dach und Schild, Eiszapfen; dockt an kiosk an) | glas, stoff |
+| <img src="previews/schnee_bushaltestelle.png" width="110" alt="schnee_bushaltestelle"> | **Schneehaube Bushaltestelle**<br>`schnee_bushaltestelle` | 128 / 400 | 4,28 × 1,57 × 0,33<br>(Schnee auf dem Dach und dem H-Schild, Eiszapfen; dockt an bushaltestelle an) | glas, stoff |
+| <img src="previews/schnee_altbau.png" width="110" alt="schnee_altbau"> | **Schneehaube Altbau-Dach**<br>`schnee_altbau` | 312 / 400 | 8,00 × 8,30 × 4,93<br>(Schnee auf beiden Dachflächen, First, Gauben und Schornstein, Eiszapfen an der Rinne; dockt an altbau_dach an) | glas, stoff |
+| <img src="previews/schnee_plattenbau.png" width="110" alt="schnee_plattenbau"> | **Schneehaube Plattenbau-Dach**<br>`schnee_plattenbau` | 204 / 400 | 10,86 × 10,09 × 1,48<br>(Schnee auf Dachfläche (an der Attika angeweht), Attika, Aufbau und Luke; dockt an plattenbau_dach an) | glas, stoff |
 <!-- /MODELLE -->
 
 ## Annahmen
