@@ -277,17 +277,32 @@ _LISTE = (
            tol=0.08),
         _m("foodtruck_klappe", "Foodtruck-Seitenklappe", B_W3, D3, "teil", KLEIN, N),
         # --- Welt 4: Büro -------------------------------------------------------------------------------
-        _m("glasfassade", "Glasfassaden-Stück", B_W4, D4, "stock", GEB, (8.0, 0.40, 3.0), emit=(1.0,)),
-        _m("empfangstresen", "Empfangstresen", B_W4, D4, "frei", MOEBEL, (2.60, 1.00, 1.10), emit=(1.2,), tol=0.1),
-        _m("schreibtisch", "Schreibtisch", B_W4, D4, "frei", MOEBEL, (1.60, 0.80, 0.75), tol=0.1),
-        _m("buerostuhl", "Bürostuhl", B_W4, D4, "frei", MOEBEL, (0.66, 0.66, 1.10), tol=0.1),
-        _m("monitor", "Monitor", B_W4, D4, "frei", MOEBEL, (0.62, 0.22, 0.46), emit=(1.0,), tol=0.12),
-        _m("bueropflanze", "Büropflanze", B_W4, D4, "frei", 600, (0.60, 0.60, 1.50), tol=0.15),
-        _m("kaffeekueche", "Kaffeeküche", B_W4, D4, "frei", MOEBEL, (2.40, 0.65, 2.20), emit=(0.8,), tol=0.1),
-        _m("besprechungstisch", "Besprechungstisch", B_W4, D4, "frei", MOEBEL, (3.00, 1.20, 0.76), tol=0.1),
-        _m("chefschreibtisch", "Chef-Schreibtisch", B_W4, D4, "frei", MOEBEL, (2.20, 1.00, 0.78), emit=(0.8,), tol=0.12),
-        _m("aufzugtuer", "Aufzugtür (Rahmen)", B_W4, D4, "frei", MOEBEL, (2.20, 0.30, 2.70), emit=(1.0,), tol=0.1),
-        _m("aufzugtuer_fluegel", "Aufzugtür-Flügel", B_W4, D4, "teil", KLEIN, N),
+        _m("glasfassade", "Glasfassaden-Stück", B_W4, D4, "stock", GEB, (8.0, 0.40, 3.0), emit=(1.0,),
+           hinweis="fünf Felder zu 1,60 m, an den Rändern halbe Pfosten; Sonnenschutz-Lamelle steht 0,42 m vor, "
+                   "zwei Felder leuchten nachts; stapelbar"),
+        _m("empfangstresen", "Empfangstresen", B_W4, D4, "frei", MOEBEL, (2.66, 1.03, 1.25), emit=(1.2,), tol=0.05,
+           hinweis="hohe Theke 1,10 m für Besucher (−Y), Arbeitsplatte 0,75 m auf der +Y-Seite; Prospekte "
+                   "stehen bis 1,25 m"),
+        _m("schreibtisch", "Schreibtisch", B_W4, D4, "frei", MOEBEL, (1.60, 0.80, 0.90), tol=0.05,
+           hinweis="Platte 0,75 m hoch, Bedienseite −Y; der Monitor steht hinten auf der Platte"),
+        _m("buerostuhl", "Bürostuhl", B_W4, D4, "frei", MOEBEL, (0.66, 0.66, 1.10), tol=0.1,
+           hinweis="Sitzfläche 0,55 m hoch, Rückenlehne hinten (+Y)"),
+        _m("monitor", "Monitor", B_W4, D4, "frei", MOEBEL, (0.62, 0.22, 0.46), emit=(1.0,), tol=0.12,
+           hinweis="Bildschirm nach −Y: eine leuchtende Fläche mit UV 0–1 für den Inhalt"),
+        _m("bueropflanze", "Büropflanze", B_W4, D4, "frei", 600, (0.64, 0.62, 1.59), tol=0.1),
+        _m("kaffeekueche", "Kaffeeküche", B_W4, D4, "frei", MOEBEL, (2.40, 0.65, 2.20), emit=(0.8,), tol=0.1,
+           hinweis="Arbeitsplatte 0,91 m hoch; steht mit der Rückseite (+Y) an der Wand"),
+        _m("besprechungstisch", "Besprechungstisch", B_W4, D4, "frei", MOEBEL, (3.00, 1.20, 1.015), tol=0.05,
+           hinweis="Platte 0,76 m hoch, Platz für sechs (Bürostühle daneben stellen); Flaschen bis 1,02 m"),
+        _m("chefschreibtisch", "Chef-Schreibtisch", B_W4, D4, "frei", MOEBEL, (2.20, 1.00, 1.145), emit=(0.8,),
+           tol=0.05, hinweis="Platte 0,78 m hoch; Schubladen zur Bedienseite −Y, Kassettenfront und Namensschild "
+                             "zu den Besuchern (+Y); die Lampe leuchtet nach unten"),
+        _m("aufzugtuer", "Aufzugtür (Rahmen)", B_W4, D4, "frei", MOEBEL, (2.20, 0.30, 2.70), emit=(1.0,), tol=0.1,
+           hinweis="Türöffnung 1,10 × 2,10 m, dahinter eine flache Kabine; aufzugtuer_fluegel (links) und _2 "
+                   "(rechts) docken an"),
+        _m("aufzugtuer_fluegel", "Aufzugtür-Flügel", B_W4, D4, "teil", KLEIN, (0.55, 0.033, 2.10), tol=0.1,
+           hinweis="Ursprung = Mitte der Unterkante, links und rechts gleich. Öffnen: linken Flügel 0,55 m nach "
+                   "−X, rechten 0,55 m nach +X schieben (hinter die Verkleidung)"),
         # --- Welt 5: Casino -----------------------------------------------------------------------------
         _m("spielautomat", "Spielautomat", B_W5, D5, "frei", GROSS, (0.75, 0.70, 1.85), emit=(1.4,), tol=0.12),
         _m("spielautomat_walze", "Spielautomat-Walze", B_W5, D5, "teil", KLEIN, N),
