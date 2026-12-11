@@ -6,11 +6,13 @@ Byte Tycoon – Prüfbilder zum Ansehen beim Bauen (die Bilder gehören nicht in
     pruefbilder.json_bogen(["waffel", "taxi"], ordner)          # Nachbau aus den JSON-Dateien (ganze mm)
     pruefbilder.montage(["spieler1", "taxi"], ordner)            # Rahmen + Andockteile an ihren Punkten (aus JSON)
     pruefbilder.bogen(["waffel"], ordner, hinten=True)           # Blender-Modelle selbst, z. B. von hinten
+    pruefbilder.szene([["altbau_eg", 0, 0, 0], ["altbau_og", 0, 0, 3]], ordner, "stapel")   # mehrere an festen Orten
 
 Jede Funktion schreibt Einzelbilder in den Ordner und einen Kontaktbogen <name>.png daneben.
 Alles, was dafür angelegt wird, liegt in der Collection „_Pruefung“ und wird danach wieder entfernt.
 """
 import json
+import math
 import os
 
 import bpy
@@ -141,6 +143,43 @@ def bogen(ids, ordner, hinten=False, name="blender", spalten=6, az=None):
     _rendern(eintraege, ordner, hinten, az)
     return ex.uebersicht([e[0] for e in eintraege], os.path.join(ordner, name + ".png"), spalten=spalten,
                          ordner=ordner)
+
+
+def szene(stuecke, ordner, name="szene", az=None, el=None, hinten=False, aufloesung=1024):
+    """Mehrere Modelle aus den JSON-Dateien an festen Orten in einem Bild (Stockwerk-Stapel, Straßenzug):
+    stuecke = [[id, x, y, z, drehung_um_z_in_grad], …]; fehlende Werte sind 0."""
+    daten = alle_json()
+    fehlt = [st[0] for st in stuecke if st[0] not in daten]
+    if fehlt:
+        raise ValueError("Szene %s: nicht in den JSON-Dateien: %s" % (name, ", ".join(sorted(set(fehlt)))))
+    aufraeumen()
+    wurzel = _coll(PRUEF, bpy.context.scene.collection)
+    basis = Vector((0.0, 380.0, 0.0))
+    pfad = os.path.join(ordner, name + ".png")
+    sc = bpy.context.scene
+    try:
+        c = _coll("_s_" + name, wurzel)
+        c.instance_offset = basis
+        for i, st in enumerate(stuecke):
+            mid = st[0]
+            w = (list(st[1:]) + [0.0] * 4)[:4]
+            o = json_objekt(mid, daten[mid], c, basis + Vector(w[:3]), name="_s_%d_%s" % (i, mid))
+            o.rotation_euler = (0.0, 0.0, math.radians(w[3]))
+        st_ = ex.studio()
+        sc.render.resolution_x = sc.render.resolution_y = aufloesung
+        bpy.context.view_layer.update()
+        alle = ex.modell_collections() + [c]
+        os.makedirs(ordner, exist_ok=True)
+        try:
+            ex.vorschau_rendern(c, pfad, st_, alle, hinten=hinten, az=az, el=el)
+        finally:
+            for k in alle:
+                k.hide_render = False
+            sc.render.filepath = "//../previews/"
+            sc.render.resolution_x = sc.render.resolution_y = ex.VORSCHAU["aufloesung"]
+    finally:
+        aufraeumen()
+    return pfad
 
 
 def montage(rahmen_liste, ordner, name="montage", hinten=False, spalten=4, az=None):

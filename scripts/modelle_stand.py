@@ -59,11 +59,12 @@ def waffelstand_1(m):
     # Kabel: hinten aus dem Eisen, über die Tischkante, zur Steckdosenleiste hinter dem Tisch
     m.rohr([(0.31, -0.21, 0.765), (0.32, -0.245, 0.746), (0.56, -0.255, 0.746), (0.605, -0.24, 0.72),
             (0.62, -0.20, 0.40), (0.63, -0.15, 0.07), (0.64, -0.09, 0.013), (0.55, 0.40, 0.009),
-            (0.31, 0.58, 0.009)], 0.005, 4, dunkel, glatt=None)
-    m.quader((0.05, 0.555, 0.0), (0.31, 0.605, 0.04), hell, fase=0.006, kanten="+z")
+            (0.31, 0.725, 0.009)], 0.005, 4, dunkel, glatt=None)
+    # Steckdosenleiste weit hinten, damit der Verkäufer hinter dem Eisen frei steht
+    m.quader((0.05, 0.70, 0.0), (0.31, 0.75, 0.04), hell, fase=0.006, kanten="+z")
     for x in (0.10, 0.17, 0.24):
-        m.rf("+z", 0.042, (x - 0.018, x + 0.018), (0.565, 0.595), dunkel)
-    m.rohr([(0.05, 0.58, 0.008), (-0.10, 0.70, 0.008), (-0.12, 0.95, 0.008)], 0.006, 4, dunkel, glatt=None)
+        m.rf("+z", 0.042, (x - 0.018, x + 0.018), (0.71, 0.74), dunkel)
+    m.rohr([(0.05, 0.725, 0.008), (-0.08, 0.85, 0.008), (-0.10, 1.10, 0.008)], 0.006, 4, dunkel, glatt=None)
     # Sonnenschirm mit Kunststofffuß
     px, py = -0.30, 0.40
     m.dreh([(0.0, 0.06), (0.20, 0.06), (0.22, 0.0)], 10, dunkel, M=bau.T(px, py, 0.0), glatt=None)

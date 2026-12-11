@@ -654,6 +654,60 @@ def wand_y(m, y0, y1, x0, x1, z0, z1, loecher, mat, **kw):
         wand(m, y0, y1, -x1, -x0, z0, z1, loecher, mat, **kw)
 
 
+def fenster_vorne(m, xa, xb, za, zb, y0, tiefe, mt, spalten=2, oberlicht=0.0, licht=False, rahmen_b=0.05,
+                  bank=0.06, fuellung=0.0):
+    """Fenster in einer mit wand() ausgesparten Öffnung (xa…xb, za…zb) einer Fassade bei y0, die nach −Y schaut.
+    Hinten in der Laibung (y0 + tiefe) sitzt eine undurchsichtige Rückwand: mt["dunkel"] hinter dem Glas; bei
+    licht=True leuchtet die Rückwand selbst (mt["licht"]) und es gibt kein Glas davor (so leuchtet sie auch, wenn
+    das Spiel Glas undurchsichtig zeichnet). Rahmen und Sprossen 12 mm vor der Scheibe.
+    mt: {"rahmen", "glas", "dunkel", "licht", "bank"}; oberlicht = Höhe des Oberlichts (0 = keins);
+    bank = Überstand der Fensterbank vor der Fassade (0 = keine); fuellung = Höhe einer festen Füllung unten
+    (Balkon- und Haustüren), in Rahmenfarbe."""
+    yr = y0 + tiefe
+    zg = za + fuellung
+    if licht:
+        m.rf("-y", yr, (xa, xb), (zg, zb), mt["licht"])
+        if fuellung > 0:
+            m.rf("-y", yr, (xa, xb), (za, zg), mt["dunkel"])
+    else:
+        m.rf("-y", yr, (xa, xb), (za, zb), mt["dunkel"])
+        m.rf("-y", yr - 0.010, (xa, xb), (zg, zb), mt["glas"])
+    if fuellung > 0:
+        m.rf("-y", yr - 0.010, (xa, xb), (za, zg), mt["rahmen"])
+    yf = yr - 0.022
+    b = rahmen_b
+    r = mt["rahmen"]
+    m.rf("-y", yf, (xa, xb), (zb - b, zb), r)
+    m.rf("-y", yf, (xa, xb), (za, za + b), r)
+    m.rf("-y", yf, (xa, xa + b), (za + b, zb - b), r)
+    m.rf("-y", yf, (xb - b, xb), (za + b, zb - b), r)
+    if fuellung > 0:
+        m.rf("-y", yf, (xa + b, xb - b), (zg - b / 2, zg + b / 2), r)
+    zk = zb - b
+    if oberlicht > 0:
+        zm = zb - oberlicht
+        m.rf("-y", yf, (xa + b, xb - b), (zm - b / 2, zm + b / 2), r)
+        zk = zm - b / 2
+    for i in range(1, spalten):
+        x = xa + (xb - xa) * i / spalten
+        m.rf("-y", yf, (x - b / 2, x + b / 2), (za + b, zk), r)
+    if bank > 0:
+        m.quader((xa - 0.04, y0 - bank, za - 0.05), (xb + 0.04, yf - 0.002, za + 0.02), mt["bank"], ohne="+y")
+
+
+def fenster_flach(m, seite, wert, a, b, mt, spalten=2, licht=False, rahmen_b=0.05):
+    """Fenster als Aufkleber auf einer glatten Wand (Rück- und Seitenwände, wenig gesehen): Rahmenfarbe 10 mm vor
+    der Wand, die Scheiben 20 mm (dunkel oder leuchtend). seite/wert/a/b wie bei rf; geteilt wird entlang a."""
+    s = 1.0 if seite[0] == "+" else -1.0
+    m.rf(seite, wert + s * 0.010, a, b, mt["rahmen"])
+    mat = mt["licht"] if licht else mt["dunkel"]
+    rb = rahmen_b
+    w = (a[1] - a[0] - rb * (spalten + 1)) / spalten
+    for i in range(spalten):
+        u0 = a[0] + rb + i * (w + rb)
+        m.rf(seite, wert + s * 0.020, (u0, u0 + w), (b[0] + rb, b[1] - rb), mat)
+
+
 def ebene(m, punkte_uv, mat, achse, wert, richtung):
     """Vieleck in einer achsparallelen Ebene: punkte_uv = [(u, v), …] mit (u, v) = die beiden anderen Achsen in
     der Reihenfolge x, y, z; richtung = +1/−1: zeigt zur positiven/negativen Achse."""

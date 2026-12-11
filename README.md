@@ -16,7 +16,7 @@ ohne Bilddateien und ohne fremde Modelle.
 <!-- DATEIEN -->
 | Datei | Inhalt | Modelle | Dreiecke | Größe |
 |---|---|---:|---:|---:|
-| `models.json` | Figuren: Spieler, erste Kunden, Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 50 | 14.729 | 0,82 MB |
+| `models.json` | Figuren: Spieler, erste Kunden, Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 64 | 21.132 | 1,26 MB |
 | `models_figuren.json` | Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund | – | – | noch nicht gebaut |
 | `models_welt2.json` | Welt 2: Garage mit 3D-Druckern | – | – | noch nicht gebaut |
 | `models_welt3.json` | Welt 3: Laden und Foodtruck | – | – | noch nicht gebaut |
@@ -120,6 +120,21 @@ vom Spiel um seinen Ursprung gedreht oder verschoben. Höchstens 6 Teile pro Rah
   und reichen in den Rumpf hinein, damit beim Drehen keine Lücke aufgeht.
 - **Dreiecke:** bei Figuren gilt die Grenze für die Summe aller Teile.
 
+### Waffelstände: wo Kunde und Verkäufer stehen
+
+Alle drei Stände ersetzen einander am selben Platz. Die Kunden kommen von −Y, der Verkäufer steht auf der
++Y-Seite der Theke. Waffeleisen und Kasse sind im Stand fest eingebaut und stehen genauso wie die
+Einzelmodelle: Scharnier und Kundenanzeige nach −Y, Griffe, Tasten und Schublade nach +Y. Werte im Raum des
+Stands (nach dem Zentrieren), in Metern:
+
+| Stand | Thekenkante vorne (Y) | Thekenhöhe | Verkäufer steht (X, Y, Z) | Kunde steht (X, Y) |
+|---|---|---|---|---|
+| `waffelstand_1` | −0,70 | 0,74 | 0,45, 0,05, 0 | 0,45, −1,05 |
+| `waffelstand_2` | −0,73 | 0,99 | −0,30, 0,20, 0 | −0,30, −1,10 |
+| `waffelstand_3` | −1,06 (Ablage außen) | 1,45 | 0,50, 0,25, 0,60 (Wagenboden) | 0,40, −1,30 |
+
+Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1,75 m über den Boden.
+
 <!-- PUNKTE -->
 | Rahmen | Andockteil (Modell) | Punkt X, Y, Z (m) | Art |
 |---|---|---|---|
@@ -161,7 +176,7 @@ vom Spiel um seinen Ursprung gedreht oder verschoben. Höchstens 6 Teile pro Rah
 ## Modelle
 
 <!-- MODELLE -->
-50 von 288 Modellen gebaut, zusammen 14.729 Dreiecke.
+64 von 288 Modellen gebaut, zusammen 21.132 Dreiecke.
 
 ### Figuren: Spieler, erste Kunden, Taube (`models.json`)
 
@@ -210,6 +225,25 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 | <img src="previews/waescheleine.png" width="110" alt="waescheleine"> | **Wäscheleine mit Wäsche**<br>`waescheleine` | 352 / 400 | 2,400 × 0,060 × 0,849 | metall, plastik, stoff |
 | <img src="previews/pizzakarton.png" width="110" alt="pizzakarton"> | **Offener Pizzakarton**<br>`pizzakarton` | 216 / 300 | 0,33 × 0,36 × 0,37 | essen, holz, lack |
 
+### Welt 1: Straße (`models.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/altbau_eg.png" width="110" alt="altbau_eg"> | **Altbau, Erdgeschoss**<br>`altbau_eg` | 662 / 1500 | 8,00 × 8,34 × 3,00 | beton, glas, lack, leuchtend, metall, stein |
+| <img src="previews/altbau_og.png" width="110" alt="altbau_og"> | **Altbau, Obergeschoss**<br>`altbau_og` | 693 / 1500 | 8,00 × 8,73 × 3,00 | beton, glas, leuchtend, metall, pflanze, stein |
+| <img src="previews/altbau_dach.png" width="110" alt="altbau_dach"> | **Altbau, Dach**<br>`altbau_dach` | 659 / 1500 | 8,00 × 8,28 × 5,02 | beton, glas, keramik, leuchtend, metall, stein |
+| <img src="previews/plattenbau_eg.png" width="110" alt="plattenbau_eg"> | **Plattenbau, Erdgeschoss**<br>`plattenbau_eg` | 521 / 1500 | 10,80 × 10,96 × 3,00 | beton, glas, lack, leuchtend, metall |
+| <img src="previews/plattenbau_og.png" width="110" alt="plattenbau_og"> | **Plattenbau, Obergeschoss**<br>`plattenbau_og` | 562 / 1500 | 10,80 × 10,99 × 3,00 | beton, glas, lack, leuchtend, metall |
+| <img src="previews/plattenbau_dach.png" width="110" alt="plattenbau_dach"> | **Plattenbau, Dachkante**<br>`plattenbau_dach` | 513 / 1500 | 10,80 × 10,03 × 1,90 | beton, lack, metall |
+| <img src="previews/kiosk.png" width="110" alt="kiosk"> | **Kiosk**<br>`kiosk` | 686 / 1500 | 2,94 × 2,55 × 2,92 | glas, lack, leuchtend, metall, plastik, schild |
+| <img src="previews/bushaltestelle.png" width="110" alt="bushaltestelle"> | **Bushaltestelle**<br>`bushaltestelle` | 510 / 1000 | 4,40 × 1,52 × 2,70 | glas, lack, leuchtend, metall, schild |
+| <img src="previews/laterne.png" width="110" alt="laterne"> | **Straßenlaterne**<br>`laterne` | 272 / 400 | 0,39 × 1,10 × 4,99 | lack, leuchtend, metall, schild |
+| <img src="previews/muelltonne.png" width="110" alt="muelltonne"> | **Mülltonne**<br>`muelltonne` | 300 / 400 | 0,60 × 0,75 × 1,14 | holz, plastik, schild |
+| <img src="previews/fahrradstaender.png" width="110" alt="fahrradstaender"> | **Fahrradständer**<br>`fahrradstaender` | 362 / 400 | 2,380 × 0,087 × 0,824 | lack, metall, schild |
+| <img src="previews/gully.png" width="110" alt="gully"> | **Gully**<br>`gully` | 101 / 400 | 0,500 × 0,500 × 0,024 | beton, metall, pflanze |
+| <img src="previews/hydrant.png" width="110" alt="hydrant"> | **Hydrant**<br>`hydrant` | 368 / 400 | 0,42 × 0,32 × 0,95 | lack, metall |
+| <img src="previews/bauzaun.png" width="110" alt="bauzaun"> | **Bauzaun**<br>`bauzaun` | 194 / 400 | 3,68 × 0,70 × 2,03 | beton, lack, metall, pflanze, plastik, schild |
+
 ### Welt 1: Waffelstände (`models.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
@@ -240,7 +274,7 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 | <img src="previews/muenzstapel.png" width="110" alt="muenzstapel"> | **Münzstapel**<br>`muenzstapel` | 270 / 300 | 0,027 × 0,029 × 0,022 | chrom, gold |
 | <img src="previews/kauf_feld.png" width="110" alt="kauf_feld"> | **Kauf-Feld**<br>`kauf_feld` | 178 / 300 | 1,586 × 1,586 × 0,020 | lack, leuchtend |
 
-Noch nicht gebaut (238): `altbau_eg`, `altbau_og`, `altbau_dach`, `plattenbau_eg`, `plattenbau_og`, `plattenbau_dach`, `kiosk`, `bushaltestelle`, `laterne`, `muelltonne`, `fahrradstaender`, `gully`, `hydrant`, `bauzaun`, `pflaster`, `brunnen`, `bank`, `marktstand_obst`, `marktstand_blumen`, `marktstand_fisch`, `marktschirm`, `fahrrad`, `fahrrad_rad`, `taxi`, `kombi`, `bus`, `pkw_rad`, `bus_rad`, `spieler2_kopf`, `spieler2_rumpf`, `spieler2_arm_l`, `spieler2_arm_r`, `spieler2_bein_l`, `spieler2_bein_r`, `spieler3_kopf`, `spieler3_rumpf`, `spieler3_arm_l`, `spieler3_arm_r`, `spieler3_bein_l`, `spieler3_bein_r`, `spieler4_kopf`, `spieler4_rumpf`, `spieler4_arm_l`, `spieler4_arm_r`, `spieler4_bein_l`, `spieler4_bein_r`, `kunde_vip_kopf`, `kunde_vip_rumpf`, `kunde_vip_arm_l`, `kunde_vip_arm_r`, `kunde_vip_bein_l`, `kunde_vip_bein_r`, `kunde_kritiker_kopf`, `kunde_kritiker_rumpf`, `kunde_kritiker_arm_l`, `kunde_kritiker_arm_r`, `kunde_kritiker_bein_l`, `kunde_kritiker_bein_r`, `kunde_kind_kopf`, `kunde_kind_rumpf`, `kunde_kind_arm_l`, `kunde_kind_arm_r`, `kunde_kind_bein_l`, `kunde_kind_bein_r`, `kunde_rentner_kopf`, `kunde_rentner_rumpf`, `kunde_rentner_arm_l`, `kunde_rentner_arm_r`, `kunde_rentner_bein_l`, `kunde_rentner_bein_r`, `hund_rumpf`, `hund_kopf`, `hund_bein_v`, `hund_bein_h`, `verkaeufer_kopf`, `verkaeufer_rumpf`, `verkaeufer_arm_l`, `verkaeufer_arm_r`, `verkaeufer_bein_l`, `verkaeufer_bein_r`, `buero_kopf`, `buero_rumpf`, `buero_arm_l`, `buero_arm_r`, `buero_bein_l`, `buero_bein_r`, `arbeiter_kopf`, `arbeiter_rumpf`, `arbeiter_arm_l`, `arbeiter_arm_r`, `arbeiter_bein_l`, `arbeiter_bein_r`, `croupier_kopf`, `croupier_rumpf`, `croupier_arm_l`, `croupier_arm_r`, `croupier_bein_l`, `croupier_bein_r`, `tuersteher_kopf`, `tuersteher_rumpf`, `tuersteher_arm_l`, `tuersteher_arm_r`, `tuersteher_bein_l`, `tuersteher_bein_r`, `garage`, `garage_rolltor`, `werkbank`, `regal`, `neonroehre`, `laptop`, `drucker_1`, `drucker_1_kopf`, `drucker_1_bett`, `drucker_2`, `drucker_2_kopf`, `drucker_2_bett`, `drucker_3`, `drucker_3_kopf`, `drucker_3_bett`, `druck_figur`, `druck_handyhalter`, `druck_vase`, `druck_rakete`, `druck_schachfigur`, `druck_helm`, `paket`, `paketstapel`, `laden_1`, `laden_2`, `laden_3`, `theke`, `tisch`, `stuhl`, `ampel`, `zebrastreifen`, `foodtruck`, `foodtruck_klappe`, `glasfassade`, `empfangstresen`, `schreibtisch`, `buerostuhl`, `monitor`, `bueropflanze`, `kaffeekueche`, `besprechungstisch`, `chefschreibtisch`, `aufzugtuer`, `aufzugtuer_fluegel`, `spielautomat`, `spielautomat_walze`, `roulette_tisch`, `roulette_kessel`, `blackjack_tisch`, `poker_tisch`, `videopoker`, `plinko_wand`, `gluecksrad`, `gluecksrad_scheibe`, `wuerfeltisch`, `keno_bildschirm`, `rubbellos_automat`, `crash_monitor`, `kisten_station`, `kisten_deckel`, `chip_kasse`, `bar`, `kronleuchter`, `roter_teppich`, `casino_schild`, `fabrikhalle`, `fliessband_gerade`, `fliessband_kurve`, `roboterarm`, `roboterarm_drehteil`, `roboterarm_oberarm`, `roboterarm_unterarm`, `roboterarm_greifer`, `gabelstapler`, `gabelstapler_gabel`, `palette`, `lkw`, `lkw_rad`, `laderampe`, `hochhaus_eingang`, `hochhaus_etage`, `hochhaus_dach`, `wohnung_raum`, `wohnung_fassade`, `loft_raum`, `loft_fassade`, `villa_raum`, `villa_fassade`, `sofa`, `bett`, `fernseher`, `kueche`, `pool`, `gartenzaun`, `villa_garage`, `villa_garagentor`, `vitrine`, `sammel_waffeleisen`, `sammel_pokal`, `sammel_statue`, `sammel_modellauto`, `sammel_drucker`, `e_roller`, `roller_rad`, `kleinwagen`, `lieferwagen`, `sportwagen`, `sportwagen_rad`, `limousine`, `strasse_gerade`, `strasse_kurve`, `strasse_kreuzung`, `gehweg`, `rasen`, `baum_linde`, `baum_tanne`, `baum_birke`, `hecke`, `blumenbeet`, `statue`, `kleines_haus`, `kleiner_laden`, `pfuetze`, `regenschirm`, `lichterkette`, `weihnachtsbaum`, `schnee_waffelstand_1`, `schnee_waffelstand_2`, `schnee_waffelstand_3`, `schnee_marktstand`, `schnee_kiosk`, `schnee_bushaltestelle`, `schnee_altbau`, `schnee_plattenbau`
+Noch nicht gebaut (224): `pflaster`, `brunnen`, `bank`, `marktstand_obst`, `marktstand_blumen`, `marktstand_fisch`, `marktschirm`, `fahrrad`, `fahrrad_rad`, `taxi`, `kombi`, `bus`, `pkw_rad`, `bus_rad`, `spieler2_kopf`, `spieler2_rumpf`, `spieler2_arm_l`, `spieler2_arm_r`, `spieler2_bein_l`, `spieler2_bein_r`, `spieler3_kopf`, `spieler3_rumpf`, `spieler3_arm_l`, `spieler3_arm_r`, `spieler3_bein_l`, `spieler3_bein_r`, `spieler4_kopf`, `spieler4_rumpf`, `spieler4_arm_l`, `spieler4_arm_r`, `spieler4_bein_l`, `spieler4_bein_r`, `kunde_vip_kopf`, `kunde_vip_rumpf`, `kunde_vip_arm_l`, `kunde_vip_arm_r`, `kunde_vip_bein_l`, `kunde_vip_bein_r`, `kunde_kritiker_kopf`, `kunde_kritiker_rumpf`, `kunde_kritiker_arm_l`, `kunde_kritiker_arm_r`, `kunde_kritiker_bein_l`, `kunde_kritiker_bein_r`, `kunde_kind_kopf`, `kunde_kind_rumpf`, `kunde_kind_arm_l`, `kunde_kind_arm_r`, `kunde_kind_bein_l`, `kunde_kind_bein_r`, `kunde_rentner_kopf`, `kunde_rentner_rumpf`, `kunde_rentner_arm_l`, `kunde_rentner_arm_r`, `kunde_rentner_bein_l`, `kunde_rentner_bein_r`, `hund_rumpf`, `hund_kopf`, `hund_bein_v`, `hund_bein_h`, `verkaeufer_kopf`, `verkaeufer_rumpf`, `verkaeufer_arm_l`, `verkaeufer_arm_r`, `verkaeufer_bein_l`, `verkaeufer_bein_r`, `buero_kopf`, `buero_rumpf`, `buero_arm_l`, `buero_arm_r`, `buero_bein_l`, `buero_bein_r`, `arbeiter_kopf`, `arbeiter_rumpf`, `arbeiter_arm_l`, `arbeiter_arm_r`, `arbeiter_bein_l`, `arbeiter_bein_r`, `croupier_kopf`, `croupier_rumpf`, `croupier_arm_l`, `croupier_arm_r`, `croupier_bein_l`, `croupier_bein_r`, `tuersteher_kopf`, `tuersteher_rumpf`, `tuersteher_arm_l`, `tuersteher_arm_r`, `tuersteher_bein_l`, `tuersteher_bein_r`, `garage`, `garage_rolltor`, `werkbank`, `regal`, `neonroehre`, `laptop`, `drucker_1`, `drucker_1_kopf`, `drucker_1_bett`, `drucker_2`, `drucker_2_kopf`, `drucker_2_bett`, `drucker_3`, `drucker_3_kopf`, `drucker_3_bett`, `druck_figur`, `druck_handyhalter`, `druck_vase`, `druck_rakete`, `druck_schachfigur`, `druck_helm`, `paket`, `paketstapel`, `laden_1`, `laden_2`, `laden_3`, `theke`, `tisch`, `stuhl`, `ampel`, `zebrastreifen`, `foodtruck`, `foodtruck_klappe`, `glasfassade`, `empfangstresen`, `schreibtisch`, `buerostuhl`, `monitor`, `bueropflanze`, `kaffeekueche`, `besprechungstisch`, `chefschreibtisch`, `aufzugtuer`, `aufzugtuer_fluegel`, `spielautomat`, `spielautomat_walze`, `roulette_tisch`, `roulette_kessel`, `blackjack_tisch`, `poker_tisch`, `videopoker`, `plinko_wand`, `gluecksrad`, `gluecksrad_scheibe`, `wuerfeltisch`, `keno_bildschirm`, `rubbellos_automat`, `crash_monitor`, `kisten_station`, `kisten_deckel`, `chip_kasse`, `bar`, `kronleuchter`, `roter_teppich`, `casino_schild`, `fabrikhalle`, `fliessband_gerade`, `fliessband_kurve`, `roboterarm`, `roboterarm_drehteil`, `roboterarm_oberarm`, `roboterarm_unterarm`, `roboterarm_greifer`, `gabelstapler`, `gabelstapler_gabel`, `palette`, `lkw`, `lkw_rad`, `laderampe`, `hochhaus_eingang`, `hochhaus_etage`, `hochhaus_dach`, `wohnung_raum`, `wohnung_fassade`, `loft_raum`, `loft_fassade`, `villa_raum`, `villa_fassade`, `sofa`, `bett`, `fernseher`, `kueche`, `pool`, `gartenzaun`, `villa_garage`, `villa_garagentor`, `vitrine`, `sammel_waffeleisen`, `sammel_pokal`, `sammel_statue`, `sammel_modellauto`, `sammel_drucker`, `e_roller`, `roller_rad`, `kleinwagen`, `lieferwagen`, `sportwagen`, `sportwagen_rad`, `limousine`, `strasse_gerade`, `strasse_kurve`, `strasse_kreuzung`, `gehweg`, `rasen`, `baum_linde`, `baum_tanne`, `baum_birke`, `hecke`, `blumenbeet`, `statue`, `kleines_haus`, `kleiner_laden`, `pfuetze`, `regenschirm`, `lichterkette`, `weihnachtsbaum`, `schnee_waffelstand_1`, `schnee_waffelstand_2`, `schnee_waffelstand_3`, `schnee_marktstand`, `schnee_kiosk`, `schnee_bushaltestelle`, `schnee_altbau`, `schnee_plattenbau`
 <!-- /MODELLE -->
 
 ## Annahmen

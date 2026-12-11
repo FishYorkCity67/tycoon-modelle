@@ -9,7 +9,8 @@ auftrag.json, alles optional:
     {"bauen": ["id", "block:Welt 1: Straße", "datei:models.json", "alle"],
      "export": true,
      "vorschau": ["id", ...] | "gebaut",
-     "pruef": {"ordner": "…", "json": [ids], "montage": [rahmen], "blender": [ids], "hinten": false, "name": "…"},
+     "pruef": {"ordner": "…", "json": [ids], "montage": [rahmen], "blender": [ids], "hinten": false, "name": "…",
+               "szene": [[id, x, y, z, grad], …] oder {"name": [[…], …]}, "az": …, "el": …},
      "speichern": true}
 Am Ende steht eine Zeile „ERGEBNIS {json}“ in der Ausgabe.
 """
@@ -71,6 +72,8 @@ def main():
         while not job.schritt():
             pass
         erg["vorschauen"] = len(job.fertig)
+    if auftrag.get("speichern"):      # vor den Prüfbildern: bricht ein Bild ab, ist der Bau trotzdem gesichert
+        erg["speichern"] = ex.blend_speichern(pruef_kopie=os.path.join(ex.repo_ordner(), "_pruef", "kopie.blend"))
     p = auftrag.get("pruef")
     if p:
         import pruefbilder
@@ -90,9 +93,13 @@ def main():
         if p.get("bogen"):
             bilder.append(ex.uebersicht(_ids(p["bogen"]), os.path.join(ordner, name + "_vorschau.png"),
                                         spalten=p.get("spalten", 6)))
+        szenen = p.get("szene")
+        if isinstance(szenen, list):
+            szenen = {"szene": szenen}
+        for sname, stuecke in (szenen or {}).items():
+            bilder.append(pruefbilder.szene(stuecke, ordner, name="%s_%s" % (name, sname), az=p.get("az"),
+                                            el=p.get("el"), hinten=hinten))
         erg["bilder"] = bilder
-    if auftrag.get("speichern"):
-        erg["speichern"] = ex.blend_speichern(pruef_kopie=os.path.join(ex.repo_ordner(), "_pruef", "kopie.blend"))
     print("ERGEBNIS " + json.dumps(erg, ensure_ascii=False))
 
 

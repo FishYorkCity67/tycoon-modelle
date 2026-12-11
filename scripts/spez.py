@@ -149,7 +149,7 @@ _LISTE = (
         _m("bushaltestelle", "Bushaltestelle", B_STRASSE, D0, "frei", MOEBEL, (4.30, 1.60, 2.70), emit=(1.2,), tol=0.1),
         _m("laterne", "Straßenlaterne", B_STRASSE, D0, "frei", DEKO, (0.40, 1.10, 5.00), emit=(2.0,), tol=0.1),
         _m("muelltonne", "Mülltonne", B_STRASSE, D0, "frei", DEKO, (0.58, 0.74, 1.07), tol=0.1),
-        _m("fahrradstaender", "Fahrradständer", B_STRASSE, D0, "frei", DEKO, (2.40, 0.06, 0.80), tol=0.15),
+        _m("fahrradstaender", "Fahrradständer", B_STRASSE, D0, "frei", DEKO, (2.40, 0.08, 0.80), tol=0.15),
         _m("gully", "Gully", B_STRASSE, D0, "frei", DEKO, (0.50, 0.50, 0.02), tol=0.25),
         _m("hydrant", "Hydrant", B_STRASSE, D0, "frei", DEKO, (0.42, 0.30, 0.95), tol=0.15),
         _m("bauzaun", "Bauzaun", B_STRASSE, D0, "frei", DEKO, (3.50, 0.70, 2.05), tol=0.08),
@@ -170,7 +170,7 @@ _LISTE = (
            hinweis="Theke 0,99 m hoch; zwei Deckel und die Kassen-Schublade docken an. Verkäufer steht zwischen "
                    "Theke und Rückwand"),
         _m("waffelstand_3", "Waffelstand 3: Verkaufswagen mit Leuchtschrift", B_STAND, D0, "frei", GROSS,
-           (4.60, 2.65, 3.10), emit=(1.6,), tol=0.12,
+           (5.00, 2.72, 3.10), emit=(1.6,), tol=0.05,
            hinweis="Klappe offen (oben Vordach, unten Ablage); innen Boden auf 0,60 m, Theke 1,45 m. Zwei Deckel "
                    "und die Kassen-Schublade docken an"),
         # --- Welt 1: Zubehör --------------------------------------------------------------------------
