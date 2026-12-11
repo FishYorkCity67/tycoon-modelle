@@ -34,6 +34,17 @@ def M(typ, farbe, emit=None):
 
 DECAL = 0.010          # Abstand von Aufklebern auf Fassade und Boden
 
+# Straßen-Stücke im 4-m-Raster (Zebrastreifen hier, Straße gerade/Kurve/Kreuzung, Gehweg, Rasen in
+# modelle_stadt.py): Fahrstreifen entlang Y, Asphalt-Oberkante z = 0, Stücke reichen bis z = −STR_DICKE.
+# Rinne am Rand −X, dort schließt der Gehweg an; sein Bordstein gehört zum Gehweg-Stück (dessen Kante +X).
+# Gehweg und Rasen haben ihre Oberkante auf STR_BORD. Am Rand +X liegt die halbe Mittellinie.
+STR_ASPHALT = "#4a4a4c"
+STR_MARKE = "#dcd8cf"            # Fahrbahnmarkierung
+STR_RINNE = 0.25                 # Breite der Rinne am Rand −X
+STR_DICKE = 0.15
+STR_BORD = 0.15                  # Bordstein-, Gehweg- und Rasenhöhe
+STR_LINIE = (0.06, 1.0)          # Mittellinie am Rand +X: 6 cm pro Stück (zusammen 12 cm), Strich y −1 … +1
+
 # ------------------------------------------------------------------------------
 # Laden (Erdgeschoss unter altbau_og / altbau_dach)
 # ------------------------------------------------------------------------------
