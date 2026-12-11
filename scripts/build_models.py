@@ -34,7 +34,7 @@ if SKRIPTE not in sys.path:
     sys.path.insert(0, SKRIPTE)
 
 MODULE = ["modelle_figuren", "modelle_zimmer", "modelle_strasse", "modelle_markt", "modelle_stand",
-          "modelle_zubehoer", "modelle_verkehr", "modelle_figuren2", "modelle_welt2", "modelle_welt3",
+          "modelle_zubehoer", "modelle_verkehr", "modelle_figuren2", "modelle_figuren3", "modelle_welt2", "modelle_welt3",
           "modelle_welt4", "modelle_welt5", "modelle_welt6", "modelle_wohnen", "modelle_fahrzeuge",
           "modelle_stadt", "modelle_wetter"]
 
