@@ -287,6 +287,7 @@ def altbau_dach(m):
         q = [(pa[0] + dy * t + ny * 0.012, pa[1] + dz * t + nz * 0.012) for t in (0.15, 0.85)]
         m.poly([(xa_, q[0][0], q[0][1]), (xb_, q[0][0], q[0][1]), (xb_, q[1][0], q[1][1]), (xa_, q[1][0], q[1][1])],
                dunkel, (0.0, ny, nz))
+    m.punkt("schnee_altbau", (0.0, 0.0, 0.0))               # Schneehaube (modelle_wetter.py)
 
 
 # ------------------------------------------------------------------------------
@@ -465,6 +466,7 @@ def plattenbau_dach(m):
     for x in (-1.6, -0.6):
         m.stab((x, -3.30, zf), (x, -3.30, 0.55), 0.04, 0.04, rahmen, normale=(1.0, 0.0, 0.0), deckel=(False, True))
         schuessel(m, bau.T(x, -3.36, 0.58) @ bau.R(64.0, 'X'), rahmen, dunkel)
+    m.punkt("schnee_plattenbau", (0.0, 0.0, 0.0))           # Schneehaube (modelle_wetter.py)
 
 
 # ------------------------------------------------------------------------------
@@ -587,6 +589,7 @@ def kiosk(m):
     teile.riss(m, [(-0.40, 1.10), (-0.25, 1.45), (-0.10, 1.15), (0.08, 1.50), (0.22, 1.20)], 0.04, dunkel, "x",
                x0 - 0.012, -1)
     teile.riss(m, [(0.35, 0.60), (0.50, 0.90), (0.62, 0.62), (0.80, 0.95)], 0.035, rot, "x", x0 - 0.012, -1)
+    m.punkt("schnee_kiosk", (0.0, 0.0, 0.0))                # Schneehaube (modelle_wetter.py)
 
 
 # ------------------------------------------------------------------------------
@@ -660,6 +663,7 @@ def bushaltestelle(m):
         m.rf("-y", yv - 0.052, (-X - 0.03, -X + 0.03), (z, z + 0.08), mat)
     teile.riss(m, [(-1.20, 1.20), (-1.05, 1.50), (-0.92, 1.22), (-0.76, 1.55), (-0.62, 1.30)], 0.03, gruen, "y",
                yh - 0.016, -1)
+    m.punkt("schnee_bushaltestelle", (0.0, 0.0, 0.0))       # Schneehaube (modelle_wetter.py)
 
 
 # ------------------------------------------------------------------------------

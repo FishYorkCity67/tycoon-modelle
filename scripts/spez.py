@@ -367,11 +367,18 @@ _LISTE = (
         _m("limousine", "Limousine (ohne Räder)", B_FAHRZ, DV, "frei", GROSS, (1.90, 5.30, 1.50), emit=(1.5, 1.0),
            tol=0.06),
         # --- Stadt-Baukasten (4-m-Raster) ------------------------------------------------------------------
-        _m("strasse_gerade", "Straße gerade", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6),
-        _m("strasse_kurve", "Straße Kurve", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6),
-        _m("strasse_kreuzung", "Straße Kreuzung", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6),
-        _m("gehweg", "Gehweg", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6),
-        _m("rasen", "Rasen", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6),
+        _m("strasse_gerade", "Straße gerade", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6,
+           hinweis="ein Fahrstreifen entlang Y, Asphalt bei z = 0, Rinne am Rand −X, halbe Mittellinie am Rand +X; "
+                   "zweispurig: zweites Stück um 180° gedreht daneben"),
+        _m("strasse_kurve", "Straße Kurve", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.30), tol=0.2,
+           hinweis="Außenecke einer zweispurigen Kurve (Feld 2 × 2): Bordstein im Viertelkreis um die Ecke +X+Y, "
+                   "außen Gehweg bis 0,15; innen strasse_kreuzung um 180° gedreht, daneben zwei strasse_gerade"),
+        _m("strasse_kreuzung", "Straße Kreuzung", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6,
+           hinweis="Asphaltfeld mit halber Mittellinie an +X und +Y; Kreuzung = 2 × 2 Stücke, Kanten +X/+Y zur "
+                   "Mitte; auch Innenecke der Kurve"),
+        _m("gehweg", "Gehweg", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6,
+           hinweis="Oberkante 0,15; Bordstein am Rand +X (zur Rinne der Straße)"),
+        _m("rasen", "Rasen", B_STADT, DS, "raster", 600, (4.0, 4.0, 0.15), tol=0.6, hinweis="Oberkante 0,15 wie der Gehweg"),
         _m("baum_linde", "Baum: Linde", B_STADT, DS, "frei", DEKO, (3.80, 3.80, 5.80), tol=0.12),
         _m("baum_tanne", "Baum: Tanne", B_STADT, DS, "frei", DEKO, (2.80, 2.80, 5.80), tol=0.12),
         _m("baum_birke", "Baum: Birke", B_STADT, DS, "frei", DEKO, (2.60, 2.60, 5.80), tol=0.12),
@@ -381,18 +388,32 @@ _LISTE = (
         _m("kleines_haus", "Kleines Haus", B_STADT, DS, "frei", GEB, (8.00, 8.00, 5.80), emit=(1.0,), tol=0.1),
         _m("kleiner_laden", "Kleiner Laden", B_STADT, DS, "frei", GEB, (8.00, 8.00, 4.50), emit=(1.2,), tol=0.12),
         # --- Wetter und Jahreszeit ----------------------------------------------------------------------------
-        _m("pfuetze", "Pfütze", B_WETTER, DS, "frei", KLEIN, (1.60, 1.10, 0.004), tol=0.5),
-        _m("regenschirm", "Regenschirm", B_WETTER, DS, "frei", KLEIN, (1.00, 1.00, 0.95), tol=0.12),
-        _m("lichterkette", "Lichterkette", B_WETTER, DS, "frei", DEKO, (4.00, 0.06, 0.50), emit=(1.8,), tol=0.25),
+        _m("pfuetze", "Pfütze", B_WETTER, DS, "frei", KLEIN, (1.60, 1.10, 0.004), tol=0.5,
+           hinweis="liegt flach auf dem Boden (Rand bei z = 0, Wasser 3 mm darüber)"),
+        _m("regenschirm", "Regenschirm", B_WETTER, DS, "frei", KLEIN, (1.00, 1.00, 0.95), tol=0.12,
+           hinweis="aufgespannt, Griff unten (Haken bei z 0 … 0,13); zum Halten die Hand bei z ≈ 0,15 an den Stock"),
+        _m("lichterkette", "Lichterkette", B_WETTER, DS, "frei", DEKO, (4.00, 0.06, 0.50), emit=(1.8,), tol=0.25,
+           hinweis="zwei Bögen, Aufhängepunkte oben bei x = −2, 0, +2; Ursprung am tiefsten Punkt (das Spiel hängt "
+                   "sie in die gewünschte Höhe)"),
         _m("weihnachtsbaum", "Weihnachtsbaum", B_WETTER, DS, "frei", GROSS, (3.20, 3.20, 5.80), emit=(1.8,), tol=0.1),
-        _m("schnee_waffelstand_1", "Schneehaube Waffelstand 1", B_WETTER, DS, "frei", DEKO, N),
-        _m("schnee_waffelstand_2", "Schneehaube Waffelstand 2", B_WETTER, DS, "frei", DEKO, N),
-        _m("schnee_waffelstand_3", "Schneehaube Waffelstand 3", B_WETTER, DS, "frei", DEKO, N),
-        _m("schnee_marktstand", "Schneehaube Marktstand", B_WETTER, DS, "frei", DEKO, N),
-        _m("schnee_kiosk", "Schneehaube Kiosk", B_WETTER, DS, "frei", DEKO, N),
-        _m("schnee_bushaltestelle", "Schneehaube Bushaltestelle", B_WETTER, DS, "frei", DEKO, N),
-        _m("schnee_altbau", "Schneehaube Altbau-Dach", B_WETTER, DS, "frei", DEKO, N),
-        _m("schnee_plattenbau", "Schneehaube Plattenbau-Dach", B_WETTER, DS, "frei", DEKO, N),
+        _m("schnee_waffelstand_1", "Schneehaube Waffelstand 1", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="Schnee auf dem Sonnenschirm; dockt an waffelstand_1 an, im Winter einblenden"),
+        _m("schnee_waffelstand_2", "Schneehaube Waffelstand 2", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="Schnee auf Satteldach und Schild, Eiszapfen; dockt an waffelstand_2 an"),
+        _m("schnee_waffelstand_3", "Schneehaube Waffelstand 3", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="Schnee auf Dach, Leuchtschrift und Vordach, Eiszapfen; dockt an waffelstand_3 an"),
+        _m("schnee_marktstand", "Schneehaube Marktstand", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="passt auf alle drei Deko-Stände (gleiches Gestell); dockt an marktstand_obst, _blumen, _fisch an"),
+        _m("schnee_kiosk", "Schneehaube Kiosk", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="Schnee auf Dach und Schild, Eiszapfen; dockt an kiosk an"),
+        _m("schnee_bushaltestelle", "Schneehaube Bushaltestelle", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="Schnee auf dem Dach und dem H-Schild, Eiszapfen; dockt an bushaltestelle an"),
+        _m("schnee_altbau", "Schneehaube Altbau-Dach", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="Schnee auf beiden Dachflächen, First, Gauben und Schornstein, Eiszapfen an der Rinne; dockt an "
+                   "altbau_dach an"),
+        _m("schnee_plattenbau", "Schneehaube Plattenbau-Dach", B_WETTER, DS, "teil", DEKO, N,
+           hinweis="Schnee auf Dachfläche (an der Attika angeweht), Attika, Aufbau und Luke; dockt an "
+                   "plattenbau_dach an"),
     ]
 )
 
