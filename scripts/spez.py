@@ -268,14 +268,26 @@ _LISTE = (
         _m("laden_1", "Laden 1: leer", B_W3, D3, "stock", GEB, (8.0, 8.0, 3.0)),
         _m("laden_2", "Laden 2: eingerichtet", B_W3, D3, "stock", GEB, (8.0, 8.0, 3.0), emit=(1.2,)),
         _m("laden_3", "Laden 3: edel", B_W3, D3, "stock", GEB, (8.0, 8.0, 3.0), emit=(1.5,)),
-        _m("theke", "Ladentheke", B_W3, D3, "frei", MOEBEL, (2.00, 0.70, 1.05), tol=0.1),
-        _m("tisch", "Bistrotisch", B_W3, D3, "frei", MOEBEL, (0.70, 0.70, 0.75), tol=0.1),
-        _m("stuhl", "Bistrostuhl", B_W3, D3, "frei", MOEBEL, (0.45, 0.52, 0.88), tol=0.1),
-        _m("ampel", "Ampel", B_W3, D3, "frei", DEKO, (0.40, 0.40, 3.40), emit=(2.0,), tol=0.15),
-        _m("zebrastreifen", "Zebrastreifen-Stück", B_W3, D3, "raster", 400, (4.0, 4.0, 0.01), tol=0.6),
-        _m("foodtruck", "Foodtruck (ohne Räder)", B_W3, D3, "frei", GROSS, (2.30, 6.00, 3.10), emit=(1.6, 1.0),
-           tol=0.08),
-        _m("foodtruck_klappe", "Foodtruck-Seitenklappe", B_W3, D3, "teil", KLEIN, N),
+        _m("theke", "Ladentheke", B_W3, D3, "frei", MOEBEL, (2.06, 0.79, 1.25), emit=(0.8,), tol=0.05,
+           hinweis="Kundenseite −Y, Verkäufer steht dahinter (+Y); Arbeitsplatte 0,96 m hoch. Die Kassen-Schublade "
+                   "dockt an (fährt nach +Y heraus)"),
+        _m("tisch", "Bistrotisch", B_W3, D3, "frei", MOEBEL, (0.70, 0.70, 0.98), tol=0.05,
+           hinweis="Platte 0,75 m hoch (mit Vase und Blume 0,98 m)"),
+        _m("stuhl", "Bistrostuhl", B_W3, D3, "frei", MOEBEL, (0.42, 0.51, 0.89), tol=0.05,
+           hinweis="Sitzhöhe 0,46 m, Vorderseite −Y"),
+        _m("ampel", "Ampel", B_W3, D3, "frei", DEKO, (0.41, 0.43, 3.37), emit=(2.0,), tol=0.05,
+           hinweis="Autoampel schaut nach −Y, Fußgängerampel nach +X. Rot, Gelb und Grün sind eigene Teile "
+                   "(Farbe #d8352a, #e8a52a, #3fbf6a): das Spiel schaltet die Phasen über die Farbe"),
+        _m("zebrastreifen", "Zebrastreifen-Stück", B_W3, D3, "raster", 400, (4.0, 4.0, 0.15), tol=0.05,
+           hinweis="Fahrstreifen entlang Y, Asphalt-Oberkante z = 0, Rinne am Rand −X, Straßenmitte am Rand +X; "
+                   "zweite Spur = dasselbe Stück um 180° gedreht"),
+        _m("foodtruck", "Foodtruck (ohne Räder)", B_W3, D3, "frei", GROSS, (2.34, 6.13, 2.76), emit=(1.6, 1.0),
+           tol=0.03, hinweis="Maße der Karosserie allein, Breite über Spiegel und Ablage. Sie schwebt 0,34 m über "
+                             "dem Boden, mit Rädern 3,10 m hoch. Räder wie beim Taxi (pkw_rad vorne links … _4 hinten "
+                             "rechts). Verkaufsluke rechts (−X), 2,40 × 1,05 m, innen Theke auf 1,25 m, Boden 0,55 m"),
+        _m("foodtruck_klappe", "Foodtruck-Seitenklappe", B_W3, D3, "teil", KLEIN, N,
+           hinweis="Ursprung in der Scharnierlinie (Oberkante), geschlossen gebaut. Öffnen: um +Y drehen, bei 90° "
+                   "steht sie waagrecht als Vordach nach −X"),
         # --- Welt 4: Büro -------------------------------------------------------------------------------
         _m("glasfassade", "Glasfassaden-Stück", B_W4, D4, "stock", GEB, (8.0, 0.40, 3.0), emit=(1.0,)),
         _m("empfangstresen", "Empfangstresen", B_W4, D4, "frei", MOEBEL, (2.60, 1.00, 1.10), emit=(1.2,), tol=0.1),
