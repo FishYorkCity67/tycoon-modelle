@@ -198,16 +198,24 @@ _LISTE = (
         _m("muenzstapel", "Münzstapel", B_ZUB, D0, "frei", KLEIN, (0.03, 0.03, 0.022), tol=0.25),
         _m("kauf_feld", "Kauf-Feld", B_ZUB, D0, "frei", KLEIN, (1.60, 1.60, 0.02), emit=(1.5,), tol=0.5),
         # --- Fahrrad und Verkehr -----------------------------------------------------------------------
-        _m("fahrrad", "Altes Fahrrad (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (0.60, 1.78, 1.05), tol=0.1),
-        _m("fahrrad_rad", "Fahrrad-Rad", B_VERKEHR, D0, "rad", KLEIN, (0.05, 0.70, 0.70), tol=0.15),
-        _m("taxi", "Taxi (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (1.85, 4.90, 1.62), emit=(1.5, 1.0), tol=0.06,
-           hinweis="Unterkante über dem Boden, die Räder tragen"),
-        _m("kombi", "Kombi (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (1.85, 4.80, 1.55), emit=(1.5, 1.0),
-           tol=0.06, hinweis="Unterkante über dem Boden, die Räder tragen"),
-        _m("bus", "Stadtbus (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (2.55, 11.95, 3.20), emit=(1.5, 1.0),
-           tol=0.06, hinweis="Unterkante über dem Boden, die Räder tragen"),
-        _m("pkw_rad", "Auto-Rad", B_VERKEHR, D0, "rad", KLEIN, (0.21, 0.64, 0.64), tol=0.1),
-        _m("bus_rad", "Bus-Rad", B_VERKEHR, D0, "rad", KLEIN, (0.30, 1.00, 1.00), tol=0.1),
+        _m("fahrrad", "Altes Fahrrad (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (0.59, 1.85, 0.88), tol=0.03,
+           hinweis="Maße des Rahmens allein (Kette bis Lenkergriff); er schwebt 0,17 m über dem Boden, Sattel "
+                   "0,97 m, Griffe 1,05 m hoch. fahrrad_rad vorne, fahrrad_rad_2 hinten"),
+        _m("fahrrad_rad", "Fahrrad-Rad", B_VERKEHR, D0, "rad", KLEIN, (0.05, 0.69, 0.69), tol=0.03),
+        _m("taxi", "Taxi (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (2.00, 4.95, 1.35), emit=(1.5, 1.0), tol=0.03,
+           hinweis="Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,24 m über dem Boden, mit "
+                   "Rädern 1,59 m hoch. Räder: pkw_rad vorne links (+X), _2 vorne rechts, _3 hinten links, "
+                   "_4 hinten rechts"),
+        _m("kombi", "Kombi (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (2.00, 4.85, 1.25), emit=(1.5, 1.0),
+           tol=0.03, hinweis="Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,24 m über dem "
+                             "Boden, mit Rädern 1,49 m hoch. Räder wie beim Taxi"),
+        _m("bus", "Stadtbus (ohne Räder)", B_VERKEHR, D0, "frei", GROSS, (2.88, 11.98, 2.90), emit=(1.5, 1.0),
+           tol=0.03, hinweis="Maße der Karosserie allein, Breite über die Spiegel (Wagen 2,55 m). Sie schwebt "
+                             "0,30 m über dem Boden, mit Rädern 3,20 m hoch. Türen rechts (−X). Räder: bus_rad "
+                             "vorne links, _2 vorne rechts, hinten Zwillingsreifen _3/_5 links, _4/_6 rechts"),
+        _m("pkw_rad", "Auto-Rad", B_VERKEHR, D0, "rad", KLEIN, (0.21, 0.63, 0.63), tol=0.03),
+        _m("bus_rad", "Bus-Rad", B_VERKEHR, D0, "rad", KLEIN, (0.30, 0.98, 0.98), tol=0.03,
+           hinweis="vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander"),
     ]
     # --- Figuren (weitere) ------------------------------------------------------------------------------
     + _figur_teile("spieler2") + _figur_teile("spieler3") + _figur_teile("spieler4")
