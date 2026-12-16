@@ -16,19 +16,19 @@ ohne Bilddateien und ohne fremde Modelle.
 <!-- DATEIEN -->
 | Datei | Inhalt | Modelle | Dreiecke | Größe |
 |---|---|---:|---:|---:|
-| `models.json` | Figuren: Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 60 | 27.271 | 1,86 MB |
+| `models.json` | Figuren: Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 60 | 30.318 | 2,15 MB |
 | `models_figuren.json` | Figuren: Hund | 6 | 687 | 0,04 MB |
-| `models_welt2.json` | Welt 2: Garage mit 3D-Druckern | 23 | 6.403 | 0,43 MB |
-| `models_welt3.json` | Welt 3: Laden und Foodtruck | 10 | 7.391 | 0,51 MB |
-| `models_welt4.json` | Welt 4: Büro | 11 | 6.074 | 0,41 MB |
-| `models_welt5.json` | Welt 5: Casino | 21 | 12.953 | 0,87 MB |
-| `models_welt6.json` | Welt 6: Fabrik und Wolkenkratzer | 17 | 9.626 | 0,67 MB |
-| `models_wohnen.json` | Wohnen | 20 | 10.282 | 0,68 MB |
-| `models_fahrzeuge.json` | Fahrzeuge | 7 | 5.272 | 0,38 MB |
-| `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | 25 | 7.709 | 0,65 MB |
-| `models_menschen.json` | Menschen: Spieler, Kunden, Personal | 72 | 31.331 | 1,26 MB |
-| `models_menschen_2.json` | Menschen: Personal und Passanten | 72 | 31.515 | 1,28 MB |
-| `models_zubereitung.json` | Zubereitung: Waffelstand, 3D-Druck, Café | 39 | 10.022 | 0,44 MB |
+| `models_welt2.json` | Welt 2: Garage mit 3D-Druckern | 23 | 7.514 | 0,53 MB |
+| `models_welt3.json` | Welt 3: Laden und Foodtruck | 10 | 8.200 | 0,62 MB |
+| `models_welt4.json` | Welt 4: Büro | 11 | 6.469 | 0,45 MB |
+| `models_welt5.json` | Welt 5: Casino | 21 | 14.237 | 1,00 MB |
+| `models_welt6.json` | Welt 6: Fabrik und Wolkenkratzer | 17 | 11.351 | 0,83 MB |
+| `models_wohnen.json` | Wohnen | 20 | 11.593 | 0,82 MB |
+| `models_fahrzeuge.json` | Fahrzeuge | 7 | 5.296 | 0,42 MB |
+| `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | 25 | 8.781 | 0,70 MB |
+| `models_menschen.json` | Menschen: Spieler, Kunden, Personal | 72 | 31.331 | 1,38 MB |
+| `models_menschen_2.json` | Menschen: Personal und Passanten | 72 | 31.515 | 1,40 MB |
+| `models_zubereitung.json` | Zubereitung: Waffelstand, 3D-Druck, Café | 39 | 10.474 | 0,50 MB |
 <!-- /DATEIEN -->
 
 Außerdem:
@@ -623,7 +623,7 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 ## Modelle
 
 <!-- MODELLE -->
-383 von 383 Modellen gebaut, zusammen 166.536 Dreiecke.
+383 von 383 Modellen gebaut, zusammen 177.766 Dreiecke.
 
 ### Figuren: Taube (`models.json`)
 
@@ -642,12 +642,12 @@ Figuren zusammen (Summe der Teile, Grenze 400):
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/startzimmer.png" width="110" alt="startzimmer"> | **Startzimmer (Raum, vorne offen)**<br>`startzimmer` | 404 / 1500 | 3,84 × 3,32 × 2,82<br>(Tür und Fenster sitzen über andockpunkte.json in ihren Öffnungen) | beton, holz, leuchtend, plastik, schild |
-| <img src="previews/startzimmer_tuer.png" width="110" alt="startzimmer_tuer"> | **Zimmertür (alt)**<br>`startzimmer_tuer` | 259 / 300 | 0,86 × 0,18 × 2,04<br>(Ursprung in der Scharnierachse unten; dreht um Z ins Zimmer) | holz, lack, metall |
-| <img src="previews/fenster_klebeband.png" width="110" alt="fenster_klebeband"> | **Fenster mit Klebeband**<br>`fenster_klebeband` | 138 / 400 | 1,14 × 0,20 × 1,40 | glas, lack, metall, plastik, stein |
-| <img src="previews/matratze.png" width="110" alt="matratze"> | **Matratze am Boden**<br>`matratze` | 371 / 1000 | 1,01 × 2,02 × 0,30 | stoff |
+| <img src="previews/startzimmer.png" width="110" alt="startzimmer"> | **Startzimmer (Raum, vorne offen)**<br>`startzimmer` | 448 / 1500 | 3,84 × 3,32 × 2,82<br>(Tür und Fenster sitzen über andockpunkte.json in ihren Öffnungen) | beton, holz, leuchtend, plastik, schild |
+| <img src="previews/startzimmer_tuer.png" width="110" alt="startzimmer_tuer"> | **Zimmertür (alt)**<br>`startzimmer_tuer` | 275 / 300 | 0,86 × 0,18 × 2,04<br>(Ursprung in der Scharnierachse unten; dreht um Z ins Zimmer) | holz, lack, metall |
+| <img src="previews/fenster_klebeband.png" width="110" alt="fenster_klebeband"> | **Fenster mit Klebeband**<br>`fenster_klebeband` | 178 / 400 | 1,14 × 0,20 × 1,40 | glas, lack, metall, plastik, stein |
+| <img src="previews/matratze.png" width="110" alt="matratze"> | **Matratze am Boden**<br>`matratze` | 479 / 1000 | 1,01 × 2,02 × 0,30 | stoff |
 | <img src="previews/campingkocher.png" width="110" alt="campingkocher"> | **Campingkocher mit Topf**<br>`campingkocher` | 628 / 1000 | 0,26 × 0,18 × 0,24 | lack, leuchtend, metall, plastik |
-| <img src="previews/roehrenfernseher.png" width="110" alt="roehrenfernseher"> | **Kaputter Röhrenfernseher**<br>`roehrenfernseher` | 256 / 1000 | 0,56 × 0,50 × 0,78 | leuchtend, metall, plastik, stoff |
+| <img src="previews/roehrenfernseher.png" width="110" alt="roehrenfernseher"> | **Kaputter Röhrenfernseher**<br>`roehrenfernseher` | 308 / 1000 | 0,56 × 0,50 × 0,78 | leuchtend, metall, plastik, stoff |
 | <img src="previews/waescheleine.png" width="110" alt="waescheleine"> | **Wäscheleine mit Wäsche**<br>`waescheleine` | 352 / 400 | 2,400 × 0,060 × 0,849 | metall, plastik, stoff |
 | <img src="previews/pizzakarton.png" width="110" alt="pizzakarton"> | **Offener Pizzakarton**<br>`pizzakarton` | 216 / 300 | 0,33 × 0,36 × 0,37 | essen, holz, lack |
 
@@ -655,19 +655,19 @@ Figuren zusammen (Summe der Teile, Grenze 400):
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/altbau_eg.png" width="110" alt="altbau_eg"> | **Altbau, Erdgeschoss**<br>`altbau_eg` | 662 / 1500 | 8,00 × 8,34 × 3,00 | beton, glas, lack, leuchtend, metall, stein |
-| <img src="previews/altbau_og.png" width="110" alt="altbau_og"> | **Altbau, Obergeschoss**<br>`altbau_og` | 693 / 1500 | 8,00 × 8,73 × 3,00 | beton, glas, leuchtend, metall, pflanze, stein |
-| <img src="previews/altbau_dach.png" width="110" alt="altbau_dach"> | **Altbau, Dach**<br>`altbau_dach` | 659 / 1500 | 8,00 × 8,28 × 5,02 | beton, glas, keramik, leuchtend, metall, stein |
-| <img src="previews/plattenbau_eg.png" width="110" alt="plattenbau_eg"> | **Plattenbau, Erdgeschoss**<br>`plattenbau_eg` | 521 / 1500 | 10,80 × 10,96 × 3,00 | beton, glas, lack, leuchtend, metall |
-| <img src="previews/plattenbau_og.png" width="110" alt="plattenbau_og"> | **Plattenbau, Obergeschoss**<br>`plattenbau_og` | 562 / 1500 | 10,80 × 10,99 × 3,00 | beton, glas, lack, leuchtend, metall |
-| <img src="previews/plattenbau_dach.png" width="110" alt="plattenbau_dach"> | **Plattenbau, Dachkante**<br>`plattenbau_dach` | 513 / 1500 | 10,80 × 10,03 × 1,90 | beton, lack, metall |
-| <img src="previews/kiosk.png" width="110" alt="kiosk"> | **Kiosk**<br>`kiosk` | 686 / 1500 | 2,94 × 2,55 × 2,92 | glas, lack, leuchtend, metall, plastik, schild |
-| <img src="previews/bushaltestelle.png" width="110" alt="bushaltestelle"> | **Bushaltestelle**<br>`bushaltestelle` | 510 / 1000 | 4,40 × 1,52 × 2,70 | glas, lack, leuchtend, metall, schild |
+| <img src="previews/altbau_eg.png" width="110" alt="altbau_eg"> | **Altbau, Erdgeschoss**<br>`altbau_eg` | 740 / 1500 | 8,00 × 8,34 × 3,00 | beton, glas, lack, leuchtend, metall, stein |
+| <img src="previews/altbau_og.png" width="110" alt="altbau_og"> | **Altbau, Obergeschoss**<br>`altbau_og` | 813 / 1500 | 8,00 × 8,73 × 3,00 | beton, glas, leuchtend, metall, pflanze, stein |
+| <img src="previews/altbau_dach.png" width="110" alt="altbau_dach"> | **Altbau, Dach**<br>`altbau_dach` | 755 / 1500 | 8,00 × 8,28 × 5,02 | beton, glas, keramik, leuchtend, metall, stein |
+| <img src="previews/plattenbau_eg.png" width="110" alt="plattenbau_eg"> | **Plattenbau, Erdgeschoss**<br>`plattenbau_eg` | 675 / 1500 | 10,80 × 10,96 × 3,00 | beton, glas, lack, leuchtend, metall |
+| <img src="previews/plattenbau_og.png" width="110" alt="plattenbau_og"> | **Plattenbau, Obergeschoss**<br>`plattenbau_og` | 690 / 1500 | 10,80 × 10,99 × 3,00 | beton, glas, lack, leuchtend, metall |
+| <img src="previews/plattenbau_dach.png" width="110" alt="plattenbau_dach"> | **Plattenbau, Dachkante**<br>`plattenbau_dach` | 649 / 1500 | 10,80 × 10,03 × 1,90 | beton, lack, metall |
+| <img src="previews/kiosk.png" width="110" alt="kiosk"> | **Kiosk**<br>`kiosk` | 885 / 1500 | 2,94 × 2,55 × 2,92 | glas, lack, leuchtend, metall, plastik, schild |
+| <img src="previews/bushaltestelle.png" width="110" alt="bushaltestelle"> | **Bushaltestelle**<br>`bushaltestelle` | 662 / 1000 | 4,40 × 1,52 × 2,70 | glas, lack, leuchtend, metall, schild |
 | <img src="previews/laterne.png" width="110" alt="laterne"> | **Straßenlaterne**<br>`laterne` | 272 / 400 | 0,39 × 1,10 × 4,99 | lack, leuchtend, metall, schild |
-| <img src="previews/muelltonne.png" width="110" alt="muelltonne"> | **Mülltonne**<br>`muelltonne` | 300 / 400 | 0,60 × 0,75 × 1,14 | holz, plastik, schild |
+| <img src="previews/muelltonne.png" width="110" alt="muelltonne"> | **Mülltonne**<br>`muelltonne` | 388 / 400 | 0,60 × 0,75 × 1,14 | holz, plastik, schild |
 | <img src="previews/fahrradstaender.png" width="110" alt="fahrradstaender"> | **Fahrradständer**<br>`fahrradstaender` | 362 / 400 | 2,380 × 0,087 × 0,824 | lack, metall, schild |
-| <img src="previews/gully.png" width="110" alt="gully"> | **Gully**<br>`gully` | 101 / 400 | 0,500 × 0,500 × 0,024 | beton, metall, pflanze |
-| <img src="previews/hydrant.png" width="110" alt="hydrant"> | **Hydrant**<br>`hydrant` | 368 / 400 | 0,42 × 0,32 × 0,95 | lack, metall |
+| <img src="previews/gully.png" width="110" alt="gully"> | **Gully**<br>`gully` | 129 / 400 | 0,500 × 0,500 × 0,024 | beton, metall, pflanze |
+| <img src="previews/hydrant.png" width="110" alt="hydrant"> | **Hydrant**<br>`hydrant` | 400 / 400 | 0,42 × 0,32 × 0,95 | lack, metall |
 | <img src="previews/bauzaun.png" width="110" alt="bauzaun"> | **Bauzaun**<br>`bauzaun` | 194 / 400 | 3,68 × 0,70 × 2,03 | beton, lack, metall, pflanze, plastik, schild |
 
 ### Welt 1: Marktplatz (`models.json`)
@@ -675,27 +675,27 @@ Figuren zusammen (Summe der Teile, Grenze 400):
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
 | <img src="previews/pflaster.png" width="110" alt="pflaster"> | **Pflaster-Bodenplatte**<br>`pflaster` | 285 / 700 | 4,000 × 4,000 × 0,010 | pflanze, stein |
-| <img src="previews/brunnen.png" width="110" alt="brunnen"> | **Marktbrunnen**<br>`brunnen` | 976 / 1500 | 3,60 × 3,60 × 2,20 | glas, gold, metall, pflanze, stein |
-| <img src="previews/bank.png" width="110" alt="bank"> | **Parkbank**<br>`bank` | 331 / 400 | 1,80 × 0,64 × 0,85 | gold, holz, lack, metall |
-| <img src="previews/marktstand_obst.png" width="110" alt="marktstand_obst"> | **Marktstand Obst und Gemüse**<br>`marktstand_obst` | 1234 / 1500 | 2,50 × 1,82 × 2,47 | essen, holz, pflanze, schild, stoff |
-| <img src="previews/marktstand_blumen.png" width="110" alt="marktstand_blumen"> | **Marktstand Blumen**<br>`marktstand_blumen` | 1406 / 1500 | 2,50 × 1,82 × 2,47 | holz, metall, pflanze, stoff |
-| <img src="previews/marktstand_fisch.png" width="110" alt="marktstand_fisch"> | **Marktstand Fisch**<br>`marktstand_fisch` | 940 / 1500 | 2,50 × 1,82 × 2,47 | essen, holz, keramik, schild, stoff |
+| <img src="previews/brunnen.png" width="110" alt="brunnen"> | **Marktbrunnen**<br>`brunnen` | 1056 / 1500 | 3,60 × 3,60 × 2,20 | gold, metall, pflanze, stein, wasser |
+| <img src="previews/bank.png" width="110" alt="bank"> | **Parkbank**<br>`bank` | 399 / 400 | 1,80 × 0,64 × 0,85 | gold, holz, lack, metall |
+| <img src="previews/marktstand_obst.png" width="110" alt="marktstand_obst"> | **Marktstand Obst und Gemüse**<br>`marktstand_obst` | 1498 / 1500 | 2,50 × 1,82 × 2,47 | essen, holz, pflanze, schild, stoff |
+| <img src="previews/marktstand_blumen.png" width="110" alt="marktstand_blumen"> | **Marktstand Blumen**<br>`marktstand_blumen` | 1498 / 1500 | 2,50 × 1,82 × 2,47 | holz, metall, pflanze, stoff |
+| <img src="previews/marktstand_fisch.png" width="110" alt="marktstand_fisch"> | **Marktstand Fisch**<br>`marktstand_fisch` | 1220 / 1500 | 2,50 × 1,82 × 2,47 | essen, holz, keramik, schild, stoff |
 | <img src="previews/marktschirm.png" width="110" alt="marktschirm"> | **Marktschirm**<br>`marktschirm` | 288 / 400 | 3,01 × 3,01 × 2,60 | beton, holz, metall, stoff |
 
 ### Welt 1: Waffelstände (`models.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/waffelstand_1.png" width="110" alt="waffelstand_1"> | **Waffelstand 1: Klapptisch und Sonnenschirm**<br>`waffelstand_1` | 960 / 1500 | 2,05 × 2,00 × 2,21<br>(Theke 0,74 m hoch; Deckel dockt an. Verkäufer steht hinter dem Eisen (+Y)) | holz, leuchtend, metall, plastik, stoff |
-| <img src="previews/waffelstand_2.png" width="110" alt="waffelstand_2"> | **Waffelstand 2: Holzstand mit Dach**<br>`waffelstand_2` | 1220 / 1500 | 2,56 × 1,86 × 2,81<br>(Theke 0,99 m hoch; zwei Deckel und die Kassen-Schublade docken an. Verkäufer steht zwischen Theke und Rückwand) | holz, lack, leuchtend, metall, plastik |
-| <img src="previews/waffelstand_3.png" width="110" alt="waffelstand_3"> | **Waffelstand 3: Verkaufswagen mit Leuchtschrift**<br>`waffelstand_3` | 1306 / 1500 | 5,00 × 2,72 × 3,10<br>(Klappe offen (oben Vordach, unten Ablage); innen Boden auf 0,60 m, Theke 1,45 m. Zwei Deckel und die Kassen-Schublade docken an) | glas, lack, leuchtend, metall, plastik |
+| <img src="previews/waffelstand_1.png" width="110" alt="waffelstand_1"> | **Waffelstand 1: Klapptisch und Sonnenschirm**<br>`waffelstand_1` | 1080 / 1500 | 2,05 × 2,00 × 2,21<br>(Theke 0,74 m hoch; Deckel dockt an. Verkäufer steht hinter dem Eisen (+Y)) | holz, leuchtend, metall, plastik, stoff |
+| <img src="previews/waffelstand_2.png" width="110" alt="waffelstand_2"> | **Waffelstand 2: Holzstand mit Dach**<br>`waffelstand_2` | 1488 / 1500 | 2,56 × 1,86 × 2,81<br>(Theke 0,99 m hoch; zwei Deckel und die Kassen-Schublade docken an. Verkäufer steht zwischen Theke und Rückwand) | holz, lack, leuchtend, metall, plastik |
+| <img src="previews/waffelstand_3.png" width="110" alt="waffelstand_3"> | **Waffelstand 3: Verkaufswagen mit Leuchtschrift**<br>`waffelstand_3` | 1428 / 1500 | 5,00 × 2,72 × 3,10<br>(Klappe offen (oben Vordach, unten Ablage); innen Boden auf 0,60 m, Theke 1,45 m. Zwei Deckel und die Kassen-Schublade docken an) | glas, lack, leuchtend, metall, plastik |
 
 ### Welt 1: Zubehör (`models.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/waffeleisen.png" width="110" alt="waffeleisen"> | **Waffeleisen**<br>`waffeleisen` | 232 / 600 | 0,300 × 0,468 × 0,090<br>(steht wie im Stand: Scharnier zur Kundenseite (−Y), Griffe und Lampe zur Bedienseite (+Y)) | leuchtend, metall, plastik |
-| <img src="previews/waffeleisen_deckel.png" width="110" alt="waffeleisen_deckel"> | **Waffeleisen-Deckel**<br>`waffeleisen_deckel` | 122 / 400 | 0,280 × 0,343 × 0,073<br>(Ursprung in der Scharnierachse; dreht um X nach oben auf) | holz, metall, plastik |
+| <img src="previews/waffeleisen.png" width="110" alt="waffeleisen"> | **Waffeleisen**<br>`waffeleisen` | 300 / 600 | 0,300 × 0,468 × 0,090<br>(steht wie im Stand: Scharnier zur Kundenseite (−Y), Griffe und Lampe zur Bedienseite (+Y)) | leuchtend, metall, plastik |
+| <img src="previews/waffeleisen_deckel.png" width="110" alt="waffeleisen_deckel"> | **Waffeleisen-Deckel**<br>`waffeleisen_deckel` | 154 / 400 | 0,280 × 0,343 × 0,073<br>(Ursprung in der Scharnierachse; dreht um X nach oben auf) | holz, metall, plastik |
 | <img src="previews/waffel.png" width="110" alt="waffel"> | **Waffel**<br>`waffel` | 130 / 300 | 0,110 × 0,170 × 0,025 | essen |
 | <img src="previews/waffel_puderzucker.png" width="110" alt="waffel_puderzucker"> | **Waffel mit Puderzucker**<br>`waffel_puderzucker` | 166 / 300 | 0,110 × 0,170 × 0,026 | essen |
 | <img src="previews/waffel_schoko.png" width="110" alt="waffel_schoko"> | **Waffel mit Schokolade**<br>`waffel_schoko` | 208 / 300 | 0,110 × 0,170 × 0,029 | essen |
@@ -703,10 +703,10 @@ Figuren zusammen (Summe der Teile, Grenze 400):
 | <img src="previews/waffel_sahne.png" width="110" alt="waffel_sahne"> | **Waffel mit Sahne**<br>`waffel_sahne` | 270 / 300 | 0,110 × 0,170 × 0,068 | essen |
 | <img src="previews/teller.png" width="110" alt="teller"> | **Teller**<br>`teller` | 252 / 300 | 0,234 × 0,240 × 0,024 | keramik |
 | <img src="previews/becher.png" width="110" alt="becher"> | **Becher (to go)**<br>`becher` | 202 / 300 | 0,084 × 0,084 × 0,121 | holz, plastik |
-| <img src="previews/getraenkekuehlschrank.png" width="110" alt="getraenkekuehlschrank"> | **Getränkekühlschrank**<br>`getraenkekuehlschrank` | 854 / 1000 | 0,60 × 0,69 × 1,70 | glas, lack, leuchtend, metall, plastik |
-| <img src="previews/kaffeemaschine.png" width="110" alt="kaffeemaschine"> | **Kakao- und Kaffeemaschine**<br>`kaffeemaschine` | 208 / 1000 | 0,34 × 0,46 × 0,56 | chrom, essen, glas, lack, leuchtend, plastik |
-| <img src="previews/kasse.png" width="110" alt="kasse"> | **Kasse**<br>`kasse` | 158 / 700 | 0,40 × 0,40 × 0,29<br>(Kundenanzeige nach −Y, Tasten und Schublade zur Bedienseite (+Y)) | leuchtend, plastik |
-| <img src="previews/kasse_schublade.png" width="110" alt="kasse_schublade"> | **Kassen-Schublade**<br>`kasse_schublade` | 266 / 300 | 0,366 × 0,364 × 0,076<br>(Ursprung unten an der Vorderkante; fährt nach +Y heraus) | chrom, gold, lack, plastik |
+| <img src="previews/getraenkekuehlschrank.png" width="110" alt="getraenkekuehlschrank"> | **Getränkekühlschrank**<br>`getraenkekuehlschrank` | 880 / 1000 | 0,60 × 0,69 × 1,70 | glas, lack, leuchtend, metall, plastik |
+| <img src="previews/kaffeemaschine.png" width="110" alt="kaffeemaschine"> | **Kakao- und Kaffeemaschine**<br>`kaffeemaschine` | 248 / 1000 | 0,34 × 0,46 × 0,56 | chrom, essen, glas, lack, leuchtend, plastik |
+| <img src="previews/kasse.png" width="110" alt="kasse"> | **Kasse**<br>`kasse` | 198 / 700 | 0,40 × 0,40 × 0,29<br>(Kundenanzeige nach −Y, Tasten und Schublade zur Bedienseite (+Y)) | leuchtend, plastik |
+| <img src="previews/kasse_schublade.png" width="110" alt="kasse_schublade"> | **Kassen-Schublade**<br>`kasse_schublade` | 298 / 300 | 0,366 × 0,364 × 0,076<br>(Ursprung unten an der Vorderkante; fährt nach +Y heraus) | chrom, gold, lack, plastik |
 | <img src="previews/geldschein.png" width="110" alt="geldschein"> | **Geldschein**<br>`geldschein` | 26 / 300 | 0,140 × 0,070 × 0,002 | lack |
 | <img src="previews/muenze.png" width="110" alt="muenze"> | **Münze**<br>`muenze` | 72 / 300 | 0,026 × 0,026 × 0,002 | chrom, gold |
 | <img src="previews/muenzstapel.png" width="110" alt="muenzstapel"> | **Münzstapel**<br>`muenzstapel` | 270 / 300 | 0,027 × 0,029 × 0,022 | chrom, gold |
@@ -716,13 +716,13 @@ Figuren zusammen (Summe der Teile, Grenze 400):
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/fahrrad.png" width="110" alt="fahrrad"> | **Altes Fahrrad (ohne Räder)**<br>`fahrrad` | 1164 / 1500 | 0,59 × 1,85 × 0,88<br>(Maße des Rahmens allein (Kette bis Lenkergriff); er schwebt 0,17 m über dem Boden, Sattel 0,97 m, Griffe 1,05 m hoch. fahrrad_rad vorne, fahrrad_rad_2 hinten) | chrom, holz, lack, metall, plastik, stoff |
-| <img src="previews/fahrrad_rad.png" width="110" alt="fahrrad_rad"> | **Fahrrad-Rad**<br>`fahrrad_rad` | 276 / 300 | 0,050 × 0,686 × 0,686 | chrom, metall, plastik |
+| <img src="previews/fahrrad.png" width="110" alt="fahrrad"> | **Altes Fahrrad (ohne Räder)**<br>`fahrrad` | 1184 / 1500 | 0,59 × 1,85 × 0,88<br>(Maße des Rahmens allein (Kette bis Lenkergriff); er schwebt 0,17 m über dem Boden, Sattel 0,97 m, Griffe 1,05 m hoch. fahrrad_rad vorne, fahrrad_rad_2 hinten) | chrom, holz, lack, leder, metall, plastik |
+| <img src="previews/fahrrad_rad.png" width="110" alt="fahrrad_rad"> | **Fahrrad-Rad**<br>`fahrrad_rad` | 300 / 300 | 0,050 × 0,686 × 0,686 | chrom, gummi, metall |
 | <img src="previews/taxi.png" width="110" alt="taxi"> | **Taxi (ohne Räder)**<br>`taxi` | 988 / 1500 | 2,00 × 4,95 × 1,35<br>(Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,24 m über dem Boden, mit Rädern 1,59 m hoch. Räder: pkw_rad vorne links (+X), _2 vorne rechts, _3 hinten links, _4 hinten rechts) | glas, lack, leuchtend, plastik, schild |
 | <img src="previews/kombi.png" width="110" alt="kombi"> | **Kombi (ohne Räder)**<br>`kombi` | 998 / 1500 | 2,00 × 4,85 × 1,25<br>(Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,24 m über dem Boden, mit Rädern 1,49 m hoch. Räder wie beim Taxi) | glas, lack, leuchtend, plastik, schild |
 | <img src="previews/bus.png" width="110" alt="bus"> | **Stadtbus (ohne Räder)**<br>`bus` | 1070 / 1500 | 2,88 × 11,97 × 2,90<br>(Maße der Karosserie allein, Breite über die Spiegel (Wagen 2,55 m). Sie schwebt 0,30 m über dem Boden, mit Rädern 3,20 m hoch. Türen rechts (−X). Räder: bus_rad vorne links, _2 vorne rechts, hinten Zwillingsreifen _3/_5 links, _4/_6 rechts) | glas, lack, leuchtend, plastik |
-| <img src="previews/pkw_rad.png" width="110" alt="pkw_rad"> | **Auto-Rad**<br>`pkw_rad` | 286 / 300 | 0,21 × 0,63 × 0,63 | chrom, metall, plastik |
-| <img src="previews/bus_rad.png" width="110" alt="bus_rad"> | **Bus-Rad**<br>`bus_rad` | 288 / 300 | 0,30 × 0,98 × 0,98<br>(vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander) | chrom, metall, plastik |
+| <img src="previews/pkw_rad.png" width="110" alt="pkw_rad"> | **Auto-Rad**<br>`pkw_rad` | 286 / 300 | 0,21 × 0,63 × 0,63 | chrom, gummi, metall |
+| <img src="previews/bus_rad.png" width="110" alt="bus_rad"> | **Bus-Rad**<br>`bus_rad` | 288 / 300 | 0,30 × 0,98 × 0,98<br>(vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander) | chrom, gummi, metall |
 
 ### Figuren: Hund (`models_figuren.json`)
 
@@ -743,180 +743,180 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/garage.png" width="110" alt="garage"> | **Garage (Werkstatt)**<br>`garage` | 770 / 1500 | 6,44 × 6,64 × 3,20<br>(innen 6,0 × 6,0 m, 2,80 m hoch, Toröffnung 4,80 × 2,45 m; das Rolltor dockt mit seiner Oberkante im Spalt vor dem Rollkasten an) | beton, leuchtend, metall, plastik, schild |
+| <img src="previews/garage.png" width="110" alt="garage"> | **Garage (Werkstatt)**<br>`garage` | 874 / 1500 | 6,44 × 6,64 × 3,20<br>(innen 6,0 × 6,0 m, 2,80 m hoch, Toröffnung 4,80 × 2,45 m; das Rolltor dockt mit seiner Oberkante im Spalt vor dem Rollkasten an) | beton, leuchtend, metall, plastik, schild |
 | <img src="previews/garage_rolltor.png" width="110" alt="garage_rolltor"> | **Rolltor**<br>`garage_rolltor` | 310 / 400 | 5,00 × 0,12 × 2,50<br>(Ursprung = Oberkante. Öffnen: in Z zum Ursprung hin stauchen (Maßstab 1 → 0,02), dann steckt es im Rollkasten) | lack, metall, plastik |
-| <img src="previews/werkbank.png" width="110" alt="werkbank"> | **Werkbank mit Lochwand**<br>`werkbank` | 834 / 1000 | 1,80 × 0,89 × 1,90<br>(Arbeitsplatte 0,90 m hoch; der Schraubstock steht 14 cm vor der Platte) | holz, lack, metall, plastik |
-| <img src="previews/regal.png" width="110" alt="regal"> | **Schwerlastregal**<br>`regal` | 678 / 1000 | 1,20 × 0,50 × 2,00 | holz, lack, metall, plastik |
-| <img src="previews/neonroehre.png" width="110" alt="neonroehre"> | **Neonröhre**<br>`neonroehre` | 72 / 400 | 1,50 × 0,16 × 0,12<br>(Ursprung unten Mitte: unter eine Decke in Höhe h bei z = h − 0,12 setzen) | lack, leuchtend, plastik |
+| <img src="previews/werkbank.png" width="110" alt="werkbank"> | **Werkbank mit Lochwand**<br>`werkbank` | 998 / 1000 | 1,80 × 0,89 × 1,90<br>(Arbeitsplatte 0,90 m hoch; der Schraubstock steht 14 cm vor der Platte) | holz, lack, metall, plastik |
+| <img src="previews/regal.png" width="110" alt="regal"> | **Schwerlastregal**<br>`regal` | 878 / 1000 | 1,20 × 0,50 × 2,00 | holz, lack, metall, plastik |
+| <img src="previews/neonroehre.png" width="110" alt="neonroehre"> | **Neonröhre**<br>`neonroehre` | 92 / 400 | 1,50 × 0,16 × 0,12<br>(Ursprung unten Mitte: unter eine Decke in Höhe h bei z = h − 0,12 setzen) | lack, leuchtend, plastik |
 | <img src="previews/laptop.png" width="110" alt="laptop"> | **Laptop**<br>`laptop` | 207 / 1000 | 0,34 × 0,29 × 0,24<br>(Deckel 105° offen, auf dem Bildschirm ein Slicer mit Rakete) | leuchtend, metall, plastik, schild |
-| <img src="previews/drucker_1.png" width="110" alt="drucker_1"> | **3D-Drucker 1 (offen)**<br>`drucker_1` | 464 / 1000 | 0,50 × 0,48 × 0,69<br>(Filamentrolle oben. Kopf gleitet auf der festen X-Brücke (±0,11 m), das Bett fährt in Y (±0,08 m); ein gedrucktes Teil steht im Andockpunkt des Betts) | chrom, leuchtend, metall, plastik |
-| <img src="previews/drucker_1_kopf.png" width="110" alt="drucker_1_kopf"> | **3D-Drucker 1: Druckkopf**<br>`drucker_1_kopf` | 132 / 300 | 0,070 × 0,045 × 0,091<br>(Ursprung = Düsenspitze) | gold, metall, plastik |
+| <img src="previews/drucker_1.png" width="110" alt="drucker_1"> | **3D-Drucker 1 (offen)**<br>`drucker_1` | 600 / 1000 | 0,50 × 0,48 × 0,69<br>(Filamentrolle oben. Kopf gleitet auf der festen X-Brücke (±0,11 m), das Bett fährt in Y (±0,08 m); ein gedrucktes Teil steht im Andockpunkt des Betts) | chrom, leuchtend, metall, plastik |
+| <img src="previews/drucker_1_kopf.png" width="110" alt="drucker_1_kopf"> | **3D-Drucker 1: Druckkopf**<br>`drucker_1_kopf` | 168 / 300 | 0,070 × 0,045 × 0,091<br>(Ursprung = Düsenspitze) | gold, metall, plastik |
 | <img src="previews/drucker_1_bett.png" width="110" alt="drucker_1_bett"> | **3D-Drucker 1: Druckbett**<br>`drucker_1_bett` | 196 / 300 | 0,236 × 0,236 × 0,040<br>(Ursprung = Mitte der Druckfläche) | metall, plastik |
-| <img src="previews/drucker_2.png" width="110" alt="drucker_2"> | **3D-Drucker 2 (geschlossen)**<br>`drucker_2` | 520 / 1000 | 0,54 × 0,62 × 0,63<br>(Glastür offen, liegt flach an der linken Seite. Kopf ±0,16 m in X, das Bett fährt beim Drucken bis 0,18 m nach unten) | chrom, glas, lack, leuchtend, plastik |
+| <img src="previews/drucker_2.png" width="110" alt="drucker_2"> | **3D-Drucker 2 (geschlossen)**<br>`drucker_2` | 614 / 1000 | 0,54 × 0,62 × 0,63<br>(Glastür offen, liegt flach an der linken Seite. Kopf ±0,16 m in X, das Bett fährt beim Drucken bis 0,18 m nach unten) | chrom, glas, lack, leuchtend, plastik |
 | <img src="previews/drucker_2_kopf.png" width="110" alt="drucker_2_kopf"> | **3D-Drucker 2: Druckkopf**<br>`drucker_2_kopf` | 118 / 300 | 0,064 × 0,070 × 0,120<br>(Ursprung = Düsenspitze) | gold, lack, plastik |
-| <img src="previews/drucker_2_bett.png" width="110" alt="drucker_2_bett"> | **3D-Drucker 2: Druckbett**<br>`drucker_2_bett` | 60 / 300 | 0,430 × 0,420 × 0,030<br>(Ursprung = Mitte der Druckfläche) | metall, plastik |
-| <img src="previews/drucker_3.png" width="110" alt="drucker_3"> | **3D-Drucker 3 (Industrie)**<br>`drucker_3` | 344 / 1500 | 1,20 × 0,93 × 1,80<br>(offener Bauraum mit gelbem Rahmen. Kopf ±0,34 m in X, das Bett fährt bis 0,16 m nach unten) | lack, leuchtend, metall, plastik |
-| <img src="previews/drucker_3_kopf.png" width="110" alt="drucker_3_kopf"> | **3D-Drucker 3: Druckkopf**<br>`drucker_3_kopf` | 170 / 300 | 0,14 × 0,14 × 0,16<br>(Ursprung = Düsenspitze) | gold, lack, metall, plastik |
-| <img src="previews/drucker_3_bett.png" width="110" alt="drucker_3_bett"> | **3D-Drucker 3: Druckbett**<br>`drucker_3_bett` | 86 / 300 | 0,760 × 0,740 × 0,056<br>(Ursprung = Mitte der Druckfläche) | metall, plastik |
+| <img src="previews/drucker_2_bett.png" width="110" alt="drucker_2_bett"> | **3D-Drucker 2: Druckbett**<br>`drucker_2_bett` | 76 / 300 | 0,430 × 0,420 × 0,030<br>(Ursprung = Mitte der Druckfläche) | metall, plastik |
+| <img src="previews/drucker_3.png" width="110" alt="drucker_3"> | **3D-Drucker 3 (Industrie)**<br>`drucker_3` | 400 / 1500 | 1,20 × 0,93 × 1,80<br>(offener Bauraum mit gelbem Rahmen. Kopf ±0,34 m in X, das Bett fährt bis 0,16 m nach unten) | lack, leuchtend, metall, plastik |
+| <img src="previews/drucker_3_kopf.png" width="110" alt="drucker_3_kopf"> | **3D-Drucker 3: Druckkopf**<br>`drucker_3_kopf` | 202 / 300 | 0,14 × 0,14 × 0,16<br>(Ursprung = Düsenspitze) | gold, lack, metall, plastik |
+| <img src="previews/drucker_3_bett.png" width="110" alt="drucker_3_bett"> | **3D-Drucker 3: Druckbett**<br>`drucker_3_bett` | 111 / 300 | 0,760 × 0,740 × 0,056<br>(Ursprung = Mitte der Druckfläche) | metall, plastik |
 | <img src="previews/druck_figur.png" width="110" alt="druck_figur"> | **Gedruckt: Figur**<br>`druck_figur` | 212 / 300 | 0,054 × 0,056 × 0,121 | plastik |
-| <img src="previews/druck_handyhalter.png" width="110" alt="druck_handyhalter"> | **Gedruckt: Handyhalter**<br>`druck_handyhalter` | 60 / 300 | 0,080 × 0,100 × 0,115 | plastik |
-| <img src="previews/druck_vase.png" width="110" alt="druck_vase"> | **Gedruckt: Vase**<br>`druck_vase` | 130 / 300 | 0,12 × 0,12 × 0,22 | plastik |
+| <img src="previews/druck_handyhalter.png" width="110" alt="druck_handyhalter"> | **Gedruckt: Handyhalter**<br>`druck_handyhalter` | 72 / 300 | 0,080 × 0,100 × 0,115 | plastik |
+| <img src="previews/druck_vase.png" width="110" alt="druck_vase"> | **Gedruckt: Vase**<br>`druck_vase` | 146 / 300 | 0,12 × 0,12 × 0,22 | plastik |
 | <img src="previews/druck_rakete.png" width="110" alt="druck_rakete"> | **Gedruckt: Rakete**<br>`druck_rakete` | 278 / 300 | 0,084 × 0,084 × 0,250 | plastik |
-| <img src="previews/druck_schachfigur.png" width="110" alt="druck_schachfigur"> | **Gedruckt: Schachfigur**<br>`druck_schachfigur` | 188 / 300 | 0,046 × 0,048 × 0,096 | plastik |
-| <img src="previews/druck_helm.png" width="110" alt="druck_helm"> | **Gedruckt: Helm**<br>`druck_helm` | 178 / 300 | 0,23 × 0,30 × 0,30 | plastik |
-| <img src="previews/paket.png" width="110" alt="paket"> | **Paket**<br>`paket` | 52 / 300 | 0,40 × 0,30 × 0,25 | holz, plastik, schild |
-| <img src="previews/paketstapel.png" width="110" alt="paketstapel"> | **Paketstapel**<br>`paketstapel` | 344 / 1000 | 1,20 × 0,80 × 1,30 | holz, plastik, schild |
+| <img src="previews/druck_schachfigur.png" width="110" alt="druck_schachfigur"> | **Gedruckt: Schachfigur**<br>`druck_schachfigur` | 244 / 300 | 0,046 × 0,048 × 0,096 | plastik |
+| <img src="previews/druck_helm.png" width="110" alt="druck_helm"> | **Gedruckt: Helm**<br>`druck_helm` | 210 / 300 | 0,23 × 0,30 × 0,30 | plastik |
+| <img src="previews/paket.png" width="110" alt="paket"> | **Paket**<br>`paket` | 64 / 300 | 0,40 × 0,30 × 0,25 | holz, plastik, schild |
+| <img src="previews/paketstapel.png" width="110" alt="paketstapel"> | **Paketstapel**<br>`paketstapel` | 444 / 1000 | 1,20 × 0,80 × 1,30 | holz, plastik, schild |
 
 ### Welt 3: Laden und Foodtruck (`models_welt3.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/laden_1.png" width="110" alt="laden_1"> | **Laden 1: leer**<br>`laden_1` | 1218 / 1500 | 8,00 × 9,10 × 3,00 | beton, glas, metall, schild, stein, stoff |
-| <img src="previews/laden_2.png" width="110" alt="laden_2"> | **Laden 2: eingerichtet**<br>`laden_2` | 1388 / 1500 | 8,00 × 9,10 × 3,00 | beton, glas, holz, leuchtend, metall, stoff |
-| <img src="previews/laden_3.png" width="110" alt="laden_3"> | **Laden 3: edel**<br>`laden_3` | 1456 / 1500 | 8,00 × 9,11 × 3,00 | glas, gold, leuchtend, pflanze, stein, stoff |
-| <img src="previews/theke.png" width="110" alt="theke"> | **Ladentheke**<br>`theke` | 568 / 1000 | 2,06 × 0,79 × 1,25<br>(Kundenseite −Y, Verkäufer steht dahinter (+Y); Arbeitsplatte 0,96 m hoch. Die Kassen-Schublade dockt an (fährt nach +Y heraus)) | essen, glas, holz, leuchtend, plastik, stein |
-| <img src="previews/tisch.png" width="110" alt="tisch"> | **Bistrotisch**<br>`tisch` | 484 / 1000 | 0,70 × 0,70 × 0,98<br>(Platte 0,75 m hoch (mit Vase und Blume 0,98 m)) | keramik, metall, pflanze, schild, stein |
-| <img src="previews/stuhl.png" width="110" alt="stuhl"> | **Bistrostuhl**<br>`stuhl` | 480 / 1000 | 0,42 × 0,51 × 0,89<br>(Sitzhöhe 0,46 m, Vorderseite −Y) | holz |
-| <img src="previews/ampel.png" width="110" alt="ampel"> | **Ampel**<br>`ampel` | 294 / 400 | 0,41 × 0,43 × 3,37<br>(Autoampel schaut nach −Y, Fußgängerampel nach +X. Rot, Gelb und Grün sind eigene Teile (Farbe #d8352a, #e8a52a, #3fbf6a): das Spiel schaltet die Phasen über die Farbe) | lack, leuchtend, metall |
-| <img src="previews/zebrastreifen.png" width="110" alt="zebrastreifen"> | **Zebrastreifen-Stück**<br>`zebrastreifen` | 78 / 400 | 4,00 × 4,00 × 0,16<br>(Fahrstreifen entlang Y, Asphalt-Oberkante z = 0, Rinne am Rand −X, Straßenmitte am Rand +X; zweite Spur = dasselbe Stück um 180° gedreht) | beton, lack, metall, stein |
-| <img src="previews/foodtruck.png" width="110" alt="foodtruck"> | **Foodtruck (ohne Räder)**<br>`foodtruck` | 1275 / 1500 | 2,34 × 6,13 × 2,76<br>(Maße der Karosserie allein, Breite über Spiegel und Ablage. Sie schwebt 0,34 m über dem Boden, mit Rädern 3,10 m hoch. Räder wie beim Taxi (pkw_rad vorne links … _4 hinten rechts). Verkaufsluke rechts (−X), 2,40 × 1,05 m, innen Theke auf 1,25 m, Boden 0,55 m) | glas, lack, leuchtend, plastik |
+| <img src="previews/laden_1.png" width="110" alt="laden_1"> | **Laden 1: leer**<br>`laden_1` | 1338 / 1500 | 8,00 × 9,10 × 3,00 | beton, fliese, glas, metall, schild, stein, stoff |
+| <img src="previews/laden_2.png" width="110" alt="laden_2"> | **Laden 2: eingerichtet**<br>`laden_2` | 1500 / 1500 | 8,00 × 9,10 × 3,00 | beton, fliese, glas, holz, leuchtend, metall, stoff |
+| <img src="previews/laden_3.png" width="110" alt="laden_3"> | **Laden 3: edel**<br>`laden_3` | 1500 / 1500 | 8,00 × 9,11 × 3,00 | glas, gold, leuchtend, marmor, pflanze, stein, stoff |
+| <img src="previews/theke.png" width="110" alt="theke"> | **Ladentheke**<br>`theke` | 721 / 1000 | 2,06 × 0,79 × 1,25<br>(Kundenseite −Y, Verkäufer steht dahinter (+Y); Arbeitsplatte 0,96 m hoch. Die Kassen-Schublade dockt an (fährt nach +Y heraus)) | essen, glas, holz, leuchtend, plastik, stein |
+| <img src="previews/tisch.png" width="110" alt="tisch"> | **Bistrotisch**<br>`tisch` | 628 / 1000 | 0,70 × 0,70 × 0,98<br>(Platte 0,75 m hoch (mit Vase und Blume 0,98 m)) | keramik, metall, pflanze, schild, stein |
+| <img src="previews/stuhl.png" width="110" alt="stuhl"> | **Bistrostuhl**<br>`stuhl` | 540 / 1000 | 0,42 × 0,51 × 0,89<br>(Sitzhöhe 0,46 m, Vorderseite −Y) | holz |
+| <img src="previews/ampel.png" width="110" alt="ampel"> | **Ampel**<br>`ampel` | 374 / 400 | 0,41 × 0,43 × 3,37<br>(Autoampel schaut nach −Y, Fußgängerampel nach +X. Rot, Gelb und Grün sind eigene Teile (Farbe #d8352a, #e8a52a, #3fbf6a): das Spiel schaltet die Phasen über die Farbe) | lack, leuchtend, metall |
+| <img src="previews/zebrastreifen.png" width="110" alt="zebrastreifen"> | **Zebrastreifen-Stück**<br>`zebrastreifen` | 78 / 400 | 4,00 × 4,00 × 0,16<br>(Fahrstreifen entlang Y, Asphalt-Oberkante z = 0, Rinne am Rand −X, Straßenmitte am Rand +X; zweite Spur = dasselbe Stück um 180° gedreht) | asphalt, lack, metall, stein |
+| <img src="previews/foodtruck.png" width="110" alt="foodtruck"> | **Foodtruck (ohne Räder)**<br>`foodtruck` | 1371 / 1500 | 2,34 × 6,13 × 2,76<br>(Maße der Karosserie allein, Breite über Spiegel und Ablage. Sie schwebt 0,34 m über dem Boden, mit Rädern 3,10 m hoch. Räder wie beim Taxi (pkw_rad vorne links … _4 hinten rechts). Verkaufsluke rechts (−X), 2,40 × 1,05 m, innen Theke auf 1,25 m, Boden 0,55 m) | glas, lack, leuchtend, plastik |
 | <img src="previews/foodtruck_klappe.png" width="110" alt="foodtruck_klappe"> | **Foodtruck-Seitenklappe**<br>`foodtruck_klappe` | 150 / 300 | 0,10 × 2,46 × 1,13<br>(Ursprung in der Scharnierlinie (Oberkante), geschlossen gebaut. Öffnen: um +Y drehen, bei 90° steht sie waagrecht als Vordach nach −X) | lack, plastik |
 
 ### Welt 4: Büro (`models_welt4.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/glasfassade.png" width="110" alt="glasfassade"> | **Glasfassaden-Stück**<br>`glasfassade` | 484 / 1500 | 8,00 × 0,82 × 3,00<br>(fünf Felder zu 1,60 m, an den Rändern halbe Pfosten; Sonnenschutz-Lamelle steht 0,42 m vor, zwei Felder leuchten nachts; stapelbar) | beton, glas, lack, leuchtend, metall, plastik |
-| <img src="previews/empfangstresen.png" width="110" alt="empfangstresen"> | **Empfangstresen**<br>`empfangstresen` | 642 / 1000 | 2,66 × 1,03 × 1,25<br>(hohe Theke 1,10 m für Besucher (−Y), Arbeitsplatte 0,75 m auf der +Y-Seite; Prospekte stehen bis 1,25 m) | chrom, holz, lack, leuchtend, pflanze, plastik |
-| <img src="previews/schreibtisch.png" width="110" alt="schreibtisch"> | **Schreibtisch**<br>`schreibtisch` | 602 / 1000 | 1,60 × 0,80 × 0,90<br>(Platte 0,75 m hoch, Bedienseite −Y; der Monitor steht hinten auf der Platte) | keramik, lack, plastik, stoff |
-| <img src="previews/buerostuhl.png" width="110" alt="buerostuhl"> | **Bürostuhl**<br>`buerostuhl` | 788 / 1000 | 0,64 × 0,67 × 1,10<br>(Sitzfläche 0,55 m hoch, Rückenlehne hinten (+Y)) | chrom, metall, plastik, stoff |
-| <img src="previews/monitor.png" width="110" alt="monitor"> | **Monitor**<br>`monitor` | 114 / 1000 | 0,62 × 0,21 × 0,46<br>(Bildschirm nach −Y: eine leuchtende Fläche mit UV 0–1 für den Inhalt) | leuchtend, metall, plastik |
+| <img src="previews/glasfassade.png" width="110" alt="glasfassade"> | **Glasfassaden-Stück**<br>`glasfassade` | 536 / 1500 | 8,00 × 0,82 × 3,00<br>(fünf Felder zu 1,60 m, an den Rändern halbe Pfosten; Sonnenschutz-Lamelle steht 0,42 m vor, zwei Felder leuchten nachts; stapelbar) | beton, lack, leuchtend, metall, plastik, spiegel |
+| <img src="previews/empfangstresen.png" width="110" alt="empfangstresen"> | **Empfangstresen**<br>`empfangstresen` | 718 / 1000 | 2,66 × 1,03 × 1,25<br>(hohe Theke 1,10 m für Besucher (−Y), Arbeitsplatte 0,75 m auf der +Y-Seite; Prospekte stehen bis 1,25 m) | chrom, holz, lack, leuchtend, pflanze, plastik |
+| <img src="previews/schreibtisch.png" width="110" alt="schreibtisch"> | **Schreibtisch**<br>`schreibtisch` | 680 / 1000 | 1,60 × 0,80 × 0,90<br>(Platte 0,75 m hoch, Bedienseite −Y; der Monitor steht hinten auf der Platte) | keramik, lack, plastik, stoff |
+| <img src="previews/buerostuhl.png" width="110" alt="buerostuhl"> | **Bürostuhl**<br>`buerostuhl` | 820 / 1000 | 0,64 × 0,67 × 1,10<br>(Sitzfläche 0,55 m hoch, Rückenlehne hinten (+Y)) | chrom, leder, metall, plastik |
+| <img src="previews/monitor.png" width="110" alt="monitor"> | **Monitor**<br>`monitor` | 142 / 1000 | 0,62 × 0,21 × 0,46<br>(Bildschirm nach −Y: eine leuchtende Fläche mit UV 0–1 für den Inhalt) | leuchtend, metall, plastik |
 | <img src="previews/bueropflanze.png" width="110" alt="bueropflanze"> | **Büropflanze**<br>`bueropflanze` | 532 / 600 | 0,64 × 0,62 × 1,59 | holz, keramik, pflanze, stein |
-| <img src="previews/kaffeekueche.png" width="110" alt="kaffeekueche"> | **Kaffeeküche**<br>`kaffeekueche` | 962 / 1000 | 2,40 × 0,65 × 2,20<br>(Arbeitsplatte 0,91 m hoch; steht mit der Rückseite (+Y) an der Wand) | chrom, holz, keramik, lack, leuchtend, plastik |
+| <img src="previews/kaffeekueche.png" width="110" alt="kaffeekueche"> | **Kaffeeküche**<br>`kaffeekueche` | 999 / 1000 | 2,40 × 0,65 × 2,20<br>(Arbeitsplatte 0,91 m hoch; steht mit der Rückseite (+Y) an der Wand) | chrom, holz, keramik, lack, leuchtend, plastik |
 | <img src="previews/besprechungstisch.png" width="110" alt="besprechungstisch"> | **Besprechungstisch**<br>`besprechungstisch` | 628 / 1000 | 3,00 × 1,20 × 1,01<br>(Platte 0,76 m hoch, Platz für sechs (Bürostühle daneben stellen); Flaschen bis 1,02 m) | glas, holz, lack, metall, plastik, schild |
-| <img src="previews/chefschreibtisch.png" width="110" alt="chefschreibtisch"> | **Chef-Schreibtisch**<br>`chefschreibtisch` | 934 / 1000 | 2,20 × 1,00 × 1,15<br>(Platte 0,78 m hoch; Schubladen zur Bedienseite −Y, Kassettenfront und Namensschild zu den Besuchern (+Y); die Lampe leuchtet nach unten) | glas, gold, holz, leuchtend, plastik, stoff |
-| <img src="previews/aufzugtuer.png" width="110" alt="aufzugtuer"> | **Aufzugtür (Rahmen)**<br>`aufzugtuer` | 344 / 1000 | 2,20 × 0,30 × 2,70<br>(Türöffnung 1,10 × 2,10 m, dahinter eine flache Kabine; aufzugtuer_fluegel (links) und _2 (rechts) docken an) | glas, holz, leuchtend, metall, plastik, stein |
+| <img src="previews/chefschreibtisch.png" width="110" alt="chefschreibtisch"> | **Chef-Schreibtisch**<br>`chefschreibtisch` | 982 / 1000 | 2,20 × 1,00 × 1,15<br>(Platte 0,78 m hoch; Schubladen zur Bedienseite −Y, Kassettenfront und Namensschild zu den Besuchern (+Y); die Lampe leuchtet nach unten) | glas, gold, holz, leder, leuchtend, plastik |
+| <img src="previews/aufzugtuer.png" width="110" alt="aufzugtuer"> | **Aufzugtür (Rahmen)**<br>`aufzugtuer` | 388 / 1000 | 2,20 × 0,30 × 2,70<br>(Türöffnung 1,10 × 2,10 m, dahinter eine flache Kabine; aufzugtuer_fluegel (links) und _2 (rechts) docken an) | glas, holz, leuchtend, metall, plastik, stein |
 | <img src="previews/aufzugtuer_fluegel.png" width="110" alt="aufzugtuer_fluegel"> | **Aufzugtür-Flügel**<br>`aufzugtuer_fluegel` | 44 / 300 | 0,550 × 0,032 × 2,100<br>(Ursprung = Mitte der Unterkante, links und rechts gleich. Öffnen: linken Flügel 0,55 m nach −X, rechten 0,55 m nach +X schieben (hinter die Verkleidung)) | metall, plastik |
 
 ### Welt 5: Casino (`models_welt5.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/spielautomat.png" width="110" alt="spielautomat"> | **Spielautomat**<br>`spielautomat` | 392 / 1500 | 0,71 × 0,70 × 1,93<br>(Walzenfenster offen (ohne Glas); die drei Walzen docken von links nach rechts an (spielautomat_walze, _2, _3). Hebel rechts (+X), Tasten auf dem schrägen Pult) | chrom, gold, lack, leuchtend, plastik |
-| <img src="previews/spielautomat_walze.png" width="110" alt="spielautomat_walze"> | **Spielautomat-Walze**<br>`spielautomat_walze` | 210 / 300 | 0,12 × 0,19 × 0,19<br>(Ursprung in der Walzenmitte, Achse entlang X; dreht um X. Zwölf Symbole zu je 30°, in Ruhelage zeigt die rote 7 nach vorne (−Y)) | chrom, gold, lack, plastik |
-| <img src="previews/roulette_tisch.png" width="110" alt="roulette_tisch"> | **Roulette-Tisch**<br>`roulette_tisch` | 836 / 1500 | 2,60 × 1,40 × 0,95<br>(Filz auf 0,84 m; der Kessel dockt links in der Mulde an (Boden 0,89 m). Spieler stehen auf der Seite −Y) | gold, holz, lack, stoff |
-| <img src="previews/roulette_kessel.png" width="110" alt="roulette_kessel"> | **Roulette-Kessel**<br>`roulette_kessel` | 442 / 500 | 0,70 × 0,71 × 0,19<br>(Ursprung unten in der Mitte; dreht um Z. 37 Fächer in europäischer Folge, in Ruhelage liegt die grüne 0 bei −Y) | chrom, gold, holz, lack |
-| <img src="previews/blackjack_tisch.png" width="110" alt="blackjack_tisch"> | **Blackjack-Tisch**<br>`blackjack_tisch` | 961 / 1000 | 2,10 × 1,21 × 0,89<br>(Filz auf 0,78 m; sieben Spielfelder an der runden Seite (−Y), Croupier an der geraden Seite (+Y)) | gold, holz, lack, plastik, stoff |
-| <img src="previews/poker_tisch.png" width="110" alt="poker_tisch"> | **Poker-Tisch**<br>`poker_tisch` | 684 / 1000 | 2,60 × 1,40 × 0,80<br>(Filz auf 0,74 m; sieben Plätze, Croupier in der Mitte der Seite +Y) | gold, holz, lack, plastik, stoff |
-| <img src="previews/videopoker.png" width="110" alt="videopoker"> | **Video-Poker-Automat**<br>`videopoker` | 394 / 1000 | 0,60 × 0,67 × 1,55 | gold, lack, leuchtend, plastik |
-| <img src="previews/plinko_wand.png" width="110" alt="plinko_wand"> | **Plinko-Wand**<br>`plinko_wand` | 1252 / 1500 | 1,80 × 0,50 × 2,64<br>(Spielfläche vorne bei y = −0,02 (nach dem Zentrieren), Stifte bis 5,5 cm davor; neun Fächer unten mit Wertschildern (schild, UV 0–1)) | chrom, gold, holz, lack, leuchtend, schild |
-| <img src="previews/gluecksrad.png" width="110" alt="gluecksrad"> | **Glücksrad (Gestell)**<br>`gluecksrad` | 572 / 1500 | 2,40 × 0,80 × 2,98<br>(die Scheibe dockt in der Nabe (1,70 m) an; Zeiger oben) | chrom, gold, holz, lack, leuchtend, stoff |
+| <img src="previews/spielautomat.png" width="110" alt="spielautomat"> | **Spielautomat**<br>`spielautomat` | 480 / 1500 | 0,71 × 0,70 × 1,93<br>(Walzenfenster offen (ohne Glas); die drei Walzen docken von links nach rechts an (spielautomat_walze, _2, _3). Hebel rechts (+X), Tasten auf dem schrägen Pult) | chrom, gold, lack, leuchtend, plastik |
+| <img src="previews/spielautomat_walze.png" width="110" alt="spielautomat_walze"> | **Spielautomat-Walze**<br>`spielautomat_walze` | 258 / 300 | 0,12 × 0,19 × 0,19<br>(Ursprung in der Walzenmitte, Achse entlang X; dreht um X. Zwölf Symbole zu je 30°, in Ruhelage zeigt die rote 7 nach vorne (−Y)) | chrom, gold, lack, plastik |
+| <img src="previews/roulette_tisch.png" width="110" alt="roulette_tisch"> | **Roulette-Tisch**<br>`roulette_tisch` | 908 / 1500 | 2,60 × 1,40 × 0,95<br>(Filz auf 0,84 m; der Kessel dockt links in der Mulde an (Boden 0,89 m). Spieler stehen auf der Seite −Y) | gold, holz, lack, leder, stoff |
+| <img src="previews/roulette_kessel.png" width="110" alt="roulette_kessel"> | **Roulette-Kessel**<br>`roulette_kessel` | 482 / 500 | 0,70 × 0,71 × 0,19<br>(Ursprung unten in der Mitte; dreht um Z. 37 Fächer in europäischer Folge, in Ruhelage liegt die grüne 0 bei −Y) | chrom, gold, holz, lack |
+| <img src="previews/blackjack_tisch.png" width="110" alt="blackjack_tisch"> | **Blackjack-Tisch**<br>`blackjack_tisch` | 999 / 1000 | 2,10 × 1,21 × 0,89<br>(Filz auf 0,78 m; sieben Spielfelder an der runden Seite (−Y), Croupier an der geraden Seite (+Y)) | gold, holz, lack, leder, plastik, stoff |
+| <img src="previews/poker_tisch.png" width="110" alt="poker_tisch"> | **Poker-Tisch**<br>`poker_tisch` | 756 / 1000 | 2,60 × 1,40 × 0,80<br>(Filz auf 0,74 m; sieben Plätze, Croupier in der Mitte der Seite +Y) | gold, holz, lack, leder, plastik, stoff |
+| <img src="previews/videopoker.png" width="110" alt="videopoker"> | **Video-Poker-Automat**<br>`videopoker` | 486 / 1000 | 0,60 × 0,67 × 1,55 | gold, lack, leuchtend, plastik |
+| <img src="previews/plinko_wand.png" width="110" alt="plinko_wand"> | **Plinko-Wand**<br>`plinko_wand` | 1368 / 1500 | 1,80 × 0,50 × 2,64<br>(Spielfläche vorne bei y = −0,02 (nach dem Zentrieren), Stifte bis 5,5 cm davor; neun Fächer unten mit Wertschildern (schild, UV 0–1)) | chrom, gold, holz, lack, leuchtend, schild |
+| <img src="previews/gluecksrad.png" width="110" alt="gluecksrad"> | **Glücksrad (Gestell)**<br>`gluecksrad` | 742 / 1500 | 2,40 × 0,80 × 2,98<br>(die Scheibe dockt in der Nabe (1,70 m) an; Zeiger oben) | chrom, gold, holz, lack, leuchtend, stoff |
 | <img src="previews/gluecksrad_scheibe.png" width="110" alt="gluecksrad_scheibe"> | **Glücksrad-Scheibe**<br>`gluecksrad_scheibe` | 514 / 1000 | 2,02 × 0,13 × 2,02<br>(Ursprung in der Nabe; dreht um Y. 24 Felder zu je 15° mit Wertschildern (schild, UV 0–1), in Ruhelage steht ein goldenes Jackpot-Feld oben unter dem Zeiger) | chrom, gold, lack, schild |
-| <img src="previews/wuerfeltisch.png" width="110" alt="wuerfeltisch"> | **Würfeltisch**<br>`wuerfeltisch` | 896 / 1000 | 3,20 × 1,60 × 0,95<br>(Wanne mit Filzboden auf 0,78 m, Rand 0,95 m) | gold, holz, lack, stoff |
-| <img src="previews/keno_bildschirm.png" width="110" alt="keno_bildschirm"> | **Keno-Bildschirm**<br>`keno_bildschirm` | 292 / 1000 | 1,80 × 0,40 × 2,40<br>(80 Zahlenfelder (8 × 10), jedes eine eigene leuchtende Fläche mit UV 0–1) | gold, lack, leuchtend, metall |
-| <img src="previews/rubbellos_automat.png" width="110" alt="rubbellos_automat"> | **Rubbellos-Automat**<br>`rubbellos_automat` | 278 / 1000 | 0,64 × 0,58 × 1,75 | chrom, gold, lack, leuchtend, plastik, schild |
-| <img src="previews/crash_monitor.png" width="110" alt="crash_monitor"> | **Crash-Monitor**<br>`crash_monitor` | 198 / 1000 | 1,80 × 0,50 × 2,30 | gold, lack, leuchtend, metall |
-| <img src="previews/kisten_station.png" width="110" alt="kisten_station"> | **Kisten-Station**<br>`kisten_station` | 324 / 1000 | 1,20 × 1,20 × 1,12<br>(Schatzkiste auf dem Sockel, innen leuchtet der Schatz; der Deckel dockt hinten oben an, mit Deckel 1,35 m hoch) | gold, holz, lack, leuchtend, stoff |
-| <img src="previews/kisten_deckel.png" width="110" alt="kisten_deckel"> | **Kisten-Deckel**<br>`kisten_deckel` | 84 / 300 | 0,70 × 0,48 × 0,28<br>(Ursprung in der Scharnierachse hinten oben; dreht um X, die Vorderkante hebt sich (bis −110°)) | gold, holz |
-| <img src="previews/chip_kasse.png" width="110" alt="chip_kasse"> | **Chip-Kasse**<br>`chip_kasse` | 838 / 1500 | 2,60 × 1,40 × 2,60<br>(Theke 1,10 m hoch, zwei Schalter im Gitter; innen zwei Kurstafeln (schild, UV 0–1)) | gold, holz, lack, leuchtend, schild, stein |
-| <img src="previews/bar.png" width="110" alt="bar"> | **Bar**<br>`bar` | 1172 / 1500 | 3,40 × 2,15 × 2,50<br>(Theke 1,07 m hoch, Gäste auf der Seite −Y, Barkeeper zwischen Theke und Buffet) | glas, gold, holz, leuchtend, stein, stoff |
-| <img src="previews/kronleuchter.png" width="110" alt="kronleuchter"> | **Kronleuchter**<br>`kronleuchter` | 960 / 1000 | 1,25 × 1,26 × 1,20<br>(hängt an einer Decke in 4,00 m Höhe) | glas, gold, leuchtend |
+| <img src="previews/wuerfeltisch.png" width="110" alt="wuerfeltisch"> | **Würfeltisch**<br>`wuerfeltisch` | 960 / 1000 | 3,20 × 1,60 × 0,95<br>(Wanne mit Filzboden auf 0,78 m, Rand 0,95 m) | gold, holz, lack, leder, stoff |
+| <img src="previews/keno_bildschirm.png" width="110" alt="keno_bildschirm"> | **Keno-Bildschirm**<br>`keno_bildschirm` | 354 / 1000 | 1,80 × 0,40 × 2,40<br>(80 Zahlenfelder (8 × 10), jedes eine eigene leuchtende Fläche mit UV 0–1) | gold, lack, leuchtend, metall |
+| <img src="previews/rubbellos_automat.png" width="110" alt="rubbellos_automat"> | **Rubbellos-Automat**<br>`rubbellos_automat` | 306 / 1000 | 0,64 × 0,58 × 1,75 | chrom, gold, lack, leuchtend, plastik, schild |
+| <img src="previews/crash_monitor.png" width="110" alt="crash_monitor"> | **Crash-Monitor**<br>`crash_monitor` | 238 / 1000 | 1,80 × 0,50 × 2,30 | gold, lack, leuchtend, metall |
+| <img src="previews/kisten_station.png" width="110" alt="kisten_station"> | **Kisten-Station**<br>`kisten_station` | 380 / 1000 | 1,20 × 1,20 × 1,12<br>(Schatzkiste auf dem Sockel, innen leuchtet der Schatz; der Deckel dockt hinten oben an, mit Deckel 1,35 m hoch) | gold, holz, lack, leuchtend, stoff |
+| <img src="previews/kisten_deckel.png" width="110" alt="kisten_deckel"> | **Kisten-Deckel**<br>`kisten_deckel` | 108 / 300 | 0,70 × 0,48 × 0,28<br>(Ursprung in der Scharnierachse hinten oben; dreht um X, die Vorderkante hebt sich (bis −110°)) | gold, holz |
+| <img src="previews/chip_kasse.png" width="110" alt="chip_kasse"> | **Chip-Kasse**<br>`chip_kasse` | 888 / 1500 | 2,60 × 1,40 × 2,60<br>(Theke 1,10 m hoch, zwei Schalter im Gitter; innen zwei Kurstafeln (schild, UV 0–1)) | gold, holz, lack, leuchtend, schild, stein |
+| <img src="previews/bar.png" width="110" alt="bar"> | **Bar**<br>`bar` | 1220 / 1500 | 3,40 × 2,15 × 2,50<br>(Theke 1,07 m hoch, Gäste auf der Seite −Y, Barkeeper zwischen Theke und Buffet) | glas, gold, holz, leder, leuchtend, stein |
+| <img src="previews/kronleuchter.png" width="110" alt="kronleuchter"> | **Kronleuchter**<br>`kronleuchter` | 1000 / 1000 | 1,25 × 1,26 × 1,20<br>(hängt an einer Decke in 4,00 m Höhe) | glas, gold, leuchtend |
 | <img src="previews/roter_teppich.png" width="110" alt="roter_teppich"> | **Roter Teppich mit Absperrung**<br>`roter_teppich` | 686 / 1000 | 1,86 × 6,00 × 1,00<br>(Teppich 1,2 × 6 m entlang Y, links und rechts je vier Pfosten mit Kordeln) | gold, stoff |
-| <img src="previews/casino_schild.png" width="110" alt="casino_schild"> | **Leuchtreklame CASINO**<br>`casino_schild` | 968 / 1500 | 5,82 × 0,52 × 2,19<br>(zum Aufstellen auf Dach oder Vordach, Füße nach hinten (+Y)) | gold, lack, leuchtend, metall |
+| <img src="previews/casino_schild.png" width="110" alt="casino_schild"> | **Leuchtreklame CASINO**<br>`casino_schild` | 1104 / 1500 | 5,82 × 0,52 × 2,19<br>(zum Aufstellen auf Dach oder Vordach, Füße nach hinten (+Y)) | gold, lack, leuchtend, metall |
 
 ### Welt 6: Fabrik und Wolkenkratzer (`models_welt6.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/fabrikhalle.png" width="110" alt="fabrikhalle"> | **Fabrikhallen-Stück**<br>`fabrikhalle` | 1249 / 1500 | 11,60 × 6,46 × 5,90<br>(Sheddach, Oberlichter nach +Y; Stirnseiten offen: Stücke im Abstand 11,60 m in X aneinanderreihen. Toröffnung 3,60 × 3,60 m, Gehtür vorne, Notausgang hinten) | beton, lack, leuchtend, metall |
-| <img src="previews/fliessband_gerade.png" width="110" alt="fliessband_gerade"> | **Fließband gerade**<br>`fliessband_gerade` | 464 / 1000 | 0,95 × 2,00 × 0,95<br>(Bandoberkante 0,865 m, Band 0,60 m breit; Ein- und Auslauf an den Kanten y = ±1,00 bei x = 0) | lack, metall, plastik |
-| <img src="previews/fliessband_kurve.png" width="110" alt="fliessband_kurve"> | **Fließband Kurve**<br>`fliessband_kurve` | 612 / 1000 | 2,00 × 2,00 × 1,00<br>(füllt ein 2 × 2-m-Feld: Einlauf an der Kante −Y bei x = 0, Auslauf an der Kante +X bei y = 0 (Mittellinie Radius 1 m um die Ecke +X/−Y); Bedienpult in der Ecke −X/+Y) | lack, metall, plastik |
-| <img src="previews/roboterarm.png" width="110" alt="roboterarm"> | **Roboterarm: Sockel**<br>`roboterarm` | 272 / 400 | 0,90 × 0,90 × 0,45<br>(Rahmen für die Kette Drehteil (dreht um Z) → Oberarm (Schulter, um X) → Unterarm (Ellbogen, um X) → Greifer (Handgelenk, um X); alle Punkte in Ruhelage, zusammen 1,73 m hoch) | chrom, lack, metall, plastik |
-| <img src="previews/roboterarm_drehteil.png" width="110" alt="roboterarm_drehteil"> | **Roboterarm: Drehteil**<br>`roboterarm_drehteil` | 386 / 400 | 0,65 × 0,54 × 0,55<br>(Ursprung Mitte Drehteller (0,45 m über dem Boden); dreht um Z und trägt die übrigen Teile) | lack, metall, plastik |
-| <img src="previews/roboterarm_oberarm.png" width="110" alt="roboterarm_oberarm"> | **Roboterarm: Oberarm**<br>`roboterarm_oberarm` | 272 / 400 | 0,27 × 0,30 × 0,97<br>(Ursprung im Schultergelenk; dreht um X; in Ruhe senkrecht, Ellbogen 0,75 m darüber) | lack, metall, plastik |
-| <img src="previews/roboterarm_unterarm.png" width="110" alt="roboterarm_unterarm"> | **Roboterarm: Unterarm**<br>`roboterarm_unterarm` | 254 / 400 | 0,32 × 1,06 × 0,24<br>(Ursprung im Ellbogen; dreht um X; in Ruhe waagrecht nach vorne (−Y), Handgelenk 0,72 m davor) | lack, metall, plastik |
-| <img src="previews/roboterarm_greifer.png" width="110" alt="roboterarm_greifer"> | **Roboterarm: Greifer**<br>`roboterarm_greifer` | 202 / 300 | 0,19 × 0,15 × 0,42<br>(Ursprung im Handgelenk; dreht um X; zeigt in Ruhe nach unten, Fingerspitzen 0,36 m tiefer) | chrom, lack, metall, plastik |
-| <img src="previews/gabelstapler.png" width="110" alt="gabelstapler"> | **Gabelstapler**<br>`gabelstapler` | 1267 / 1500 | 1,07 × 2,44 × 2,24<br>(Maße ohne Gabel (mit Gabel 3,46 m lang); steht auf eigenen Rädern, Gabel vorne (−Y)) | chrom, lack, leuchtend, metall, plastik |
-| <img src="previews/gabelstapler_gabel.png" width="110" alt="gabelstapler_gabel"> | **Gabelstapler-Gabel**<br>`gabelstapler_gabel` | 208 / 300 | 0,96 × 1,01 × 1,25<br>(Ursprung Mitte Gabelrücken an der Unterkante (Gabeln liegen auf dem Boden); gleitet am Mast in Z, 0 … 1,90 m) | lack, metall, plastik |
-| <img src="previews/palette.png" width="110" alt="palette"> | **Europalette**<br>`palette` | 242 / 400 | 1,20 × 0,80 × 0,14 | holz |
-| <img src="previews/lkw.png" width="110" alt="lkw"> | **Lkw (ohne Räder)**<br>`lkw` | 1358 / 1500 | 2,96 × 10,12 × 3,50<br>(Maße der Karosserie allein, Breite über die Spiegel (Koffer 2,55 m). Sie schwebt 0,30 m über dem Boden, mit Rädern 3,80 m hoch. Räder: lkw_rad vorne links (+X), _2 vorne rechts, hinten Zwillingsreifen _3/_5 links, _4/_6 rechts. Kofferseiten sind Schild-Flächen (UV 0–1)) | glas, lack, leuchtend, plastik, schild |
-| <img src="previews/lkw_rad.png" width="110" alt="lkw_rad"> | **Lkw-Rad**<br>`lkw_rad` | 288 / 300 | 0,32 × 1,02 × 1,02<br>(vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander) | chrom, metall, plastik |
-| <img src="previews/laderampe.png" width="110" alt="laderampe"> | **Laderampe**<br>`laderampe` | 370 / 1500 | 6,00 × 3,77 × 1,26<br>(Rampe 1,25 m hoch (Ladeboden); Lkw setzen von −Y an die Puffer zurück; Treppe rechts (+X)) | beton, lack, leuchtend, metall, plastik, schild |
-| <img src="previews/hochhaus_eingang.png" width="110" alt="hochhaus_eingang"> | **Hochhaus: Eingang**<br>`hochhaus_eingang` | 942 / 1500 | 11,60 × 11,60 × 3,00<br>(Erdgeschoss; Eingangsnische 5,80 m breit und 2 m tief in der Mitte der Vorderseite) | glas, lack, leuchtend, metall, pflanze, stein |
-| <img src="previews/hochhaus_etage.png" width="110" alt="hochhaus_etage"> | **Hochhaus: Etage**<br>`hochhaus_etage` | 440 / 1500 | 11,60 × 11,60 × 3,00<br>(beliebig oft stapeln (je 3 m)) | glas, lack, leuchtend, metall, stoff |
-| <img src="previews/hochhaus_dach.png" width="110" alt="hochhaus_dach"> | **Hochhaus: Dach mit Landeplatz**<br>`hochhaus_dach` | 800 / 1500 | 11,60 × 11,60 × 3,96<br>(Landeplatz 7,60 × 7,60 m auf 1,65 m Höhe; leeres Namensschild 8,40 × 1,20 m (schild, UV 0–1) an der Vorderkante, 1,75 … 2,95 m hoch) | beton, lack, leuchtend, metall, schild |
+| <img src="previews/fabrikhalle.png" width="110" alt="fabrikhalle"> | **Fabrikhallen-Stück**<br>`fabrikhalle` | 1497 / 1500 | 11,60 × 6,46 × 5,90<br>(Sheddach, Oberlichter nach +Y; Stirnseiten offen: Stücke im Abstand 11,60 m in X aneinanderreihen. Toröffnung 3,60 × 3,60 m, Gehtür vorne, Notausgang hinten) | beton, lack, leuchtend, metall |
+| <img src="previews/fliessband_gerade.png" width="110" alt="fliessband_gerade"> | **Fließband gerade**<br>`fliessband_gerade` | 576 / 1000 | 0,95 × 2,00 × 0,95<br>(Bandoberkante 0,865 m, Band 0,60 m breit; Ein- und Auslauf an den Kanten y = ±1,00 bei x = 0) | lack, metall, plastik |
+| <img src="previews/fliessband_kurve.png" width="110" alt="fliessband_kurve"> | **Fließband Kurve**<br>`fliessband_kurve` | 794 / 1000 | 2,00 × 2,00 × 1,00<br>(füllt ein 2 × 2-m-Feld: Einlauf an der Kante −Y bei x = 0, Auslauf an der Kante +X bei y = 0 (Mittellinie Radius 1 m um die Ecke +X/−Y); Bedienpult in der Ecke −X/+Y) | lack, metall, plastik |
+| <img src="previews/roboterarm.png" width="110" alt="roboterarm"> | **Roboterarm: Sockel**<br>`roboterarm` | 353 / 400 | 0,90 × 0,90 × 0,45<br>(Rahmen für die Kette Drehteil (dreht um Z) → Oberarm (Schulter, um X) → Unterarm (Ellbogen, um X) → Greifer (Handgelenk, um X); alle Punkte in Ruhelage, zusammen 1,73 m hoch) | chrom, lack, metall, plastik |
+| <img src="previews/roboterarm_drehteil.png" width="110" alt="roboterarm_drehteil"> | **Roboterarm: Drehteil**<br>`roboterarm_drehteil` | 398 / 400 | 0,65 × 0,54 × 0,55<br>(Ursprung Mitte Drehteller (0,45 m über dem Boden); dreht um Z und trägt die übrigen Teile) | lack, metall, plastik |
+| <img src="previews/roboterarm_oberarm.png" width="110" alt="roboterarm_oberarm"> | **Roboterarm: Oberarm**<br>`roboterarm_oberarm` | 352 / 400 | 0,27 × 0,30 × 0,97<br>(Ursprung im Schultergelenk; dreht um X; in Ruhe senkrecht, Ellbogen 0,75 m darüber) | lack, metall, plastik |
+| <img src="previews/roboterarm_unterarm.png" width="110" alt="roboterarm_unterarm"> | **Roboterarm: Unterarm**<br>`roboterarm_unterarm` | 330 / 400 | 0,32 × 1,06 × 0,24<br>(Ursprung im Ellbogen; dreht um X; in Ruhe waagrecht nach vorne (−Y), Handgelenk 0,72 m davor) | lack, metall, plastik |
+| <img src="previews/roboterarm_greifer.png" width="110" alt="roboterarm_greifer"> | **Roboterarm: Greifer**<br>`roboterarm_greifer` | 262 / 300 | 0,19 × 0,15 × 0,42<br>(Ursprung im Handgelenk; dreht um X; zeigt in Ruhe nach unten, Fingerspitzen 0,36 m tiefer) | chrom, lack, metall, plastik |
+| <img src="previews/gabelstapler.png" width="110" alt="gabelstapler"> | **Gabelstapler**<br>`gabelstapler` | 1491 / 1500 | 1,07 × 2,44 × 2,24<br>(Maße ohne Gabel (mit Gabel 3,46 m lang); steht auf eigenen Rädern, Gabel vorne (−Y)) | chrom, lack, leuchtend, metall, plastik |
+| <img src="previews/gabelstapler_gabel.png" width="110" alt="gabelstapler_gabel"> | **Gabelstapler-Gabel**<br>`gabelstapler_gabel` | 268 / 300 | 0,96 × 1,01 × 1,25<br>(Ursprung Mitte Gabelrücken an der Unterkante (Gabeln liegen auf dem Boden); gleitet am Mast in Z, 0 … 1,90 m) | lack, metall, plastik |
+| <img src="previews/palette.png" width="110" alt="palette"> | **Europalette**<br>`palette` | 314 / 400 | 1,20 × 0,80 × 0,14 | holz |
+| <img src="previews/lkw.png" width="110" alt="lkw"> | **Lkw (ohne Räder)**<br>`lkw` | 1498 / 1500 | 2,96 × 10,12 × 3,50<br>(Maße der Karosserie allein, Breite über die Spiegel (Koffer 2,55 m). Sie schwebt 0,30 m über dem Boden, mit Rädern 3,80 m hoch. Räder: lkw_rad vorne links (+X), _2 vorne rechts, hinten Zwillingsreifen _3/_5 links, _4/_6 rechts. Kofferseiten sind Schild-Flächen (UV 0–1)) | glas, lack, leuchtend, plastik, schild |
+| <img src="previews/lkw_rad.png" width="110" alt="lkw_rad"> | **Lkw-Rad**<br>`lkw_rad` | 288 / 300 | 0,32 × 1,02 × 1,02<br>(vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander) | chrom, gummi, metall |
+| <img src="previews/laderampe.png" width="110" alt="laderampe"> | **Laderampe**<br>`laderampe` | 480 / 1500 | 6,00 × 3,77 × 1,26<br>(Rampe 1,25 m hoch (Ladeboden); Lkw setzen von −Y an die Puffer zurück; Treppe rechts (+X)) | beton, lack, leuchtend, metall, plastik, schild |
+| <img src="previews/hochhaus_eingang.png" width="110" alt="hochhaus_eingang"> | **Hochhaus: Eingang**<br>`hochhaus_eingang` | 990 / 1500 | 11,60 × 11,60 × 3,00<br>(Erdgeschoss; Eingangsnische 5,80 m breit und 2 m tief in der Mitte der Vorderseite) | lack, leuchtend, marmor, metall, pflanze, spiegel, stein |
+| <img src="previews/hochhaus_etage.png" width="110" alt="hochhaus_etage"> | **Hochhaus: Etage**<br>`hochhaus_etage` | 440 / 1500 | 11,60 × 11,60 × 3,00<br>(beliebig oft stapeln (je 3 m)) | lack, leuchtend, metall, spiegel, stoff |
+| <img src="previews/hochhaus_dach.png" width="110" alt="hochhaus_dach"> | **Hochhaus: Dach mit Landeplatz**<br>`hochhaus_dach` | 1020 / 1500 | 11,60 × 11,60 × 3,96<br>(Landeplatz 7,60 × 7,60 m auf 1,65 m Höhe; leeres Namensschild 8,40 × 1,20 m (schild, UV 0–1) an der Vorderkante, 1,75 … 2,95 m hoch) | beton, lack, leuchtend, metall, schild |
 
 ### Wohnen (`models_wohnen.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/wohnung_raum.png" width="110" alt="wohnung_raum"> | **Wohnung: Raum**<br>`wohnung_raum` | 896 / 1500 | 5,24 × 4,12 × 2,82<br>(vorne offen; innen 5,00 × 4,00 m, 2,70 m hoch, Boden auf z = 0) | beton, glas, holz, leuchtend, plastik |
-| <img src="previews/wohnung_fassade.png" width="110" alt="wohnung_fassade"> | **Wohnung: Fassade**<br>`wohnung_fassade` | 566 / 1500 | 8,00 × 9,15 × 3,00<br>(Geschoss zum Stapeln; Balkon steht 1,15 m vor) | beton, glas, leuchtend, pflanze, plastik |
-| <img src="previews/loft_raum.png" width="110" alt="loft_raum"> | **Loft: Raum**<br>`loft_raum` | 1338 / 1500 | 8,24 × 6,12 × 4,12<br>(vorne offen; innen 8,00 × 6,00 m, 4,00 m hoch, Boden auf z = 0) | beton, glas, leuchtend, metall, stein |
-| <img src="previews/loft_fassade.png" width="110" alt="loft_fassade"> | **Loft: Fassade**<br>`loft_fassade` | 572 / 1500 | 8,00 × 8,55 × 4,00<br>(Geschoss 4 m zum Stapeln) | beton, glas, leuchtend, metall, stein |
-| <img src="previews/villa_raum.png" width="110" alt="villa_raum"> | **Villa: Raum**<br>`villa_raum` | 1472 / 1500 | 8,24 × 6,12 × 3,12<br>(vorne offen; innen 8,00 × 6,00 m, 3,00 m hoch, Boden auf z = 0) | glas, gold, holz, lack, leuchtend |
-| <img src="previews/villa_fassade.png" width="110" alt="villa_fassade"> | **Villa: Fassade**<br>`villa_fassade` | 660 / 1500 | 11,60 × 9,00 × 5,80<br>(ganzes Haus: Erdgeschoss, Obergeschoss (links 0,8 m auskragend) und Flachdach) | beton, glas, holz, leuchtend, metall, pflanze |
-| <img src="previews/sofa.png" width="110" alt="sofa"> | **Sofa**<br>`sofa` | 760 / 1000 | 2,21 × 0,96 × 0,87 | holz, stoff |
-| <img src="previews/bett.png" width="110" alt="bett"> | **Bett**<br>`bett` | 648 / 1000 | 1,80 × 2,11 × 1,00 | holz, stoff |
+| <img src="previews/wohnung_raum.png" width="110" alt="wohnung_raum"> | **Wohnung: Raum**<br>`wohnung_raum` | 1016 / 1500 | 5,24 × 4,12 × 2,82<br>(vorne offen; innen 5,00 × 4,00 m, 2,70 m hoch, Boden auf z = 0) | beton, glas, holz, leuchtend, plastik |
+| <img src="previews/wohnung_fassade.png" width="110" alt="wohnung_fassade"> | **Wohnung: Fassade**<br>`wohnung_fassade` | 674 / 1500 | 8,00 × 9,15 × 3,00<br>(Geschoss zum Stapeln; Balkon steht 1,15 m vor) | beton, glas, leuchtend, pflanze, plastik |
+| <img src="previews/loft_raum.png" width="110" alt="loft_raum"> | **Loft: Raum**<br>`loft_raum` | 1498 / 1500 | 8,24 × 6,12 × 4,12<br>(vorne offen; innen 8,00 × 6,00 m, 4,00 m hoch, Boden auf z = 0) | beton, glas, leuchtend, metall, stein |
+| <img src="previews/loft_fassade.png" width="110" alt="loft_fassade"> | **Loft: Fassade**<br>`loft_fassade` | 604 / 1500 | 8,00 × 8,55 × 4,00<br>(Geschoss 4 m zum Stapeln) | beton, glas, leuchtend, metall, stein |
+| <img src="previews/villa_raum.png" width="110" alt="villa_raum"> | **Villa: Raum**<br>`villa_raum` | 1500 / 1500 | 8,24 × 6,12 × 3,12<br>(vorne offen; innen 8,00 × 6,00 m, 3,00 m hoch, Boden auf z = 0) | glas, gold, holz, lack, leuchtend |
+| <img src="previews/villa_fassade.png" width="110" alt="villa_fassade"> | **Villa: Fassade**<br>`villa_fassade` | 852 / 1500 | 11,60 × 9,00 × 5,80<br>(ganzes Haus: Erdgeschoss, Obergeschoss (links 0,8 m auskragend) und Flachdach) | beton, glas, holz, leuchtend, metall, pflanze |
+| <img src="previews/sofa.png" width="110" alt="sofa"> | **Sofa**<br>`sofa` | 895 / 1000 | 2,21 × 0,96 × 0,87 | holz, leder, stoff |
+| <img src="previews/bett.png" width="110" alt="bett"> | **Bett**<br>`bett` | 826 / 1000 | 1,80 × 2,11 × 1,00 | holz, stoff |
 | <img src="previews/fernseher.png" width="110" alt="fernseher"> | **Flachbildfernseher**<br>`fernseher` | 122 / 1000 | 1,45 × 0,30 × 0,90 | leuchtend, metall, plastik |
-| <img src="previews/kueche.png" width="110" alt="kueche"> | **Küchenzeile**<br>`kueche` | 728 / 1000 | 3,00 × 0,66 × 2,20<br>(Rückseite (+Y) an die Wand; Arbeitsplatte 0,90 m hoch) | holz, keramik, lack, leuchtend, metall, plastik |
-| <img src="previews/pool.png" width="110" alt="pool"> | **Pool-Stück**<br>`pool` | 332 / 1500 | 4,00 × 4,00 × 2,23<br>(Rand auf z = 0,03, Wasser bei −0,12, Beckenboden bei −1,40; die Leiter reicht bis 0,82 hoch) | chrom, glas, keramik, stein |
-| <img src="previews/gartenzaun.png" width="110" alt="gartenzaun"> | **Gartenzaun**<br>`gartenzaun` | 152 / 400 | 4,00 × 0,10 × 1,02<br>(alle 4 m aneinanderreihen; Pfosten links und in der Mitte) | holz, metall |
-| <img src="previews/villa_garage.png" width="110" alt="villa_garage"> | **Villa-Garage**<br>`villa_garage` | 366 / 1500 | 6,48 × 6,60 × 3,00<br>(innen 6,00 × 6,10 m, 2,65 m hoch, Toröffnung 5,10 × 2,30 m; das Tor dockt mit seiner Oberkante hinter dem Sturz an) | beton, glas, holz, leuchtend, metall |
+| <img src="previews/kueche.png" width="110" alt="kueche"> | **Küchenzeile**<br>`kueche` | 786 / 1000 | 3,00 × 0,66 × 2,20<br>(Rückseite (+Y) an die Wand; Arbeitsplatte 0,90 m hoch) | holz, keramik, lack, leuchtend, metall, plastik |
+| <img src="previews/pool.png" width="110" alt="pool"> | **Pool-Stück**<br>`pool` | 332 / 1500 | 4,00 × 4,00 × 2,23<br>(Rand auf z = 0,03, Wasser bei −0,12, Beckenboden bei −1,40; die Leiter reicht bis 0,82 hoch) | chrom, keramik, stein, wasser |
+| <img src="previews/gartenzaun.png" width="110" alt="gartenzaun"> | **Gartenzaun**<br>`gartenzaun` | 160 / 400 | 4,00 × 0,10 × 1,02<br>(alle 4 m aneinanderreihen; Pfosten links und in der Mitte) | holz, metall |
+| <img src="previews/villa_garage.png" width="110" alt="villa_garage"> | **Villa-Garage**<br>`villa_garage` | 474 / 1500 | 6,48 × 6,60 × 3,00<br>(innen 6,00 × 6,10 m, 2,65 m hoch, Toröffnung 5,10 × 2,30 m; das Tor dockt mit seiner Oberkante hinter dem Sturz an) | beton, glas, holz, leuchtend, metall |
 | <img src="previews/villa_garagentor.png" width="110" alt="villa_garagentor"> | **Villa-Garagentor**<br>`villa_garagentor` | 354 / 400 | 5,32 × 0,12 × 2,33<br>(Ursprung = Oberkante, Mitte. Öffnen: um X um +90° drehen (unten schwenkt nach innen, +Y), dann liegt es waagrecht unter der Decke) | glas, lack, metall, plastik |
-| <img src="previews/vitrine.png" width="110" alt="vitrine"> | **Vitrine**<br>`vitrine` | 178 / 1000 | 1,20 × 0,52 × 1,90<br>(drei Fächer für die Sammelobjekte: Böden (Oberkante) bei z = 0,30 / 0,81 / 1,32 m, lichte Höhe je 0,48 m, innen 1,12 × 0,40 m; Glastüren fest) | glas, gold, holz, leuchtend, stoff |
-| <img src="previews/sammel_waffeleisen.png" width="110" alt="sammel_waffeleisen"> | **Sammelobjekt: goldenes Waffeleisen**<br>`sammel_waffeleisen` | 150 / 300 | 0,200 × 0,281 × 0,072 | gold, lack |
-| <img src="previews/sammel_pokal.png" width="110" alt="sammel_pokal"> | **Sammelobjekt: Pokal**<br>`sammel_pokal` | 278 / 300 | 0,19 × 0,12 × 0,31 | gold, lack |
-| <img src="previews/sammel_statue.png" width="110" alt="sammel_statue"> | **Sammelobjekt: Statue**<br>`sammel_statue` | 260 / 300 | 0,11 × 0,12 × 0,32 | gold, lack |
+| <img src="previews/vitrine.png" width="110" alt="vitrine"> | **Vitrine**<br>`vitrine` | 226 / 1000 | 1,20 × 0,52 × 1,90<br>(drei Fächer für die Sammelobjekte: Böden (Oberkante) bei z = 0,30 / 0,81 / 1,32 m, lichte Höhe je 0,48 m, innen 1,12 × 0,40 m; Glastüren fest) | glas, gold, holz, leuchtend, stoff |
+| <img src="previews/sammel_waffeleisen.png" width="110" alt="sammel_waffeleisen"> | **Sammelobjekt: goldenes Waffeleisen**<br>`sammel_waffeleisen` | 194 / 300 | 0,200 × 0,281 × 0,072 | gold, lack |
+| <img src="previews/sammel_pokal.png" width="110" alt="sammel_pokal"> | **Sammelobjekt: Pokal**<br>`sammel_pokal` | 294 / 300 | 0,19 × 0,12 × 0,31 | gold, lack |
+| <img src="previews/sammel_statue.png" width="110" alt="sammel_statue"> | **Sammelobjekt: Statue**<br>`sammel_statue` | 300 / 300 | 0,11 × 0,12 × 0,32 | gold, lack |
 | <img src="previews/sammel_modellauto.png" width="110" alt="sammel_modellauto"> | **Sammelobjekt: Modellauto**<br>`sammel_modellauto` | 198 / 300 | 0,090 × 0,220 × 0,063 | chrom, glas, lack, plastik |
-| <img src="previews/sammel_drucker.png" width="110" alt="sammel_drucker"> | **Sammelobjekt: goldener 3D-Drucker**<br>`sammel_drucker` | 252 / 300 | 0,20 × 0,20 × 0,26 | gold, lack |
+| <img src="previews/sammel_drucker.png" width="110" alt="sammel_drucker"> | **Sammelobjekt: goldener 3D-Drucker**<br>`sammel_drucker` | 288 / 300 | 0,20 × 0,20 × 0,26 | gold, lack |
 
 ### Fahrzeuge (`models_fahrzeuge.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/e_roller.png" width="110" alt="e_roller"> | **E-Roller (ohne Räder)**<br>`e_roller` | 690 / 1500 | 0,49 × 1,09 × 1,11<br>(Maße ohne Räder (Lenker bis Rücklicht); Trittbrett 0,14 m hoch, Lenker 1,16 m. roller_rad vorne, roller_rad_2 hinten; Lenker fest) | lack, leuchtend, metall, plastik |
-| <img src="previews/roller_rad.png" width="110" alt="roller_rad"> | **Roller-Rad**<br>`roller_rad` | 286 / 300 | 0,050 × 0,216 × 0,216 | chrom, metall, plastik |
+| <img src="previews/e_roller.png" width="110" alt="e_roller"> | **E-Roller (ohne Räder)**<br>`e_roller` | 706 / 1500 | 0,49 × 1,09 × 1,11<br>(Maße ohne Räder (Lenker bis Rücklicht); Trittbrett 0,14 m hoch, Lenker 1,16 m. roller_rad vorne, roller_rad_2 hinten; Lenker fest) | lack, leuchtend, metall, plastik |
+| <img src="previews/roller_rad.png" width="110" alt="roller_rad"> | **Roller-Rad**<br>`roller_rad` | 294 / 300 | 0,050 × 0,216 × 0,216 | chrom, gummi, metall |
 | <img src="previews/kleinwagen.png" width="110" alt="kleinwagen"> | **Kleinwagen (ohne Räder)**<br>`kleinwagen` | 980 / 1500 | 1,72 × 3,93 × 1,39<br>(Maße der Karosserie allein, Breite über die Spiegel, Höhe mit Antenne. Sie schwebt 0,24 m über dem Boden, mit Rädern 1,46 m hoch (Dach). Räder: pkw_rad vorne links (+X), _2 vorne rechts, _3 hinten links, _4 hinten rechts) | glas, lack, leuchtend, plastik, schild |
 | <img src="previews/lieferwagen.png" width="110" alt="lieferwagen"> | **Lieferwagen (ohne Räder)**<br>`lieferwagen` | 1162 / 1500 | 2,12 × 5,39 × 2,20<br>(Maße des Aufbaus allein, Breite über die Spiegel (Wagen 1,90 m). Er schwebt 0,26 m über dem Boden, mit Rädern 2,46 m hoch. Schiebetür rechts (−X). Räder wie beim Kleinwagen (pkw_rad … pkw_rad_4)) | glas, lack, leuchtend, plastik |
 | <img src="previews/sportwagen.png" width="110" alt="sportwagen"> | **Sportwagen (ohne Räder)**<br>`sportwagen` | 810 / 1500 | 2,00 × 4,61 × 1,04<br>(Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,15 m über dem Boden, mit Rädern 1,19 m hoch. Räder: sportwagen_rad vorne links (+X), _2 vorne rechts, _3 hinten links, _4 hinten rechts) | glas, lack, leuchtend, plastik, schild |
-| <img src="previews/sportwagen_rad.png" width="110" alt="sportwagen_rad"> | **Sportwagen-Rad**<br>`sportwagen_rad` | 292 / 300 | 0,26 × 0,67 × 0,67 | chrom, metall, plastik |
+| <img src="previews/sportwagen_rad.png" width="110" alt="sportwagen_rad"> | **Sportwagen-Rad**<br>`sportwagen_rad` | 292 / 300 | 0,26 × 0,67 × 0,67 | chrom, gummi, metall |
 | <img src="previews/limousine.png" width="110" alt="limousine"> | **Limousine (ohne Räder)**<br>`limousine` | 1052 / 1500 | 2,06 × 5,43 × 1,29<br>(Maße der Karosserie allein, Breite über die Spiegel. Sie schwebt 0,24 m über dem Boden, mit Rädern 1,48 m hoch (Dach). Räder wie beim Kleinwagen (pkw_rad … pkw_rad_4)) | chrom, glas, lack, leuchtend, schild |
 
 ### Stadt-Baukasten (`models_stadt.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/strasse_gerade.png" width="110" alt="strasse_gerade"> | **Straße gerade**<br>`strasse_gerade` | 51 / 600 | 4,00 × 4,00 × 0,15<br>(ein Fahrstreifen entlang Y, Asphalt bei z = 0, Rinne am Rand −X, halbe Mittellinie am Rand +X; zweispurig: zweites Stück um 180° gedreht daneben) | beton, lack, stein |
-| <img src="previews/strasse_kurve.png" width="110" alt="strasse_kurve"> | **Straße Kurve**<br>`strasse_kurve` | 182 / 600 | 4,00 × 4,00 × 0,30<br>(Außenecke einer zweispurigen Kurve (Feld 2 × 2): Bordstein im Viertelkreis um die Ecke +X+Y, außen Gehweg bis 0,15; innen strasse_kreuzung um 180° gedreht, daneben zwei strasse_gerade) | beton, metall, stein |
-| <img src="previews/strasse_kreuzung.png" width="110" alt="strasse_kreuzung"> | **Straße Kreuzung**<br>`strasse_kreuzung` | 56 / 600 | 4,00 × 4,00 × 0,15<br>(Asphaltfeld mit halber Mittellinie an +X und +Y; Kreuzung = 2 × 2 Stücke, Kanten +X/+Y zur Mitte; auch Innenecke der Kurve) | beton, lack, metall |
+| <img src="previews/strasse_gerade.png" width="110" alt="strasse_gerade"> | **Straße gerade**<br>`strasse_gerade` | 51 / 600 | 4,00 × 4,00 × 0,15<br>(ein Fahrstreifen entlang Y, Asphalt bei z = 0, Rinne am Rand −X, halbe Mittellinie am Rand +X; zweispurig: zweites Stück um 180° gedreht daneben) | asphalt, beton, lack, stein |
+| <img src="previews/strasse_kurve.png" width="110" alt="strasse_kurve"> | **Straße Kurve**<br>`strasse_kurve` | 182 / 600 | 4,00 × 4,00 × 0,30<br>(Außenecke einer zweispurigen Kurve (Feld 2 × 2): Bordstein im Viertelkreis um die Ecke +X+Y, außen Gehweg bis 0,15; innen strasse_kreuzung um 180° gedreht, daneben zwei strasse_gerade) | asphalt, beton, metall, stein |
+| <img src="previews/strasse_kreuzung.png" width="110" alt="strasse_kreuzung"> | **Straße Kreuzung**<br>`strasse_kreuzung` | 56 / 600 | 4,00 × 4,00 × 0,15<br>(Asphaltfeld mit halber Mittellinie an +X und +Y; Kreuzung = 2 × 2 Stücke, Kanten +X/+Y zur Mitte; auch Innenecke der Kurve) | asphalt, beton, lack, metall |
 | <img src="previews/gehweg.png" width="110" alt="gehweg"> | **Gehweg**<br>`gehweg` | 104 / 600 | 4,00 × 4,00 × 0,15<br>(Oberkante 0,15; Bordstein am Rand +X (zur Rinne der Straße)) | beton, metall, stein |
 | <img src="previews/rasen.png" width="110" alt="rasen"> | **Rasen**<br>`rasen` | 158 / 600 | 4,00 × 4,00 × 0,23<br>(Oberkante 0,15 wie der Gehweg) | pflanze, stein |
-| <img src="previews/baum_linde.png" width="110" alt="baum_linde"> | **Baum: Linde**<br>`baum_linde` | 348 / 400 | 3,79 × 3,56 × 5,78 | holz, pflanze |
+| <img src="previews/baum_linde.png" width="110" alt="baum_linde"> | **Baum: Linde**<br>`baum_linde` | 372 / 400 | 3,79 × 3,56 × 5,78 | holz, pflanze |
 | <img src="previews/baum_tanne.png" width="110" alt="baum_tanne"> | **Baum: Tanne**<br>`baum_tanne` | 192 / 400 | 2,66 × 2,73 × 5,80 | holz, pflanze |
-| <img src="previews/baum_birke.png" width="110" alt="baum_birke"> | **Baum: Birke**<br>`baum_birke` | 368 / 400 | 2,68 × 2,69 × 5,80 | holz, pflanze |
+| <img src="previews/baum_birke.png" width="110" alt="baum_birke"> | **Baum: Birke**<br>`baum_birke` | 400 / 400 | 2,68 × 2,69 × 5,80 | holz, pflanze |
 | <img src="previews/hecke.png" width="110" alt="hecke"> | **Hecke**<br>`hecke` | 284 / 400 | 4,00 × 0,85 × 1,39 | holz, pflanze |
 | <img src="previews/blumenbeet.png" width="110" alt="blumenbeet"> | **Blumenbeet**<br>`blumenbeet` | 366 / 400 | 3,60 × 3,60 × 0,52 | pflanze, stein |
-| <img src="previews/statue.png" width="110" alt="statue"> | **Statue**<br>`statue` | 672 / 1000 | 1,60 × 1,60 × 4,42 | gold, lack, metall, stein |
-| <img src="previews/kleines_haus.png" width="110" alt="kleines_haus"> | **Kleines Haus**<br>`kleines_haus` | 650 / 1500 | 7,28 × 7,51 × 5,80 | beton, glas, holz, keramik, lack, leuchtend |
-| <img src="previews/kleiner_laden.png" width="110" alt="kleiner_laden"> | **Kleiner Laden**<br>`kleiner_laden` | 1024 / 1500 | 7,72 × 7,93 × 4,50 | beton, glas, holz, leuchtend, metall, stoff |
+| <img src="previews/statue.png" width="110" alt="statue"> | **Statue**<br>`statue` | 850 / 1000 | 1,60 × 1,60 × 4,42 | gold, lack, metall, stein |
+| <img src="previews/kleines_haus.png" width="110" alt="kleines_haus"> | **Kleines Haus**<br>`kleines_haus` | 844 / 1500 | 7,28 × 7,51 × 5,80 | beton, glas, holz, keramik, lack, leuchtend |
+| <img src="previews/kleiner_laden.png" width="110" alt="kleiner_laden"> | **Kleiner Laden**<br>`kleiner_laden` | 1312 / 1500 | 7,72 × 7,93 × 4,50 | beton, glas, holz, leuchtend, metall, stoff |
 
 ### Wetter und Jahreszeit (`models_stadt.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/pfuetze.png" width="110" alt="pfuetze"> | **Pfütze**<br>`pfuetze` | 94 / 300 | 1,559 × 1,071 × 0,004<br>(liegt flach auf dem Boden (Rand bei z = 0, Wasser 3 mm darüber)) | glas, stein |
+| <img src="previews/pfuetze.png" width="110" alt="pfuetze"> | **Pfütze**<br>`pfuetze` | 94 / 300 | 1,559 × 1,071 × 0,004<br>(liegt flach auf dem Boden (Rand bei z = 0, Wasser 3 mm darüber)) | stein, wasser |
 | <img src="previews/regenschirm.png" width="110" alt="regenschirm"> | **Regenschirm**<br>`regenschirm` | 222 / 300 | 1,00 × 1,00 × 0,95<br>(aufgespannt, Griff unten (Haken bei z 0 … 0,13); zum Halten die Hand bei z ≈ 0,15 an den Stock) | chrom, holz, metall, stoff |
 | <img src="previews/lichterkette.png" width="110" alt="lichterkette"> | **Lichterkette**<br>`lichterkette` | 370 / 400 | 4,006 × 0,052 × 0,493<br>(zwei Bögen, Aufhängepunkte oben bei x = −2, 0, +2; Ursprung am tiefsten Punkt (das Spiel hängt sie in die gewünschte Höhe)) | leuchtend, plastik |
-| <img src="previews/weihnachtsbaum.png" width="110" alt="weihnachtsbaum"> | **Weihnachtsbaum**<br>`weihnachtsbaum` | 1268 / 1500 | 3,12 × 3,15 × 5,80 | gold, holz, lack, leuchtend, pflanze |
+| <img src="previews/weihnachtsbaum.png" width="110" alt="weihnachtsbaum"> | **Weihnachtsbaum**<br>`weihnachtsbaum` | 1500 / 1500 | 3,12 × 3,15 × 5,80 | gold, holz, lack, leuchtend, pflanze |
 | <img src="previews/schnee_waffelstand_1.png" width="110" alt="schnee_waffelstand_1"> | **Schneehaube Waffelstand 1**<br>`schnee_waffelstand_1` | 104 / 400 | 2,02 × 2,02 × 0,60<br>(Schnee auf dem Sonnenschirm; dockt an waffelstand_1 an, im Winter einblenden) | glas, stoff |
-| <img src="previews/schnee_waffelstand_2.png" width="110" alt="schnee_waffelstand_2"> | **Schneehaube Waffelstand 2**<br>`schnee_waffelstand_2` | 160 / 400 | 2,62 × 1,94 × 0,81<br>(Schnee auf Satteldach und Schild, Eiszapfen; dockt an waffelstand_2 an) | glas, stoff |
+| <img src="previews/schnee_waffelstand_2.png" width="110" alt="schnee_waffelstand_2"> | **Schneehaube Waffelstand 2**<br>`schnee_waffelstand_2` | 196 / 400 | 2,62 × 1,94 × 0,81<br>(Schnee auf Satteldach und Schild, Eiszapfen; dockt an waffelstand_2 an) | glas, stoff |
 | <img src="previews/schnee_waffelstand_3.png" width="110" alt="schnee_waffelstand_3"> | **Schneehaube Waffelstand 3**<br>`schnee_waffelstand_3` | 156 / 400 | 4,07 × 2,76 × 0,74<br>(Schnee auf Dach, Leuchtschrift und Vordach, Eiszapfen; dockt an waffelstand_3 an) | glas, stoff |
 | <img src="previews/schnee_marktstand.png" width="110" alt="schnee_marktstand"> | **Schneehaube Marktstand**<br>`schnee_marktstand` | 108 / 400 | 2,56 × 1,88 × 0,53<br>(passt auf alle drei Deko-Stände (gleiches Gestell); dockt an marktstand_obst, _blumen, _fisch an) | glas, stoff |
-| <img src="previews/schnee_kiosk.png" width="110" alt="schnee_kiosk"> | **Schneehaube Kiosk**<br>`schnee_kiosk` | 128 / 400 | 2,76 × 2,27 × 0,50<br>(Schnee auf Dach und Schild, Eiszapfen; dockt an kiosk an) | glas, stoff |
-| <img src="previews/schnee_bushaltestelle.png" width="110" alt="schnee_bushaltestelle"> | **Schneehaube Bushaltestelle**<br>`schnee_bushaltestelle` | 128 / 400 | 4,28 × 1,57 × 0,33<br>(Schnee auf dem Dach und dem H-Schild, Eiszapfen; dockt an bushaltestelle an) | glas, stoff |
-| <img src="previews/schnee_altbau.png" width="110" alt="schnee_altbau"> | **Schneehaube Altbau-Dach**<br>`schnee_altbau` | 312 / 400 | 8,00 × 8,30 × 4,93<br>(Schnee auf beiden Dachflächen, First, Gauben und Schornstein, Eiszapfen an der Rinne; dockt an altbau_dach an) | glas, stoff |
-| <img src="previews/schnee_plattenbau.png" width="110" alt="schnee_plattenbau"> | **Schneehaube Plattenbau-Dach**<br>`schnee_plattenbau` | 204 / 400 | 10,86 × 10,09 × 1,48<br>(Schnee auf Dachfläche (an der Attika angeweht), Attika, Aufbau und Luke; dockt an plattenbau_dach an) | glas, stoff |
+| <img src="previews/schnee_kiosk.png" width="110" alt="schnee_kiosk"> | **Schneehaube Kiosk**<br>`schnee_kiosk` | 144 / 400 | 2,76 × 2,27 × 0,50<br>(Schnee auf Dach und Schild, Eiszapfen; dockt an kiosk an) | glas, stoff |
+| <img src="previews/schnee_bushaltestelle.png" width="110" alt="schnee_bushaltestelle"> | **Schneehaube Bushaltestelle**<br>`schnee_bushaltestelle` | 144 / 400 | 4,28 × 1,57 × 0,33<br>(Schnee auf dem Dach und dem H-Schild, Eiszapfen; dockt an bushaltestelle an) | glas, stoff |
+| <img src="previews/schnee_altbau.png" width="110" alt="schnee_altbau"> | **Schneehaube Altbau-Dach**<br>`schnee_altbau` | 344 / 400 | 8,00 × 8,30 × 4,93<br>(Schnee auf beiden Dachflächen, First, Gauben und Schornstein, Eiszapfen an der Rinne; dockt an altbau_dach an) | glas, stoff |
+| <img src="previews/schnee_plattenbau.png" width="110" alt="schnee_plattenbau"> | **Schneehaube Plattenbau-Dach**<br>`schnee_plattenbau` | 228 / 400 | 10,86 × 10,09 × 1,48<br>(Schnee auf Dachfläche (an der Attika angeweht), Attika, Aufbau und Luke; dockt an plattenbau_dach an) | glas, stoff |
 
 ### Menschen: Spieler, Kunden, Personal (`models_menschen.json`)
 
@@ -1117,31 +1117,31 @@ Figuren zusammen (Summe der Teile, Grenze 3.000):
 | <img src="previews/teig_3.png" width="110" alt="teig_3"> | **Teig, Stufe 3: glatt**<br>`teig_3` | 224 / 400 | 0,242 × 0,242 × 0,054<br>(glatt mit Rührspur; Ursprung wie teigschuessel) | essen |
 | <img src="previews/mehltuete.png" width="110" alt="mehltuete"> | **Mehltüte 1 kg**<br>`mehltuete` | 94 / 400 | 0,112 × 0,072 × 0,170 | lack, plastik |
 | <img src="previews/ei.png" width="110" alt="ei"> | **Ei**<br>`ei` | 120 / 400 | 0,042 × 0,058 × 0,044<br>(liegt längs Y) | essen |
-| <img src="previews/eierkarton.png" width="110" alt="eierkarton"> | **Eierkarton, offen, 6 Eier**<br>`eierkarton` | 350 / 400 | 0,156 × 0,209 × 0,072<br>(Deckel liegt aufgeklappt hinten (+Y)) | essen, stoff |
-| <img src="previews/milchtuete.png" width="110" alt="milchtuete"> | **Milchtüte 1 l**<br>`milchtuete` | 70 / 400 | 0,072 × 0,072 × 0,245 | lack, plastik |
-| <img src="previews/zuckertuete.png" width="110" alt="zuckertuete"> | **Zuckertüte 1 kg**<br>`zuckertuete` | 46 / 400 | 0,098 × 0,062 × 0,165 | lack, plastik |
+| <img src="previews/eierkarton.png" width="110" alt="eierkarton"> | **Eierkarton, offen, 6 Eier**<br>`eierkarton` | 374 / 400 | 0,156 × 0,209 × 0,072<br>(Deckel liegt aufgeklappt hinten (+Y)) | essen, stoff |
+| <img src="previews/milchtuete.png" width="110" alt="milchtuete"> | **Milchtüte 1 l**<br>`milchtuete` | 82 / 400 | 0,072 × 0,072 × 0,245 | lack, plastik |
+| <img src="previews/zuckertuete.png" width="110" alt="zuckertuete"> | **Zuckertüte 1 kg**<br>`zuckertuete` | 56 / 400 | 0,098 × 0,062 × 0,165 | lack, plastik |
 | <img src="previews/waffel_teig.png" width="110" alt="waffel_teig"> | **Waffelteig (roh, Waffelform)**<br>`waffel_teig` | 150 / 400 | 0,112 × 0,172 × 0,012<br>(gleiche Grundfläche wie waffel) | essen |
 | <img src="previews/waffel_verbrannt.png" width="110" alt="waffel_verbrannt"> | **Waffel, verbrannt**<br>`waffel_verbrannt` | 145 / 400 | 0,110 × 0,170 × 0,026<br>(gleiche Form wie waffel) | essen |
-| <img src="previews/erdbeerschale.png" width="110" alt="erdbeerschale"> | **Erdbeerschale 500 g**<br>`erdbeerschale` | 300 / 400 | 0,160 × 0,110 × 0,076 | essen, plastik |
+| <img src="previews/erdbeerschale.png" width="110" alt="erdbeerschale"> | **Erdbeerschale 500 g**<br>`erdbeerschale` | 314 / 400 | 0,160 × 0,110 × 0,076 | essen, plastik |
 | <img src="previews/erdbeere.png" width="110" alt="erdbeere"> | **Erdbeere**<br>`erdbeere` | 102 / 400 | 0,025 × 0,040 × 0,024<br>(liegt, Spitze nach −Y) | essen, pflanze |
 | <img src="previews/pappschale.png" width="110" alt="pappschale"> | **Pappschale für Waffeln**<br>`pappschale` | 92 / 400 | 0,130 × 0,190 × 0,030 | holz, lack |
 | <img src="previews/limo_flasche.png" width="110" alt="limo_flasche"> | **Limonade 0,33 l**<br>`limo_flasche` | 348 / 400 | 0,062 × 0,064 × 0,215<br>(Etikett als schild mit UV 0–1 einmal rundherum (u ab hinten, gegen den Uhrzeigersinn von oben)) | essen, glas, metall, schild |
 | <img src="previews/treteimer.png" width="110" alt="treteimer"> | **Treteimer**<br>`treteimer` | 276 / 400 | 0,26 × 0,32 × 0,40<br>(Pedal vorne (−Y), Deckel-Scharnier hinten) | metall, plastik |
-| <img src="previews/spachtel.png" width="110" alt="spachtel"> | **Spachtel**<br>`spachtel` | 68 / 400 | 0,050 × 0,200 × 0,022<br>(liegt, Klinge nach −Y; Griffpunkt Mitte Griff) | metall, plastik |
-| <img src="previews/klebeband_roller.png" width="110" alt="klebeband_roller"> | **Klebeband-Abroller**<br>`klebeband_roller` | 266 / 400 | 0,096 × 0,153 × 0,058<br>(liegt auf der Seite, Rolle vorne, Griff nach +Y; Griffpunkt im Griff) | holz, metall, plastik |
+| <img src="previews/spachtel.png" width="110" alt="spachtel"> | **Spachtel**<br>`spachtel` | 76 / 400 | 0,050 × 0,200 × 0,022<br>(liegt, Klinge nach −Y; Griffpunkt Mitte Griff) | metall, plastik |
+| <img src="previews/klebeband_roller.png" width="110" alt="klebeband_roller"> | **Klebeband-Abroller**<br>`klebeband_roller` | 286 / 400 | 0,096 × 0,153 × 0,058<br>(liegt auf der Seite, Rolle vorne, Griff nach +Y; Griffpunkt im Griff) | holz, metall, plastik |
 | <img src="previews/stuetzen.png" width="110" alt="stuetzen"> | **Stützstrukturen (abgelöst)**<br>`stuetzen` | 200 / 400 | 0,060 × 0,060 × 0,040 | plastik |
 | <img src="previews/karton_offen.png" width="110" alt="karton_offen"> | **Versandkarton, offen**<br>`karton_offen` | 102 / 400 | 0,37 × 0,27 × 0,24<br>(Kasten 30 × 20 × 15 cm, Klappen nach außen offen) | holz, lack |
 | <img src="previews/karton_zu.png" width="110" alt="karton_zu"> | **Versandkarton, zugeklebt**<br>`karton_zu` | 60 / 400 | 0,30 × 0,20 × 0,15 | holz, lack, plastik |
 | <img src="previews/versandetikett.png" width="110" alt="versandetikett"> | **Versandetikett 10 × 15 cm**<br>`versandetikett` | 12 / 400 | 0,100 × 0,150 × 0,001<br>(Oberseite schild mit UV 0–1 (u nach +X, v nach +Y; oben im Bild = hinten); passt auf karton_zu (z 0,15)) | plastik, schild |
-| <img src="previews/filamentrolle.png" width="110" alt="filamentrolle"> | **Filamentrolle**<br>`filamentrolle` | 288 / 400 | 0,066 × 0,196 × 0,200<br>(steht auf dem Rand, Achse längs X) | plastik |
-| <img src="previews/packtisch.png" width="110" alt="packtisch"> | **Packtisch mit Waage und Kartons**<br>`packtisch` | 340 / 1500 | 1,50 × 0,75 × 0,95<br>(Arbeitsfläche bei z 0,90; Waage links, Kartons auf dem Boden darunter) | holz, lack, leuchtend, metall, plastik |
+| <img src="previews/filamentrolle.png" width="110" alt="filamentrolle"> | **Filamentrolle**<br>`filamentrolle` | 360 / 400 | 0,066 × 0,196 × 0,200<br>(steht auf dem Rand, Achse längs X) | plastik |
+| <img src="previews/packtisch.png" width="110" alt="packtisch"> | **Packtisch mit Waage und Kartons**<br>`packtisch` | 440 / 1500 | 1,50 × 0,75 × 0,95<br>(Arbeitsfläche bei z 0,90; Waage links, Kartons auf dem Boden darunter) | holz, lack, leuchtend, metall, plastik |
 | <img src="previews/siebtraeger.png" width="110" alt="siebtraeger"> | **Siebträger**<br>`siebtraeger` | 376 / 400 | 0,092 × 0,251 × 0,051<br>(liegt, Sieb nach −Y; Griffpunkt Mitte Griff) | chrom, plastik |
 | <img src="previews/milchkaennchen.png" width="110" alt="milchkaennchen"> | **Milchkännchen**<br>`milchkaennchen` | 268 / 400 | 0,080 × 0,121 × 0,127<br>(steht, Ausguss nach −Y, Henkel +Y; Griffpunkt im Henkel) | essen, metall |
-| <img src="previews/espressomaschine.png" width="110" alt="espressomaschine"> | **Espressomaschine (2 Gruppen, Hebel)**<br>`espressomaschine` | 841 / 1500 | 0,60 × 0,55 × 0,45<br>(Bedienseite −Y; zwei Hebel docken an (espressomaschine_hebel, _hebel_2); Dampflanze rechts (+X)) | chrom, glas, keramik, lack, leuchtend, metall, plastik |
+| <img src="previews/espressomaschine.png" width="110" alt="espressomaschine"> | **Espressomaschine (2 Gruppen, Hebel)**<br>`espressomaschine` | 909 / 1500 | 0,60 × 0,55 × 0,45<br>(Bedienseite −Y; zwei Hebel docken an (espressomaschine_hebel, _hebel_2); Dampflanze rechts (+X)) | chrom, glas, keramik, lack, leuchtend, metall, plastik |
 | <img src="previews/espressomaschine_hebel.png" width="110" alt="espressomaschine_hebel"> | **Hebel der Espressomaschine**<br>`espressomaschine_hebel` | 120 / 400 | 0,044 × 0,160 × 0,304<br>(Ursprung in der Drehachse (längs X); Ruhelage oben (25° nach vorn geneigt). Zum Ziehen positiv um +X drehen (kippt nach vorn-unten), bis etwa 110°) | chrom, plastik |
-| <img src="previews/kaffeemuehle.png" width="110" alt="kaffeemuehle"> | **Kaffeemühle**<br>`kaffeemuehle` | 444 / 800 | 0,20 × 0,28 × 0,56 | chrom, essen, glas, lack, leuchtend, plastik |
-| <img src="previews/kuchenvitrine.png" width="110" alt="kuchenvitrine"> | **Kuchenvitrine mit 3 Kuchen**<br>`kuchenvitrine` | 998 / 1500 | 0,80 × 0,50 × 0,50 | chrom, essen, glas, holz, keramik, leuchtend |
-| <img src="previews/tasse.png" width="110" alt="tasse"> | **Tasse mit Untertasse**<br>`tasse` | 348 / 400 | 0,140 × 0,140 × 0,075<br>(Henkel rechts (+X)) | keramik |
+| <img src="previews/kaffeemuehle.png" width="110" alt="kaffeemuehle"> | **Kaffeemühle**<br>`kaffeemuehle` | 520 / 800 | 0,20 × 0,28 × 0,56 | chrom, essen, glas, lack, leuchtend, plastik |
+| <img src="previews/kuchenvitrine.png" width="110" alt="kuchenvitrine"> | **Kuchenvitrine mit 3 Kuchen**<br>`kuchenvitrine` | 1022 / 1500 | 0,80 × 0,50 × 0,50 | chrom, essen, glas, holz, keramik, leuchtend |
+| <img src="previews/tasse.png" width="110" alt="tasse"> | **Tasse mit Untertasse**<br>`tasse` | 372 / 400 | 0,140 × 0,140 × 0,075<br>(Henkel rechts (+X)) | keramik |
 | <img src="previews/tasse_kaffee.png" width="110" alt="tasse_kaffee"> | **Cappuccino mit Latte-Art-Herz**<br>`tasse_kaffee` | 340 / 400 | 0,140 × 0,140 × 0,075<br>(wie tasse, Herz zeigt mit der Spitze nach −Y) | essen, keramik |
 | <img src="previews/kuchenstueck.png" width="110" alt="kuchenstueck"> | **Kuchenstück auf Teller**<br>`kuchenstueck` | 322 / 400 | 0,160 × 0,156 × 0,096 | essen, keramik, pflanze |
 | <img src="previews/tablett.png" width="110" alt="tablett"> | **Tablett**<br>`tablett` | 92 / 400 | 0,450 × 0,330 × 0,020 | holz |
@@ -1249,6 +1249,53 @@ links +X) für `kunde_normal`. Für andere Figuren skaliert man sie mit der Grö
 - Den Stuhl stellt man so, dass seine Sitzfläche unter den Hüftgelenken liegt. Das Gesäß reicht ~12 cm hinter
   y = 0, die Sitzflächenmitte liegt also etwa bei y = −0,08.
 
+## Schön-Modus
+
+Alle Modelle sind „schön“ gebaut. Ids, Größen, Ursprünge und Ausrichtung sind dieselben wie vorher.
+
+- **Materialien:**
+  - Straßenbelag (`strasse_*`, `zebrastreifen`) ist `asphalt`.
+  - Wasser in `pfuetze`, `brunnen` und `pool` ist `wasser`.
+  - Reifen (`*_rad`) sind `gummi`.
+  - Sitze und Polster sind `leder`: `buerostuhl`, der Sattel am `fahrrad`, `sofa`, die Barhocker an der `bar`,
+    die Schreibunterlage am `chefschreibtisch` und die Polsterränder der Casino-Tische.
+  - Spiegelglas haben `glasfassade`, `hochhaus_eingang` und `hochhaus_etage`.
+  - Böden: `laden_1` und `laden_2` (das Café, Terrakotta) haben `fliese`; `laden_3` und die Lobby von
+    `hochhaus_eingang` haben `marmor`.
+  - Spiegelnde Böden (`fliese`, `marmor`, `wasser`) liegen exakt waagerecht.
+- **Fasen:** Harte Kanten (ab 60° Knick) haben eine schmale Fase mit einem Segment. Die Breite richtet sich
+  nach der Modellgröße:
+
+  | Modellgröße | Fasenbreite |
+  |---|---|
+  | ab 3 m | 2 cm |
+  | ab 1 m | 1,2 cm |
+  | ab 0,4 m | 6 mm |
+  | ab 0,15 m | 4 mm |
+  | kleiner | 3 mm |
+
+  - Nur sichtbare Kanten: nicht auf dem Boden, nicht an Glas, Licht, Schildern, Wasser, Pflanzen und Essen.
+  - Die längsten Kanten kommen zuerst dran, bis höchstens 30 % mehr Dreiecke entstehen; die Grenze pro
+    Modell gilt weiter.
+  - Menschen und Tiere haben keine Fasen.
+- **Normalen:** wie Auto-Smooth mit 35°.
+  - Was vorher schon weich war, bleibt weich.
+  - Flächen, die flacher als 35° aneinanderstoßen, werden weich; steilere Kanten bleiben hart.
+  - Fasen haben „gehärtete“ Normalen: Die großen Flächen bleiben ganz flach, die Fase schattiert wie eine
+    Rundung.
+  - Das Spiel nimmt `nor` so, wie es ist.
+- **AO** (`ao`, 0–255 pro Ecke) haben alle Modelle außer den Bodenplatten (`pflaster`, `strasse_*`,
+  `zebrastreifen`, `gehweg`, `rasen`).
+  - Gebacken mit Cycles: 64 Samples, Reichweite 0,5 m, bei Gebäuden und Räumen 1,5 m.
+  - Alle Teile eines Modells werden zusammen gebacken.
+  - Was auf dem Boden steht (Art frei, hoch, stock), bekommt eine Bodenplatte als Verdecker dazu und hat
+    deshalb unten einen Kontaktschatten.
+  - Glas und Spiegelglas verdecken nicht und haben wie leuchtende Flächen 255.
+  - Auf großen Flächen ist die Verdunklung auf die Reichweite begrenzt. Sonst würde eine dunkle Ecke eine
+    ganze 8-m-Bodenplatte einfärben.
+  - Im Spiel gehört `ao / 255` aufs indirekte Licht (Himmel, Umgebung), nicht auf die Sonne. Einfacher geht
+    es, wenn man die ganze Farbe mit `0,35 + 0,65 × ao / 255` malnimmt.
+
 ## Annahmen
 
 - **Höhe:** `pos` darf höchstens 6 m vom Ursprung entfernt sein. Gebäude sind darum Stockwerk-Stücke zum
@@ -1278,6 +1325,9 @@ python3 pruefen.py
 `auftrag.json` sagt, was gebaut wird (`{"bauen": ["block:Welt 1: Startzimmer"], "export": true,
 "vorschau": "gebaut", "speichern": true}`). `scripts/spez.py` enthält alle Vorgaben (Größe, Dreiecksgrenze,
 Art, Leuchtstärken, Zieldatei), `scripts/modelle_*.py` die Bau-Funktionen, `scripts/bau.py` die Bausteine.
+`scripts/schoen.py` ist der Schön-Modus: Materialtausch, Fasen, Normalen und AO-Bake; er läuft bei jedem
+Bau mit. `"ao": false` im Auftrag lässt das AO-Backen für schnelle Probebauten weg (dann fehlt `ao` im
+Export).
 `check_models.py` prüft alle Dateien gegen die Vorgaben (Format, Grenzen, Größe, Ursprung, Andockpunkte,
 zusammengesetzte Figuren und Fahrzeuge). `pruefen.py` prüft unabhängig davon alle Regeln des Formats, ohne
 Blender und ohne `scripts/`; vor jedem Push muss es „alles in Ordnung“ melden. Die Menschen entstehen aus

@@ -203,6 +203,41 @@ def _material_einrichten(mat, typ, hx, emit, alpha=1.0):
         inp["Emission Strength"].default_value = emit * VORSCHAU_EMIT if emit > 0 else 0.0
     if "Alpha" in inp:
         inp["Alpha"].default_value = alpha
+    _ao_knoten(nt, bsdf, lin)
+
+
+def _ao_knoten(nt, bsdf, lin):
+    """Nur für die Vorschau: Grundfarbe × (0,35 + 0,65 · ao), so wie das README es dem Spiel empfiehlt.
+    „hohl“ = 1 − ao legt schoen.ao_backen ans Netz; fehlt es
+    (Bodenplatten), liefert der Attribut-Knoten 0 und nichts wird dunkler. Der Export liest weiter den
+    default_value der Grundfarbe."""
+    try:
+        att = nt.nodes.get("AO hohl") or nt.nodes.new("ShaderNodeAttribute")
+        att.name = "AO hohl"
+        att.attribute_type = 'GEOMETRY'
+        att.attribute_name = "hohl"
+        mul = nt.nodes.get("AO mal") or nt.nodes.new("ShaderNodeMix")
+        mul.name = "AO mal"
+        mul.data_type = 'RGBA'
+        mul.blend_type = 'MULTIPLY'
+        mul.inputs["Factor"].default_value = 1.0
+        a_in = next(i for i in mul.inputs if i.type == 'RGBA' and i.name == "A")
+        b_in = next(i for i in mul.inputs if i.type == 'RGBA' and i.name == "B")
+        alt = nt.nodes.get("AO eins minus")
+        if alt is not None:
+            nt.nodes.remove(alt)
+        inv = nt.nodes.get("AO faktor") or nt.nodes.new("ShaderNodeMath")
+        inv.name = "AO faktor"
+        inv.operation = 'MULTIPLY_ADD'                     # 1 − 0,65 · hohl = 0,35 + 0,65 · ao (wie im README)
+        inv.inputs[1].default_value = -0.65
+        inv.inputs[2].default_value = 1.0
+        nt.links.new(att.outputs["Fac"], inv.inputs[0])
+        a_in.default_value = (*lin, 1.0)
+        nt.links.new(inv.outputs[0], b_in)
+        rgb = next(o for o in mul.outputs if o.type == 'RGBA')
+        nt.links.new(rgb, bsdf.inputs["Base Color"])
+    except (AttributeError, KeyError, StopIteration, TypeError) as e:
+        print("AO-Knoten:", e)
 
 
 # ------------------------------------------------------------------------------
@@ -853,11 +888,14 @@ class Modell:
             self.verschieben(-self.ursprung)
         if art == "gelenk" and self.anker is None:
             raise ValueError("%s: Figurteil ohne gelenk()" % self.id)
+        import schoen
+        self.mats = schoen.material_tausch(self.id, self.mats)
         self.uv_rechnen()
         teile = {(mt["typ"], mt["farbe"], round(float(mt.get("emit", 0.0)), 2), mt.get("rolle")) for mt in self.mats}
         if len(teile) > spez.MAX_TEILE:
             raise ValueError("%s: %d Teile (Material + Farbe), höchstens %d: %s" % (
                 self.id, len(teile), spez.MAX_TEILE, sorted(teile)))
+        ecken = schoen.geometrie(self.id, self.bm, self.mats)      # Fasen, weiche/harte Kanten, Normalen
         me = bpy.data.meshes.new(self.id)
         self.bm.to_mesh(me)
         self.bm.free()
@@ -867,6 +905,10 @@ class Modell:
                 me.attributes.remove(a)
         for mat in self.mats:
             me.materials.append(mat)
+        if ecken is not None:
+            if len(ecken) != len(me.loops):
+                raise ValueError("%s: %d Normalen für %d Ecken" % (self.id, len(ecken), len(me.loops)))
+            me.normals_split_custom_set(ecken)
         me.validate(clean_customdata=False)
         obj = bpy.data.objects.new(self.id, me)
         obj["tycoon"] = 1

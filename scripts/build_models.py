@@ -79,6 +79,7 @@ def bauen(ids=None):
     modelle = laden()
     import spez
     import bau
+    import schoen
     sc = bpy.context.scene
     wurzel = _collection("Tycoon", sc.collection)
     if ids is None:
@@ -113,6 +114,11 @@ def bauen(ids=None):
         off = platz(mid)
         obj.location = off
         coll.instance_offset = off
+        try:
+            schoen.ao_backen(obj, mid)
+        except Exception as e:  # noqa: BLE001
+            bericht.append({"id": mid, "fehler": "AO: %s: %s" % (type(e).__name__, e)})
+            continue
         for schl in ("punkte", "anker", "rahmen_punkte"):
             if schl in coll:
                 del coll[schl]

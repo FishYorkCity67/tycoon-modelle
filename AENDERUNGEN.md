@@ -3,6 +3,55 @@
 Neueste Einträge oben. Jeder Eintrag nennt die Dateien und die neuen bzw. geänderten ids.
 Vor jedem Push meldet `python3 pruefen.py` „alles in Ordnung“.
 
+## 2026-12-17 – Punkt 4: Schön-Modus
+
+**Neue Dateien**
+
+- `scripts/schoen.py`: der Schön-Modus. Er läuft bei jedem Bau automatisch mit und macht vier Dinge:
+  Materialtausch, Fasen, Normalen und AO-Bake.
+
+**Geänderte Dateien**
+
+- Alle 383 Modelle in allen 13 Dateien sind neu gebaut.
+  - Unverändert: ids, Größen (Bounding Box auf den mm genau), Ursprünge, Ausrichtung, `andockpunkte.json`
+    und `animationen.json`.
+  - Dreiecke: zusammen +6,7 % (166.536 → 177.766). Pro Modell sind es höchstens 30 % mehr, und alle
+    bleiben unter ihrer Grenze.
+- `scripts/bau.py`: `fertig()` ruft Materialtausch, Fasen und Normalen auf. Die Vorschau-Materialien dunkeln
+  mit AO ab (nur in Blender).
+- `scripts/build_models.py`: backt nach dem Bauen das AO.
+- `scripts/run.py`: kennt `"ao": false` im Auftrag für schnelle Probebauten.
+- `scripts/modelle_welt3.py`: Die Böden von `laden_1` und `laden_2` (Café, Terrakotta) sind `fliese`, der von
+  `laden_3` ist `marmor`.
+- `scripts/modelle_welt6.py`: Der Lobby-Boden von `hochhaus_eingang` ist `marmor`.
+- `README.md`: neuer Abschnitt „Schön-Modus“; Dreiecke und Materialien der Modelllisten sind neu erzeugt.
+- `previews/`: alle Vorschaubilder, jetzt mit Fasen und AO.
+- `blender/tycoon_modelle.blend`.
+
+**Was das Spiel wissen muss**
+
+- **Neue Materialtypen in bestehenden Modellen.** Sie stehen seit Punkt 1 in der Liste und kommen jetzt
+  wirklich vor:
+
+  | Material | Modelle |
+  |---|---|
+  | `asphalt` | `strasse_gerade`, `strasse_kurve`, `strasse_kreuzung`, `zebrastreifen` |
+  | `wasser` | `pfuetze`, `brunnen`, `pool` |
+  | `gummi` | `fahrrad_rad`, `pkw_rad`, `bus_rad`, `roller_rad`, `sportwagen_rad`, `lkw_rad` |
+  | `spiegel` | `glasfassade`, `hochhaus_eingang`, `hochhaus_etage` |
+  | `leder` | `buerostuhl`, Sattel am `fahrrad`, `sofa`, Hocker an der `bar`, Unterlage am `chefschreibtisch`, Polsterränder an `roulette_tisch`, `blackjack_tisch`, `poker_tisch` und `wuerfeltisch` |
+  | `fliese` | Boden von `laden_1` und `laden_2` |
+  | `marmor` | Boden von `laden_3` und der Lobby von `hochhaus_eingang` |
+
+  `laden_1`, `laden_2`, `laden_3` und `hochhaus_eingang` haben dadurch je ein Teil mehr.
+- **`ao`:** Jedes Teil hat jetzt `ao` (0–255 pro Ecke), außer in den Bodenplatten `pflaster`, `strasse_*`,
+  `zebrastreifen`, `gehweg` und `rasen`.
+  - Glas, Spiegelglas und leuchtende Flächen haben 255.
+  - Empfehlung: `ao / 255` aufs indirekte Licht, oder einfach Farbe × (0,35 + 0,65 × ao / 255).
+- **Normalen:** `nor` enthält die geglätteten Normalen (Auto-Smooth 35°) und die gehärteten Normalen der
+  Fasen. Das Spiel nimmt sie unverändert.
+- **Spiegelnde Böden** (`fliese`, `marmor`, `wasser`) liegen exakt waagerecht; `pruefen.py` prüft das.
+
 ## 2026-12-17 – Punkt 3: Zubereitung
 
 **Neue Dateien**

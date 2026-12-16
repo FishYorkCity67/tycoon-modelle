@@ -982,7 +982,7 @@ def hochhaus_etage(m):
 @modell("hochhaus_eingang")
 def hochhaus_eingang(m):
     """Erdgeschoss mit Lobby: Steinsockel, Steinband und Eckpfeiler. Der Eingang ist eine 2 m tiefe Nische über
-    vier Felder (vor die Fassade darf wegen der ±6-m-Grenze fast nichts ragen): Steinboden, Decke mit
+    vier Felder (vor die Fassade darf wegen der ±6-m-Grenze fast nichts ragen): Marmorboden, Decke mit
     Downlights, zwei Stützen, Pflanzkübel, Drehtür vor der hell erleuchteten Lobby; darüber der Schriftzug
     BYTE TOWER. Hinten ein Lieferanteneingang."""
     mt = hh_mats("#ffeac6", 1.2)
@@ -1016,7 +1016,7 @@ def hochhaus_eingang(m):
     wa, wb = -2 * HF, 2 * HF
     yn = -HH + 2.0                         # Glasfront hinten in der Nische
     yt = yn + 1.20                         # Rückwand der Lobby
-    m.rf("+z", 0.01, (wa, wb), (-HH, yt), stein)
+    m.rf("+z", 0.01, (wa, wb), (-HH, yt), M("marmor", "#d9d3c7"))
     m.rf("+x", wa, (-HH + 0.05, yt), (0.0, H_BR), stein)
     m.rf("-x", wb, (-HH + 0.05, yt), (0.0, H_BR), stein)
     m.rf("-z", H_BR, (wa, wb), (-HH + H_RUECK, yt), D)

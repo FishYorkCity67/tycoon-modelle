@@ -59,6 +59,8 @@ def main():
     gebaut = []
     ids = _ids(auftrag.get("bauen"))
     if ids:
+        import schoen
+        schoen.AO_AN = bool(auftrag.get("ao", True))
         bericht = build_models.bauen(ids)
         gebaut = [b["id"] for b in bericht if "fehler" not in b]
         erg["bau_fehler"] = [b for b in bericht if "fehler" in b]

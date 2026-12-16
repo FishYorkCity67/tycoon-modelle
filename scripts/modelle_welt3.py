@@ -220,7 +220,8 @@ def laden_1(m):
     stoff = M("stoff", "#8e7e6c")
     papier = M("schild", "#e6dfcf")
     d = DECAL
-    laden_huelle(m, mt, {"boden": dunkel, "decke": wand, "wand": wand, "schwelle": dunkel}, (dunkel, rahmen))
+    laden_huelle(m, mt, {"boden": M("fliese", "#5e5850"), "decke": wand, "wand": wand, "schwelle": dunkel},
+                (dunkel, rahmen))
     for xa, xb in ((-AB / 2, L_TUER[0]), (L_TUER[1], AB / 2)):
         m.quader((xa, AY - 0.03, 0.0), (xb, AY, 0.45), dunkel, fase=0.01, kanten="-y&+z", ohne="-z +y")
     for xa, xb in L_FENSTER:
@@ -281,7 +282,7 @@ def laden_1(m):
 @modell("laden_2")
 def laden_2(m):
     """Eingerichteter Laden (Café): frisch gestrichen, Markise mit Bogenvolant, Holzschild mit Leuchtschrift,
-    Schrift auf den Scheiben, Tür offen, Bank und Kundenstopper vor der Tür; innen Holzboden, Pendelleuchten,
+    Schrift auf den Scheiben, Tür offen, Bank und Kundenstopper vor der Tür; innen Terrakotta-Fliesen, Pendelleuchten,
     Wandregal und Tafel."""
     wand = M("beton", "#e2d9c6")
     rahmen = M("metall", "#8f9294")
@@ -291,7 +292,8 @@ def laden_2(m):
     holz = M("holz", "#8a5a36")
     mt = {"wand": wand, "rahmen": rahmen, "glas": glas, "dunkel": glas, "licht": licht}
     d = DECAL
-    laden_huelle(m, mt, {"boden": holz, "decke": wand, "wand": wand, "schwelle": rahmen}, (rahmen, rahmen))
+    laden_huelle(m, mt, {"boden": M("fliese", "#9c5f3f"), "decke": wand, "wand": wand, "schwelle": rahmen},
+                (rahmen, rahmen))
     for xa, xb in ((-AB / 2, L_TUER[0]), (L_TUER[1], AB / 2)):
         m.quader((xa, AY - 0.02, 0.0), (xb, AY, 0.30), rahmen, ohne="-z +y")
     for xa, xb in L_FENSTER:
@@ -368,7 +370,8 @@ def laden_3(m):
     gruen = M("pflanze", "#3e5f33")
     mt = {"wand": stein, "rahmen": gold, "glas": glas, "dunkel": glas, "licht": licht}
     d = DECAL
-    laden_huelle(m, mt, {"boden": stein, "decke": stein, "wand": stein, "schwelle": stein}, (stein, stein))
+    laden_huelle(m, mt, {"boden": M("marmor", "#e6dfd2"), "decke": stein, "wand": stein, "schwelle": stein},
+                (stein, stein))
     # Sockel, Pilaster mit Kapitell und Goldband
     for xa, xb in ((-AB / 2, L_TUER[0]), (L_TUER[1], AB / 2)):
         m.quader((xa, AY - 0.05, 0.0), (xb, AY, 0.40), stein, fase=0.015, kanten="-y&+z", ohne="-z +y")
