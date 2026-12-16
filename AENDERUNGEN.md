@@ -3,6 +3,69 @@
 Neueste Einträge oben. Jeder Eintrag nennt die Dateien und die neuen bzw. geänderten ids.
 Vor jedem Push meldet `python3 pruefen.py` „alles in Ordnung“.
 
+## 2026-12-17 – Punkt 3: Zubereitung
+
+**Neue Dateien**
+
+- `models_zubereitung.json`: 39 Modelle mit zusammen 10.022 Dreiecken (0,44 MB).
+- `models/<id>.json` und `previews/<id>.png` für alle 39 Modelle.
+- `scripts/modelle_zubereitung.py`: die Bau-Funktionen.
+
+**Geänderte Dateien**
+
+- `scripts/spez.py`: enthält die 39 Einträge.
+- `scripts/bau.py` und `scripts/check_models.py`: kennen die neue Art `werkzeug` (Ursprung im Griffpunkt).
+  Die Prüfung verlangt dafür, dass der Griffpunkt im Werkzeug liegt.
+- `scripts/modelle_zubehoer.py`: `waffel_basis` nimmt jetzt optional Farben an; `waffel` und die belegten
+  Waffeln sind unverändert.
+- `andockpunkte.json`: neuer Rahmen `espressomaschine`.
+- `README.md`: Liste, Andockteile und die Art `werkzeug` in der Ursprungstabelle.
+- `blender/tycoon_modelle.blend`.
+- Alle bestehenden Modelle sind unverändert.
+
+**Neue ids**
+
+- Waffelstand: `schneebesen`, `kelle`, `puderzucker_streuer`, `schoko_flasche`, `sahne_dose`,
+  `teigschuessel`, `teig_1`, `teig_2`, `teig_3`, `mehltuete`, `ei`, `eierkarton`, `milchtuete`,
+  `zuckertuete`, `waffel_teig`, `waffel_verbrannt`, `erdbeerschale`, `erdbeere`, `pappschale`,
+  `limo_flasche`, `treteimer`.
+- 3D-Druck: `spachtel`, `klebeband_roller`, `stuetzen`, `karton_offen`, `karton_zu`, `versandetikett`,
+  `filamentrolle`, `packtisch`.
+- Café: `siebtraeger`, `milchkaennchen`, `espressomaschine`, `espressomaschine_hebel`, `kaffeemuehle`,
+  `kuchenvitrine`, `tasse`, `tasse_kaffee`, `kuchenstueck`, `tablett`.
+
+**Was das Spiel wissen muss**
+
+- **Handwerkzeuge (Art `werkzeug`):** Das sind `schneebesen`, `kelle`, `puderzucker_streuer`,
+  `schoko_flasche`, `sahne_dose`, `spachtel`, `klebeband_roller`, `siebtraeger` und `milchkaennchen`.
+  - Der Ursprung liegt im Griffpunkt, der Mitte des Griffs, wo die Faust sitzt. Man hängt sie also direkt an
+    `<figur>_hand_l/_r`.
+  - Sie liegen oder stehen wie auf dem Tisch. Liegende zeigen mit dem Arbeitsende nach −Y; stehende (Streuer,
+    Flaschen, Dose, Kännchen) stehen aufrecht.
+  - Zum Ablegen auf einen Tisch schiebt man sie um ihre Unterkante (negatives z) nach oben.
+- **Teig:** `teig_1/2/3` haben denselben Ursprung wie `teigschuessel` und liegen genau in der Schüssel. Man
+  stellt sie also an dieselbe Stelle.
+  - `teig_1`: Zutaten (Milch, Mehlhaufen, zwei Eigelb).
+  - `teig_2`: halb verrührt.
+  - `teig_3`: glatt.
+- **Waffeln:** `waffel_teig` hat die Grundfläche der `waffel` (11 × 17 cm) und ist 12 mm hoch.
+  `waffel_verbrannt` hat dieselbe Form wie `waffel`.
+- **Espressomaschine:** zwei Hebel docken an, `espressomaschine_hebel` (rechte Gruppe, +X) und
+  `espressomaschine_hebel_2` (links).
+  - Der Ursprung jedes Hebels liegt in seiner Drehachse (längs X).
+  - In Ruhelage steht der Hebel oben, 25° nach vorn geneigt. Zum Ziehen dreht man positiv um +X, bis etwa
+    110°.
+  - Die Dampflanze sitzt rechts (+X), Heißwasser links. Bedienseite ist −Y.
+- **Etiketten:**
+  - `limo_flasche`: Das Etikett ist `schild` mit UV 0–1 einmal rundherum. u beginnt hinten (+Y) und läuft
+    gegen den Uhrzeigersinn von oben; die Mitte vorne ist u = 0,5. v läuft von unten nach oben.
+  - `versandetikett`: Die Oberseite ist `schild` mit u nach +X und v nach +Y. Es passt flach auf `karton_zu`
+    (z 0,15).
+- **Glas:** Vitrine, Mühlentrichter, Flasche und das Manometerglas sind `glas`. In den Vorschaubildern sind
+  sie durchsichtig (nur in Blender).
+- **Dreiecke:** höchstens 400 pro Teil. Größere Geräte: `espressomaschine` 841, `kuchenvitrine` 998,
+  `kaffeemuehle` 444, `packtisch` 340.
+
 ## 2026-12-16 – Punkt 2: Animationen
 
 **Neue Dateien**

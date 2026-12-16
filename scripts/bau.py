@@ -847,7 +847,7 @@ class Modell:
         art = spez.SPEZ.get(self.id, {}).get("art")
         if art in ("frei", "hoch"):
             self.zentrieren()
-        elif art in ("teil", "rad", "gelenk"):
+        elif art in ("teil", "rad", "gelenk", "werkzeug"):
             if self.ursprung is None:
                 raise ValueError("%s: Andockteil ohne drehpunkt()/gelenk()" % self.id)
             self.verschieben(-self.ursprung)

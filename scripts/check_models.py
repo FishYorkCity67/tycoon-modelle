@@ -235,6 +235,11 @@ def modell_pruefen(mid, m, rahmen=()):
         nahe(box[3], r, 0.0005, "X rechts")
         nahe(box[1], -r, 0.0005, "Y vorne")
         nahe(box[4], r, 0.0005, "Y hinten")
+    elif art == "werkzeug":
+        # Ursprung im Griffpunkt: muss im Werkzeug liegen
+        for i, achse in enumerate("XYZ"):
+            if not box[i] - 0.0005 <= 0.0 <= box[i + 3] + 0.0005:
+                fehler.append("Griffpunkt (Ursprung) liegt in %s außerhalb des Werkzeugs" % achse)
     elif art == "rad":
         nahe(cx, 0, 0.001, "Radmitte X")
         nahe(cy, 0, 0.001, "Radmitte Y")

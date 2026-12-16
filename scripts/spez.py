@@ -543,6 +543,83 @@ _LISTE = (
     ]
 )
 
+# --- Zubereitung (Prompt 2, Punkt 3) ---------------------------------------------------------------
+# werkzeug: Ursprung im Griffpunkt, liegend/stehend wie auf dem Tisch, Arbeitsende nach −Y
+BZ, ZK, ZG = B_ZUBEREITUNG, 400, 1500
+_LISTE += [
+    # Waffelstand
+    _m("schneebesen", "Schneebesen", BZ, DZ, "werkzeug", ZK, (0.064, 0.30, 0.064), tol=0.1,
+       hinweis="liegt längs Y, Drähte nach −Y; Griffpunkt Mitte Griff"),
+    _m("kelle", "Schöpfkelle", BZ, DZ, "werkzeug", ZK, (0.08, 0.32, 0.09), tol=0.12,
+       hinweis="Kopf Ø 8 cm vorne (−Y) auf dem Tisch, Stiel steigt nach hinten an; Griffpunkt im Stiel"),
+    _m("puderzucker_streuer", "Puderzucker-Streuer", BZ, DZ, "werkzeug", ZK, (0.065, 0.065, 0.12), tol=0.1,
+       hinweis="steht; Griffpunkt Mitte Dose"),
+    _m("schoko_flasche", "Schokosoße (Quetschflasche)", BZ, DZ, "werkzeug", ZK, (0.06, 0.06, 0.20), tol=0.1,
+       hinweis="steht, Tülle oben; Griffpunkt Mitte Flasche"),
+    _m("sahne_dose", "Sprühsahne", BZ, DZ, "werkzeug", ZK, (0.065, 0.065, 0.22), tol=0.1,
+       hinweis="steht, Sterntülle oben; Griffpunkt Mitte Dose"),
+    _m("teigschuessel", "Teigschüssel (Edelstahl)", BZ, DZ, "frei", ZK, (0.28, 0.28, 0.13), tol=0.05,
+       hinweis="Innenboden bei z 0,002; teig_1/2/3 haben denselben Ursprung"),
+    _m("teig_1", "Teig, Stufe 1: Zutaten", BZ, DZ, "hoch", ZK, N, z0=0.003,
+       hinweis="Milch, Mehlhaufen, zwei Eigelb; Ursprung wie teigschuessel"),
+    _m("teig_2", "Teig, Stufe 2: halb verrührt", BZ, DZ, "hoch", ZK, N, z0=0.003,
+       hinweis="klumpig mit Mehlschlieren; Ursprung wie teigschuessel"),
+    _m("teig_3", "Teig, Stufe 3: glatt", BZ, DZ, "hoch", ZK, N, z0=0.003,
+       hinweis="glatt mit Rührspur; Ursprung wie teigschuessel"),
+    _m("mehltuete", "Mehltüte 1 kg", BZ, DZ, "frei", ZK, (0.11, 0.07, 0.17), tol=0.08),
+    _m("ei", "Ei", BZ, DZ, "frei", ZK, (0.044, 0.058, 0.044), tol=0.1, hinweis="liegt längs Y"),
+    _m("eierkarton", "Eierkarton, offen, 6 Eier", BZ, DZ, "frei", ZK, (0.155, 0.21, 0.072), tol=0.08,
+       hinweis="Deckel liegt aufgeklappt hinten (+Y)"),
+    _m("milchtuete", "Milchtüte 1 l", BZ, DZ, "frei", ZK, (0.07, 0.07, 0.245), tol=0.08),
+    _m("zuckertuete", "Zuckertüte 1 kg", BZ, DZ, "frei", ZK, (0.095, 0.06, 0.165), tol=0.08),
+    _m("waffel_teig", "Waffelteig (roh, Waffelform)", BZ, DZ, "frei", ZK, (0.11, 0.17, 0.012), tol=0.25,
+       hinweis="gleiche Grundfläche wie waffel"),
+    _m("waffel_verbrannt", "Waffel, verbrannt", BZ, DZ, "frei", ZK, (0.11, 0.17, 0.025), tol=0.15,
+       hinweis="gleiche Form wie waffel"),
+    _m("erdbeerschale", "Erdbeerschale 500 g", BZ, DZ, "frei", ZK, (0.16, 0.11, 0.085), tol=0.12),
+    _m("erdbeere", "Erdbeere", BZ, DZ, "frei", ZK, (0.026, 0.036, 0.026), tol=0.2, hinweis="liegt, Spitze nach −Y"),
+    _m("pappschale", "Pappschale für Waffeln", BZ, DZ, "frei", ZK, (0.13, 0.19, 0.03), tol=0.08),
+    _m("limo_flasche", "Limonade 0,33 l", BZ, DZ, "frei", ZK, (0.062, 0.062, 0.215), tol=0.06,
+       hinweis="Etikett als schild mit UV 0–1 einmal rundherum (u ab hinten, gegen den Uhrzeigersinn von oben)"),
+    _m("treteimer", "Treteimer", BZ, DZ, "frei", ZK, (0.26, 0.32, 0.40), tol=0.08,
+       hinweis="Pedal vorne (−Y), Deckel-Scharnier hinten"),
+    # 3D-Druck
+    _m("spachtel", "Spachtel", BZ, DZ, "werkzeug", ZK, (0.05, 0.20, 0.022), tol=0.15,
+       hinweis="liegt, Klinge nach −Y; Griffpunkt Mitte Griff"),
+    _m("klebeband_roller", "Klebeband-Abroller", BZ, DZ, "werkzeug", ZK, (0.10, 0.15, 0.06), tol=0.12,
+       hinweis="liegt auf der Seite, Rolle vorne, Griff nach +Y; Griffpunkt im Griff"),
+    _m("stuetzen", "Stützstrukturen (abgelöst)", BZ, DZ, "frei", ZK, (0.06, 0.06, 0.04), tol=0.05),
+    _m("karton_offen", "Versandkarton, offen", BZ, DZ, "frei", ZK, N,
+       hinweis="Kasten 30 × 20 × 15 cm, Klappen nach außen offen"),
+    _m("karton_zu", "Versandkarton, zugeklebt", BZ, DZ, "frei", ZK, (0.30, 0.20, 0.15), tol=0.03),
+    _m("versandetikett", "Versandetikett 10 × 15 cm", BZ, DZ, "frei", ZK, (0.10, 0.15, 0.001), tol=0.03,
+       hinweis="Oberseite schild mit UV 0–1 (u nach +X, v nach +Y; oben im Bild = hinten); passt auf karton_zu "
+               "(z 0,15)"),
+    _m("filamentrolle", "Filamentrolle", BZ, DZ, "frei", ZK, (0.065, 0.20, 0.20), tol=0.05,
+       hinweis="steht auf dem Rand, Achse längs X"),
+    _m("packtisch", "Packtisch mit Waage und Kartons", BZ, DZ, "frei", ZG, (1.50, 0.75, 0.95), tol=0.05,
+       emit=(0.8,), hinweis="Arbeitsfläche bei z 0,90; Waage links, Kartons auf dem Boden darunter"),
+    # Café
+    _m("siebtraeger", "Siebträger", BZ, DZ, "werkzeug", ZK, (0.092, 0.25, 0.052), tol=0.12,
+       hinweis="liegt, Sieb nach −Y; Griffpunkt Mitte Griff"),
+    _m("milchkaennchen", "Milchkännchen", BZ, DZ, "werkzeug", ZK, (0.08, 0.125, 0.12), tol=0.12,
+       hinweis="steht, Ausguss nach −Y, Henkel +Y; Griffpunkt im Henkel"),
+    _m("espressomaschine", "Espressomaschine (2 Gruppen, Hebel)", BZ, DZ, "frei", ZG, (0.60, 0.55, 0.45), tol=0.06,
+       emit=(1.0,), hinweis="Bedienseite −Y; zwei Hebel docken an (espressomaschine_hebel, _hebel_2); "
+                            "Dampflanze rechts (+X)"),
+    _m("espressomaschine_hebel", "Hebel der Espressomaschine", BZ, DZ, "teil", ZK, N,
+       hinweis="Ursprung in der Drehachse (längs X); Ruhelage oben (25° nach vorn geneigt). Zum Ziehen positiv um "
+               "+X drehen (kippt nach vorn-unten), bis etwa 110°"),
+    _m("kaffeemuehle", "Kaffeemühle", BZ, DZ, "frei", 800, (0.20, 0.28, 0.56), tol=0.08, emit=(0.8,)),
+    _m("kuchenvitrine", "Kuchenvitrine mit 3 Kuchen", BZ, DZ, "frei", ZG, (0.80, 0.50, 0.50), tol=0.05,
+       emit=(1.2,)),
+    _m("tasse", "Tasse mit Untertasse", BZ, DZ, "frei", ZK, (0.14, 0.14, 0.075), tol=0.08, hinweis="Henkel rechts (+X)"),
+    _m("tasse_kaffee", "Cappuccino mit Latte-Art-Herz", BZ, DZ, "frei", ZK, (0.14, 0.14, 0.075), tol=0.08,
+       hinweis="wie tasse, Herz zeigt mit der Spitze nach −Y"),
+    _m("kuchenstueck", "Kuchenstück auf Teller", BZ, DZ, "frei", ZK, (0.16, 0.16, 0.09), tol=0.12),
+    _m("tablett", "Tablett", BZ, DZ, "frei", ZK, (0.45, 0.33, 0.02), tol=0.08),
+]
+
 # Menschen (eigene Dateien, Bau in modelle_menschen.py)
 for _f in MENSCHEN:
     _LISTE += _figur_teile(_f)

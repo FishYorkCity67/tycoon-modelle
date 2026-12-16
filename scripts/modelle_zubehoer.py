@@ -110,10 +110,10 @@ def waffeleisen_deckel(m):
 WAFFEL_H = 0.025
 
 
-def waffel_basis(m):
+def waffel_basis(m, teig_farbe="#b5772f", rippe_farbe="#ddab5a"):
     """Brüsseler Waffel 11 × 17 cm: dunklerer Boden (Taschen), helles Rippengitter mit Rand."""
-    teig = M("essen", "#b5772f")
-    rippe = M("essen", "#ddab5a")
+    teig = M("essen", teig_farbe)
+    rippe = M("essen", rippe_farbe)
     x, y, h0, h = 0.055, 0.085, 0.016, WAFFEL_H
     m.quader((-x, -y, 0.0), (x, y, h0), teig, ohne="-z")
     r = 0.008

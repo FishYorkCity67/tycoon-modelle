@@ -28,6 +28,7 @@ ohne Bilddateien und ohne fremde Modelle.
 | `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | 25 | 7.709 | 0,65 MB |
 | `models_menschen.json` | Menschen: Spieler, Kunden, Personal | 72 | 31.331 | 1,26 MB |
 | `models_menschen_2.json` | Menschen: Personal und Passanten | 72 | 31.515 | 1,28 MB |
+| `models_zubereitung.json` | Zubereitung: Waffelstand, 3D-Druck, Café | 39 | 10.022 | 0,44 MB |
 <!-- /DATEIEN -->
 
 Außerdem:
@@ -89,6 +90,7 @@ Figur 1,75 m, Tür 2,10 m, Stockwerk 3 m, Marktstand 2,5 m breit.
 | teil | Andockteil: Ursprung im Dreh- oder Gleitpunkt, in Ruhelage (geschlossen) gebaut | Tür, Deckel, Klappe, Rolltor |
 | rad | Radmitte, Achse entlang X, links und rechts gleich verwendbar | Autoräder |
 | gelenk | Figurteil: Ursprung im Gelenk (Hals, Schulter, Hüfte) | `spieler1_arm_l` |
+| werkzeug | Handwerkzeug: Ursprung im Griffpunkt (Mitte des Griffs, wo die Faust sitzt), so liegend oder stehend wie auf dem Tisch; das Arbeitsende zeigt nach −Y | `schneebesen`, `kelle`, `siebtraeger` |
 
 Wegen der ±6-m-Grenze sind hohe Gebäude Stockwerk-Stücke, die das Spiel stapelt (z. B. `hochhaus_eingang`,
 beliebig viele `hochhaus_etage`, `hochhaus_dach`).
@@ -278,6 +280,8 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 | `limousine` | `pkw_rad_2` (= `pkw_rad`) | -0,810, -1,617, 0,314 | Rad |
 | `limousine` | `pkw_rad_3` (= `pkw_rad`) | 0,810, 1,603, 0,314 | Rad |
 | `limousine` | `pkw_rad_4` (= `pkw_rad`) | -0,810, 1,603, 0,314 | Rad |
+| `espressomaschine` | `espressomaschine_hebel` | 0,140, -0,246, 0,355 | beweglich |
+| `espressomaschine` | `espressomaschine_hebel_2` (= `espressomaschine_hebel`) | -0,140, -0,246, 0,355 | beweglich |
 | `spieler1` | `spieler1_arm_l` | 0,180, 0,004, 1,429 | Gelenk |
 | `spieler1` | `spieler1_arm_r` | -0,180, 0,004, 1,429 | Gelenk |
 | `spieler1` | `spieler1_auge` (= `?`) | 0,000, -0,097, 1,663 | wechselbar |
@@ -619,7 +623,7 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 ## Modelle
 
 <!-- MODELLE -->
-344 von 344 Modellen gebaut, zusammen 156.514 Dreiecke.
+383 von 383 Modellen gebaut, zusammen 166.536 Dreiecke.
 
 ### Figuren: Taube (`models.json`)
 
@@ -1097,6 +1101,50 @@ Figuren zusammen (Summe der Teile, Grenze 3.000):
 - `einkaeuferin` – Passantin: Einkäuferin mit Stoffbeutel: 2.509 Dreiecke (Grenze 3.000)
 - `herr_hut` – Passant: älterer Herr mit Mantel und Hut: 2.706 Dreiecke (Grenze 3.000)
 - `studentin` – Passantin: Studentin mit Rucksack: 2.696 Dreiecke (Grenze 3.000)
+
+### Zubereitung: Waffelstand, 3D-Druck, Café (`models_zubereitung.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/schneebesen.png" width="110" alt="schneebesen"> | **Schneebesen**<br>`schneebesen` | 320 / 400 | 0,059 × 0,304 × 0,059<br>(liegt längs Y, Drähte nach −Y; Griffpunkt Mitte Griff) | metall, plastik |
+| <img src="previews/kelle.png" width="110" alt="kelle"> | **Schöpfkelle**<br>`kelle` | 228 / 400 | 0,080 × 0,321 × 0,082<br>(Kopf Ø 8 cm vorne (−Y) auf dem Tisch, Stiel steigt nach hinten an; Griffpunkt im Stiel) | metall |
+| <img src="previews/puderzucker_streuer.png" width="110" alt="puderzucker_streuer"> | **Puderzucker-Streuer**<br>`puderzucker_streuer` | 266 / 400 | 0,064 × 0,064 × 0,121<br>(steht; Griffpunkt Mitte Dose) | metall |
+| <img src="previews/schoko_flasche.png" width="110" alt="schoko_flasche"> | **Schokosoße (Quetschflasche)**<br>`schoko_flasche` | 288 / 400 | 0,058 × 0,058 × 0,200<br>(steht, Tülle oben; Griffpunkt Mitte Flasche) | plastik |
+| <img src="previews/sahne_dose.png" width="110" alt="sahne_dose"> | **Sprühsahne**<br>`sahne_dose` | 312 / 400 | 0,062 × 0,062 × 0,220<br>(steht, Sterntülle oben; Griffpunkt Mitte Dose) | lack, metall, plastik |
+| <img src="previews/teigschuessel.png" width="110" alt="teigschuessel"> | **Teigschüssel (Edelstahl)**<br>`teigschuessel` | 352 / 400 | 0,28 × 0,28 × 0,13<br>(Innenboden bei z 0,002; teig_1/2/3 haben denselben Ursprung) | metall |
+| <img src="previews/teig_1.png" width="110" alt="teig_1"> | **Teig, Stufe 1: Zutaten**<br>`teig_1` | 262 / 400 | 0,214 × 0,214 × 0,059<br>(Milch, Mehlhaufen, zwei Eigelb; Ursprung wie teigschuessel) | essen |
+| <img src="previews/teig_2.png" width="110" alt="teig_2"> | **Teig, Stufe 2: halb verrührt**<br>`teig_2` | 192 / 400 | 0,234 × 0,234 × 0,050<br>(klumpig mit Mehlschlieren; Ursprung wie teigschuessel) | essen |
+| <img src="previews/teig_3.png" width="110" alt="teig_3"> | **Teig, Stufe 3: glatt**<br>`teig_3` | 224 / 400 | 0,242 × 0,242 × 0,054<br>(glatt mit Rührspur; Ursprung wie teigschuessel) | essen |
+| <img src="previews/mehltuete.png" width="110" alt="mehltuete"> | **Mehltüte 1 kg**<br>`mehltuete` | 94 / 400 | 0,112 × 0,072 × 0,170 | lack, plastik |
+| <img src="previews/ei.png" width="110" alt="ei"> | **Ei**<br>`ei` | 120 / 400 | 0,042 × 0,058 × 0,044<br>(liegt längs Y) | essen |
+| <img src="previews/eierkarton.png" width="110" alt="eierkarton"> | **Eierkarton, offen, 6 Eier**<br>`eierkarton` | 350 / 400 | 0,156 × 0,209 × 0,072<br>(Deckel liegt aufgeklappt hinten (+Y)) | essen, stoff |
+| <img src="previews/milchtuete.png" width="110" alt="milchtuete"> | **Milchtüte 1 l**<br>`milchtuete` | 70 / 400 | 0,072 × 0,072 × 0,245 | lack, plastik |
+| <img src="previews/zuckertuete.png" width="110" alt="zuckertuete"> | **Zuckertüte 1 kg**<br>`zuckertuete` | 46 / 400 | 0,098 × 0,062 × 0,165 | lack, plastik |
+| <img src="previews/waffel_teig.png" width="110" alt="waffel_teig"> | **Waffelteig (roh, Waffelform)**<br>`waffel_teig` | 150 / 400 | 0,112 × 0,172 × 0,012<br>(gleiche Grundfläche wie waffel) | essen |
+| <img src="previews/waffel_verbrannt.png" width="110" alt="waffel_verbrannt"> | **Waffel, verbrannt**<br>`waffel_verbrannt` | 145 / 400 | 0,110 × 0,170 × 0,026<br>(gleiche Form wie waffel) | essen |
+| <img src="previews/erdbeerschale.png" width="110" alt="erdbeerschale"> | **Erdbeerschale 500 g**<br>`erdbeerschale` | 300 / 400 | 0,160 × 0,110 × 0,076 | essen, plastik |
+| <img src="previews/erdbeere.png" width="110" alt="erdbeere"> | **Erdbeere**<br>`erdbeere` | 102 / 400 | 0,025 × 0,040 × 0,024<br>(liegt, Spitze nach −Y) | essen, pflanze |
+| <img src="previews/pappschale.png" width="110" alt="pappschale"> | **Pappschale für Waffeln**<br>`pappschale` | 92 / 400 | 0,130 × 0,190 × 0,030 | holz, lack |
+| <img src="previews/limo_flasche.png" width="110" alt="limo_flasche"> | **Limonade 0,33 l**<br>`limo_flasche` | 348 / 400 | 0,062 × 0,064 × 0,215<br>(Etikett als schild mit UV 0–1 einmal rundherum (u ab hinten, gegen den Uhrzeigersinn von oben)) | essen, glas, metall, schild |
+| <img src="previews/treteimer.png" width="110" alt="treteimer"> | **Treteimer**<br>`treteimer` | 276 / 400 | 0,26 × 0,32 × 0,40<br>(Pedal vorne (−Y), Deckel-Scharnier hinten) | metall, plastik |
+| <img src="previews/spachtel.png" width="110" alt="spachtel"> | **Spachtel**<br>`spachtel` | 68 / 400 | 0,050 × 0,200 × 0,022<br>(liegt, Klinge nach −Y; Griffpunkt Mitte Griff) | metall, plastik |
+| <img src="previews/klebeband_roller.png" width="110" alt="klebeband_roller"> | **Klebeband-Abroller**<br>`klebeband_roller` | 266 / 400 | 0,096 × 0,153 × 0,058<br>(liegt auf der Seite, Rolle vorne, Griff nach +Y; Griffpunkt im Griff) | holz, metall, plastik |
+| <img src="previews/stuetzen.png" width="110" alt="stuetzen"> | **Stützstrukturen (abgelöst)**<br>`stuetzen` | 200 / 400 | 0,060 × 0,060 × 0,040 | plastik |
+| <img src="previews/karton_offen.png" width="110" alt="karton_offen"> | **Versandkarton, offen**<br>`karton_offen` | 102 / 400 | 0,37 × 0,27 × 0,24<br>(Kasten 30 × 20 × 15 cm, Klappen nach außen offen) | holz, lack |
+| <img src="previews/karton_zu.png" width="110" alt="karton_zu"> | **Versandkarton, zugeklebt**<br>`karton_zu` | 60 / 400 | 0,30 × 0,20 × 0,15 | holz, lack, plastik |
+| <img src="previews/versandetikett.png" width="110" alt="versandetikett"> | **Versandetikett 10 × 15 cm**<br>`versandetikett` | 12 / 400 | 0,100 × 0,150 × 0,001<br>(Oberseite schild mit UV 0–1 (u nach +X, v nach +Y; oben im Bild = hinten); passt auf karton_zu (z 0,15)) | plastik, schild |
+| <img src="previews/filamentrolle.png" width="110" alt="filamentrolle"> | **Filamentrolle**<br>`filamentrolle` | 288 / 400 | 0,066 × 0,196 × 0,200<br>(steht auf dem Rand, Achse längs X) | plastik |
+| <img src="previews/packtisch.png" width="110" alt="packtisch"> | **Packtisch mit Waage und Kartons**<br>`packtisch` | 340 / 1500 | 1,50 × 0,75 × 0,95<br>(Arbeitsfläche bei z 0,90; Waage links, Kartons auf dem Boden darunter) | holz, lack, leuchtend, metall, plastik |
+| <img src="previews/siebtraeger.png" width="110" alt="siebtraeger"> | **Siebträger**<br>`siebtraeger` | 376 / 400 | 0,092 × 0,251 × 0,051<br>(liegt, Sieb nach −Y; Griffpunkt Mitte Griff) | chrom, plastik |
+| <img src="previews/milchkaennchen.png" width="110" alt="milchkaennchen"> | **Milchkännchen**<br>`milchkaennchen` | 268 / 400 | 0,080 × 0,121 × 0,127<br>(steht, Ausguss nach −Y, Henkel +Y; Griffpunkt im Henkel) | essen, metall |
+| <img src="previews/espressomaschine.png" width="110" alt="espressomaschine"> | **Espressomaschine (2 Gruppen, Hebel)**<br>`espressomaschine` | 841 / 1500 | 0,60 × 0,55 × 0,45<br>(Bedienseite −Y; zwei Hebel docken an (espressomaschine_hebel, _hebel_2); Dampflanze rechts (+X)) | chrom, glas, keramik, lack, leuchtend, metall, plastik |
+| <img src="previews/espressomaschine_hebel.png" width="110" alt="espressomaschine_hebel"> | **Hebel der Espressomaschine**<br>`espressomaschine_hebel` | 120 / 400 | 0,044 × 0,160 × 0,304<br>(Ursprung in der Drehachse (längs X); Ruhelage oben (25° nach vorn geneigt). Zum Ziehen positiv um +X drehen (kippt nach vorn-unten), bis etwa 110°) | chrom, plastik |
+| <img src="previews/kaffeemuehle.png" width="110" alt="kaffeemuehle"> | **Kaffeemühle**<br>`kaffeemuehle` | 444 / 800 | 0,20 × 0,28 × 0,56 | chrom, essen, glas, lack, leuchtend, plastik |
+| <img src="previews/kuchenvitrine.png" width="110" alt="kuchenvitrine"> | **Kuchenvitrine mit 3 Kuchen**<br>`kuchenvitrine` | 998 / 1500 | 0,80 × 0,50 × 0,50 | chrom, essen, glas, holz, keramik, leuchtend |
+| <img src="previews/tasse.png" width="110" alt="tasse"> | **Tasse mit Untertasse**<br>`tasse` | 348 / 400 | 0,140 × 0,140 × 0,075<br>(Henkel rechts (+X)) | keramik |
+| <img src="previews/tasse_kaffee.png" width="110" alt="tasse_kaffee"> | **Cappuccino mit Latte-Art-Herz**<br>`tasse_kaffee` | 340 / 400 | 0,140 × 0,140 × 0,075<br>(wie tasse, Herz zeigt mit der Spitze nach −Y) | essen, keramik |
+| <img src="previews/kuchenstueck.png" width="110" alt="kuchenstueck"> | **Kuchenstück auf Teller**<br>`kuchenstueck` | 322 / 400 | 0,160 × 0,156 × 0,096 | essen, keramik, pflanze |
+| <img src="previews/tablett.png" width="110" alt="tablett"> | **Tablett**<br>`tablett` | 92 / 400 | 0,450 × 0,330 × 0,020 | holz |
 <!-- /MODELLE -->
 
 ## Animationen
