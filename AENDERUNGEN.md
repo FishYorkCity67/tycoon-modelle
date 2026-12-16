@@ -3,6 +3,34 @@
 Neueste Einträge oben. Jeder Eintrag nennt die Dateien und die neuen bzw. geänderten ids.
 Vor jedem Push meldet `python3 pruefen.py` „alles in Ordnung“.
 
+## 2026-12-17 – Punkt 5: Texturen
+
+**Neue Dateien**
+
+- `texturen/`: 30 Bilder, für jedes der zehn Materialien `<mat>_farbe.jpg`, `<mat>_normal.jpg` und
+  `<mat>_rau.jpg`.
+  - Die Materialien: `holz, stein, beton, asphalt, stoff, fliese, marmor, metall, leder, pflanze`.
+  - Jedes Bild hat 512 × 512 Pixel, JPG mit Qualität 85, ist nahtlos kachelbar und 4–111 KB groß.
+- `texturen/texturen.json`: `meter` und `staerke` pro Material.
+- `scripts/texturen.py`: macht aus den ambientCG-Paketen die Spielbilder (reines Python mit Pillow und
+  numpy).
+
+**Geänderte Dateien**
+
+- `QUELLEN.md`: Quelle und Lizenz jeder Textur (ambientCG, CC0 1.0).
+- `README.md`: neuer Abschnitt „Texturen“ mit Formeln für das Spiel; `texturen/` in der Dateiliste.
+- Keine Modelle, ids oder Andockpunkte geändert.
+
+**Was das Spiel wissen muss**
+
+- **Farbe:** `<mat>_farbe.jpg` ist reine Struktur in Graustufen mit Mittelwert 128. Die Farbe selbst kommt
+  weiter aus `farbe`. Vorschlag: `farbe × (1 + staerke × (2 × t − 1))`, dann bleibt die Farbe im Mittel
+  unverändert.
+- **Normal-Map:** `<mat>_normal.jpg` ist im OpenGL-Format (Grün = +v), im Tangentenraum der Box-Projektion.
+- **Rauheit:** `<mat>_rau.jpg`, Weiß = rau.
+- **Maßstab:** Die UV der texturierten Materialien sind in Metern, also gilt Bildkoordinate = `uv / meter`.
+  Die Fliese hat 4 × 4 Platten pro Kachel; bei `meter` 1,2 ist jede Platte 30 cm groß.
+
 ## 2026-12-17 – Punkt 4: Schön-Modus
 
 **Neue Dateien**

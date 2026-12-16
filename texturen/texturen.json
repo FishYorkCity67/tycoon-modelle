@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "texturen": {
+    "holz": {
+      "meter": 0.8,
+      "staerke": 0.7
+    },
+    "stein": {
+      "meter": 0.5,
+      "staerke": 0.5
+    },
+    "beton": {
+      "meter": 2.0,
+      "staerke": 0.6
+    },
+    "asphalt": {
+      "meter": 1.5,
+      "staerke": 0.7
+    },
+    "stoff": {
+      "meter": 0.15,
+      "staerke": 0.6
+    },
+    "fliese": {
+      "meter": 1.2,
+      "staerke": 0.8
+    },
+    "marmor": {
+      "meter": 1.2,
+      "staerke": 0.5
+    },
+    "metall": {
+      "meter": 0.5,
+      "staerke": 0.4
+    },
+    "leder": {
+      "meter": 0.25,
+      "staerke": 0.6
+    },
+    "pflanze": {
+      "meter": 0.6,
+      "staerke": 0.8
+    }
+  }
+}

@@ -20,5 +20,25 @@ Netze, Scans oder Vorlagen eingebunden.
 
 ## Texturen (`texturen/`)
 
-Folgt mit Punkt 5. Erlaubt sind nur CC0 (ambientCG, Poly Haven) oder selbst gebacken; jede Datei wird hier
-mit Quelle und Lizenz eingetragen.
+Alle zehn Materialien stammen von **ambientCG** (https://ambientcg.com). Lizenz: **CC0 1.0 Universal**
+(gemeinfrei, keine Namensnennung nötig; Hinweis: https://docs.ambientcg.com/license/).
+
+- **Verwendet:** jeweils das 1K-JPG-Paket, daraus `Color`, `NormalGL` und `Roughness`.
+- **Verarbeitung:** `scripts/texturen.py` verkleinert auf 512 × 512, so dass die Bilder kachelbar bleiben.
+  - Die Farbe wird zu reiner Struktur: Graustufen, großflächige Helligkeitsunterschiede herausgefiltert,
+    Mittelwert 128.
+  - Die Normal-Map wird neu normiert.
+- **Nicht im Repo:** die Pakete in voller Größe.
+
+| Material | ambientCG-Id | Seite |
+|---|---|---|
+| `holz` | Wood066 | https://ambientcg.com/view?id=Wood066 |
+| `stein` | Granite002B | https://ambientcg.com/view?id=Granite002B |
+| `beton` | Concrete034 | https://ambientcg.com/view?id=Concrete034 |
+| `asphalt` | Asphalt031 | https://ambientcg.com/view?id=Asphalt031 |
+| `stoff` | Fabric030 | https://ambientcg.com/view?id=Fabric030 |
+| `fliese` | Tiles002 | https://ambientcg.com/view?id=Tiles002 |
+| `marmor` | Marble012 | https://ambientcg.com/view?id=Marble012 |
+| `metall` | Metal009 | https://ambientcg.com/view?id=Metal009 |
+| `leder` | Leather037 | https://ambientcg.com/view?id=Leather037 |
+| `pflanze` | Grass004 | https://ambientcg.com/view?id=Grass004 |

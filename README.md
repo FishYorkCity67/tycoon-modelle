@@ -6,10 +6,11 @@ Fahrzeuge, ein Stadt-Baukasten und Wetter-Kleinkram.
 
 Stil: realistisches Low-Poly. Echte Proportionen, flache Flächen, gedeckte natürliche Farben, aber viele
 Details (Schilder, Kabel, Blumentöpfe, Mülleimer, Risse, Graffiti, Pappkartons, Preistafeln). Details entstehen
-aus wenigen Dreiecken: Fasen, eigene Teile, Farben. Keine Fototexturen.
+aus wenigen Dreiecken: Fasen, eigene Teile, Farben. Die Farbe kommt immer aus `farbe`; für zehn Materialien
+gibt es zusätzlich kachelbare Strukturtexturen (Maserung, Fugen, Körnung), die das Spiel darüberlegen kann.
 
 Gebaut mit Blender 5.2 + Claude Code. Jedes Modell entsteht per Skript aus einfachen Formen (bmesh/bpy),
-ohne Bilddateien und ohne fremde Modelle.
+ohne Bilddateien und ohne fremde Modelle. Die Texturen stammen von ambientCG (CC0).
 
 ## Dateien
 
@@ -38,6 +39,7 @@ Außerdem:
 | `andockpunkte.json` | wo bewegliche und wechselbare Teile an ihrem Rahmen sitzen (Türen, Deckel, Räder, Tiergelenke) |
 | `andockpunkte_menschen.json` | Gelenke und Punkte der Menschen (14 pro Figur, siehe unten) |
 | `animationen.json` | 19 Animationen für alle Menschen, nur Gelenkdrehungen (siehe „Animationen“) |
+| `texturen/` | 30 Texturen (je Farbe, Normal, Rauheit für zehn Materialien) und `texturen.json` (siehe „Texturen“) |
 | `QUELLEN.md` | Herkunft und Lizenz von allem, was nicht Modell für Modell hier gebaut ist |
 | `pruefen.py` | prüft alle Dateien gegen alle Regeln, ohne Blender: `python3 pruefen.py` |
 | `AENDERUNGEN.md` | was sich wann geändert hat (Dateien, neue und geänderte ids) |
@@ -1295,6 +1297,50 @@ Alle Modelle sind „schön“ gebaut. Ids, Größen, Ursprünge und Ausrichtung
     ganze 8-m-Bodenplatte einfärben.
   - Im Spiel gehört `ao / 255` aufs indirekte Licht (Himmel, Umgebung), nicht auf die Sonne. Einfacher geht
     es, wenn man die ganze Farbe mit `0,35 + 0,65 × ao / 255` malnimmt.
+
+## Texturen
+
+`texturen/` enthält für zehn Materialien je drei Bilder: 512 × 512 Pixel, JPG mit Qualität 85, nahtlos
+kachelbar, je höchstens 150 KB.
+
+| Datei | Inhalt |
+|---|---|
+| `<mat>_farbe.jpg` | nur Struktur in Graustufen, Mittelwert 128 (Maserung, Fugen, Körnung; keine eigene Farbe) |
+| `<mat>_normal.jpg` | Normal-Map im OpenGL-Format (Grün zeigt nach +v) |
+| `<mat>_rau.jpg` | Rauheit, Weiß = rau |
+
+Materialien: `holz, stein, beton, asphalt, stoff, fliese, marmor, metall, leder, pflanze`. Alle anderen
+Materialien (`lack`, `glas`, `chrom` …) bleiben einfarbig.
+
+`texturen/texturen.json` gibt pro Material zwei Werte an:
+
+- `meter` (0,1–4): wie viele Meter eine Kachel abdeckt. Alle texturierten Materialien haben UV in Metern
+  (Box-Projektion, 1 UV = 1 m), also gilt Bildkoordinate = `uv / meter`.
+- `staerke` (0–1): wie stark Struktur und Normal-Map wirken.
+
+| Material | meter | staerke | Quelle (CC0) |
+|---|---:|---:|---|
+| `holz` | 0,8 | 0,7 | Wood066 |
+| `stein` | 0,5 | 0,5 | Granite002B |
+| `beton` | 2,0 | 0,6 | Concrete034 |
+| `asphalt` | 1,5 | 0,7 | Asphalt031 |
+| `stoff` | 0,15 | 0,6 | Fabric030 |
+| `fliese` | 1,2 | 0,8 | Tiles002 (4 × 4 Fliesen zu 30 cm) |
+| `marmor` | 1,2 | 0,5 | Marble012 |
+| `metall` | 0,5 | 0,4 | Metal009 (gebürstet, Strich entlang u) |
+| `leder` | 0,25 | 0,6 | Leather037 |
+| `pflanze` | 0,6 | 0,8 | Grass004 |
+
+So kann das Spiel sie einsetzen (`s` = `staerke`, `t` = Bildwert 0–1):
+
+- **Farbe:** `farbe × (1 + s × (2 × t_farbe − 1))`. Weil der Mittelwert 128 ist, bleibt die Farbe im Mittel
+  genau `farbe`.
+- **Normale:** die Normal-Map im Tangentenraum der Box-Projektion (u, v, Flächennormale), mit `s` zur flachen
+  Normale hin abgeschwächt.
+- **Rauheit:** die Rauheit des Materials mal `(1 + s × (2 × t_rau − 1))`, begrenzt auf 0–1.
+
+Neu erzeugen: `python3 -I scripts/texturen.py <ordner> [zielordner]`. `<ordner>` enthält pro Material die
+entpackten 1K-JPG-Pakete von ambientCG (siehe QUELLEN.md). Die Pakete selbst liegen nicht im Repo.
 
 ## Annahmen
 
