@@ -16,8 +16,8 @@ ohne Bilddateien und ohne fremde Modelle.
 <!-- DATEIEN -->
 | Datei | Inhalt | Modelle | Dreiecke | Größe |
 |---|---|---:|---:|---:|
-| `models.json` | Figuren: Spieler, erste Kunden, Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 78 | 31.662 | 2,05 MB |
-| `models_figuren.json` | Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund | 78 | 17.968 | 0,81 MB |
+| `models.json` | Figuren: Taube; Welt 1: Startzimmer; Welt 1: Straße; Welt 1: Marktplatz; Welt 1: Waffelstände; Welt 1: Zubehör; Fahrrad und Verkehr | 60 | 27.271 | 1,86 MB |
+| `models_figuren.json` | Figuren: Hund | 6 | 687 | 0,04 MB |
 | `models_welt2.json` | Welt 2: Garage mit 3D-Druckern | 23 | 6.403 | 0,43 MB |
 | `models_welt3.json` | Welt 3: Laden und Foodtruck | 10 | 7.391 | 0,51 MB |
 | `models_welt4.json` | Welt 4: Büro | 11 | 6.074 | 0,41 MB |
@@ -26,13 +26,18 @@ ohne Bilddateien und ohne fremde Modelle.
 | `models_wohnen.json` | Wohnen | 20 | 10.282 | 0,68 MB |
 | `models_fahrzeuge.json` | Fahrzeuge | 7 | 5.272 | 0,38 MB |
 | `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | 25 | 7.709 | 0,65 MB |
+| `models_menschen.json` | Menschen: Spieler, Kunden, Personal | 72 | 31.331 | 1,26 MB |
+| `models_menschen_2.json` | Menschen: Personal und Passanten | 72 | 31.515 | 1,28 MB |
 <!-- /DATEIEN -->
 
 Außerdem:
 
 | Datei | Inhalt |
 |---|---|
-| `andockpunkte.json` | wo bewegliche und wechselbare Teile an ihrem Rahmen sitzen (Türen, Deckel, Räder, Figurgelenke) |
+| `andockpunkte.json` | wo bewegliche und wechselbare Teile an ihrem Rahmen sitzen (Türen, Deckel, Räder, Tiergelenke) |
+| `andockpunkte_menschen.json` | Gelenke und Punkte der Menschen (14 pro Figur, siehe unten) |
+| `pruefen.py` | prüft alle Dateien gegen alle Regeln, ohne Blender: `python3 pruefen.py` |
+| `AENDERUNGEN.md` | was sich wann geändert hat (Dateien, neue und geänderte ids) |
 | `models/<id>.json` | jedes Modell einzeln, gleiches Format wie die großen Dateien |
 | `previews/<id>.png` | Vorschaubild 512 × 512 bei Tageslicht |
 | `blender/tycoon_modelle.blend` | die Blender-Datei, jedes Modell in einer Collection mit dem Namen der id |
@@ -51,16 +56,22 @@ denselben Aufbau und können einfach nacheinander geladen werden.
 ```
 
 - **id:** `a–z`, `0–9`, `_`, höchstens 24 Zeichen.
-- **`teile`:** 1 bis 6 pro Modell; ein Teil = ein Material + eine Farbe.
+- **`teile`:** 1 bis 8 pro Modell; ein Teil = ein Material + eine Farbe.
 - **`mat`:** eins von `holz, metall, lack, plastik, keramik, chrom, stoff, pflanze, glas, leuchtend, schild,
-  stein, beton, essen, gold`.
+  stein, beton, essen, gold` und neu `spiegel, wasser, fliese, marmor, asphalt, gummi, leder, haut, haare`
+  (im Schnell-Modus nimmt das Spiel dafür ein ähnliches altes Material).
 - **`farbe`:** `#rrggbb` (sRGB).
 - **`emit`:** Leuchtstärke 0 … 3, nur bei `leuchtend` größer als 0. Alles, was nachts leuchtet (Fenster,
   Lampen, Bildschirme, Leuchtschrift), ist ein eigenes Teil mit `leuchtend`.
 - **`pos`:** Millimeter als ganze Zahlen, Blender-Koordinaten (Z oben), jeder Wert zwischen −6000 und 6000.
 - **`nor`:** Normale pro Ecke, ganze Zahlen −127 … 127.
 - **`uv`:** × 1000 als ganze Zahlen.
-- **`idx`:** Dreiecke, Ecken gegen den Uhrzeigersinn von außen gesehen.
+- **`idx`:** Dreiecke, Ecken gegen den Uhrzeigersinn von außen gesehen; höchstens 65.000 Ecken pro Teil.
+- **`rolle`** (optional, nur Menschen): `haut, haare, oberteil, hose, schuhe, akzent`. Das Spiel färbt
+  diese Teile pro Person um; `farbe` ist die Vorgabe. Teile ohne `rolle` (Sohlen, Taschen, Brillen,
+  Schmuck, Augen) behalten ihre Farbe.
+- **`ao`** (optional): Umgebungsverdeckung pro Ecke, ganze Zahlen 0 … 255 (255 = volles Licht), gleiche
+  Reihenfolge wie `pos`.
 
 ### Achsen, Maßstab, Ursprung
 
@@ -99,6 +110,15 @@ beliebig viele `hochhaus_etage`, `hochhaus_dach`).
 | `beton` | Wände, Sockel, Treppen, Fahrbahn | Meter |
 | `essen` | Waffeln, Obst, Getränke | Meter |
 | `gold` | Münzen, Ketten, Pokale, Casino-Zierde | Meter |
+| `spiegel` | verspiegelte Glasfassaden, Spiegel | Meter |
+| `wasser` | Pfützen, Brunnen, Pool | Meter |
+| `fliese` | Fliesenböden (Casino, Café, Büro) | Meter |
+| `marmor` | Marmorböden und -platten | Meter |
+| `asphalt` | Straßen | Meter |
+| `gummi` | Reifen, Schuhsohlen | Meter |
+| `leder` | Sitze, Taschen, Lederschuhe | Meter |
+| `haut` | Haut der Menschen (immer mit `rolle: "haut"`) | Meter |
+| `haare` | Haare und Bärte der Menschen (immer mit `rolle: "haare"`) | Meter |
 
 UV 0–1: jede Fläche (bzw. jede zusammenhängende Flächengruppe in einer Blickrichtung) geht über das ganze
 Bild, u nach rechts, v nach oben, wie ein Betrachter vor der Fläche sie sieht. So kann das Spiel Text oder
@@ -108,17 +128,25 @@ einen Bildschirminhalt darauf zeichnen.
 
 `andockpunkte.json`: `{"rahmen_id": {"teil_id": [x, y, z]}}` in Metern, im Raum des Rahmens. Das Spiel setzt
 den Ursprung des Teils auf diesen Punkt; Drehungen gibt es keine, jedes Teil ist in Ruhelage gebaut und wird
-vom Spiel um seinen Ursprung gedreht oder verschoben. Höchstens 6 Teile pro Rahmen.
+vom Spiel um seinen Ursprung gedreht oder verschoben. Höchstens 16 Punkte pro Rahmen, Schlüssel bis 32
+Zeichen.
 
 - **Kopien:** kommt dasselbe Modell mehrmals vor, heißen die Schlüssel `<id>`, `<id>_2`, `<id>_3`, …
   (z. B. vier Räder `pkw_rad` … `pkw_rad_4`).
 - **Fahrzeuge:** die Karosserie schwebt ohne Räder; erst mit den Rädern an ihren Punkten steht alles auf Z = 0.
-- **Figuren:** der Rahmen ist der Figurtyp (z. B. `spieler1`), ohne eigenes Modell. Die Teile heißen
-  `<figur>_<teil>`: `kopf` (Hals), `rumpf` (Hüfte), `arm_l`/`arm_r` (Schulter), `bein_l`/`bein_r` (Hüfte).
-  `_l` ist die eigene linke Seite der Figur; sie schaut nach −Y, also liegt links bei +X. Zusammengesetzt
-  steht die Figur auf Z = 0, mittig, Arme hängend, Beine gerade. Arme und Beine sind am Gelenk geschlossen
-  und reichen in den Rumpf hinein, damit beim Drehen keine Lücke aufgeht.
-- **Dreiecke:** bei Figuren gilt die Grenze für die Summe aller Teile.
+- **Menschen** (`models_menschen.json`, `models_menschen_2.json`, Punkte in `andockpunkte_menschen.json`):
+  der Rahmen ist der Figurtyp (z. B. `spieler1`), ohne eigenes Modell; Ursprung zwischen den Füßen am Boden.
+  Die Teile heißen `<figur>_<teil>`, ihr Ursprung ist das Gelenk: `kopf` am Halsansatz (der Hals gehört zum
+  Kopf), `rumpf` in der Beckenmitte zwischen den Hüftgelenken, `arm_l`/`arm_r` im Schultergelenk,
+  `bein_l`/`bein_r` im Hüftgelenk. Dazu Punkte ohne Modell: `_knie_l/_r`, `_ellbogen_l/_r`, `_taille`,
+  `_hand_l/_r` (Griffpunkt in der Faustmitte) und `_auge` (zwischen den Augen) – 14 pro Figur.
+  `_l` ist die eigene linke Seite der Figur; sie schaut nach −Y, also liegt links bei +X. Ruhehaltung:
+  gerade stehend, Füße hüftbreit, Arme ~5° abgespreizt, Handflächen zum Körper. Arme und Beine reichen
+  2–3 cm in den Rumpf hinein, damit beim Drehen keine Lücke aufgeht. Um Knie, Ellbogen und Taille liegen
+  mindestens 4 Ringe für saubere Biegung. Wer etwas trägt (Handy, Aktentasche, Notizblock, Leine), hat es im
+  Arm, der es hält; dieser Arm ist gebeugt, der `_hand`-Punkt sitzt an der gebeugten Hand.
+- **Dreiecke:** bei Figuren gilt die Grenze für die Summe aller Teile (Menschen: 3.000, Kopf mit Haaren
+  und Rumpf je 900, jeder Arm und jedes Bein 300).
 - **Hund:** `hund_rumpf`, `hund_kopf` und vier Beine `hund_bein_vl`, `hund_bein_vr`, `hund_bein_hl`,
   `hund_bein_hr` (jedes Bein hat ein eigenes Gelenk, darum vier Modelle).
 - **Schneehauben:** `schnee_*` sind Andockteile ihrer Dächer; das Spiel blendet sie bei Schnee ein. Die drei
@@ -150,106 +178,16 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 <!-- PUNKTE -->
 | Rahmen | Andockteil (Modell) | Punkt X, Y, Z (m) | Art |
 |---|---|---|---|
-| `spieler1` | `spieler1_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
-| `spieler1` | `spieler1_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
-| `spieler1` | `spieler1_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
-| `spieler1` | `spieler1_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
-| `spieler1` | `spieler1_kopf` | 0,000, 0,000, 1,452 | Gelenk |
-| `spieler1` | `spieler1_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
-| `kunde_normal` | `kunde_normal_arm_l` | 0,165, 0,000, 1,325 | Gelenk |
-| `kunde_normal` | `kunde_normal_arm_r` | -0,165, 0,000, 1,325 | Gelenk |
-| `kunde_normal` | `kunde_normal_bein_l` | 0,090, 0,000, 0,875 | Gelenk |
-| `kunde_normal` | `kunde_normal_bein_r` | -0,090, 0,000, 0,875 | Gelenk |
-| `kunde_normal` | `kunde_normal_kopf` | 0,000, 0,000, 1,389 | Gelenk |
-| `kunde_normal` | `kunde_normal_rumpf` | 0,000, 0,000, 0,875 | Gelenk |
-| `kunde_eilig` | `kunde_eilig_arm_l` | 0,185, 0,000, 1,435 | Gelenk |
-| `kunde_eilig` | `kunde_eilig_arm_r` | -0,185, 0,000, 1,435 | Gelenk |
-| `kunde_eilig` | `kunde_eilig_bein_l` | 0,097, 0,000, 0,941 | Gelenk |
-| `kunde_eilig` | `kunde_eilig_bein_r` | -0,097, 0,000, 0,941 | Gelenk |
-| `kunde_eilig` | `kunde_eilig_kopf` | 0,000, 0,000, 1,510 | Gelenk |
-| `kunde_eilig` | `kunde_eilig_rumpf` | 0,000, 0,000, 0,941 | Gelenk |
 | `taube` | `taube_fluegel_l` | 0,050, -0,050, 0,172 | Gelenk |
 | `taube` | `taube_fluegel_r` | -0,050, -0,050, 0,172 | Gelenk |
 | `taube` | `taube_kopf` | 0,000, -0,066, 0,172 | Gelenk |
 | `taube` | `taube_rumpf` | 0,000, 0,010, 0,100 | Gelenk |
-| `spieler2` | `spieler2_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
-| `spieler2` | `spieler2_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
-| `spieler2` | `spieler2_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
-| `spieler2` | `spieler2_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
-| `spieler2` | `spieler2_kopf` | 0,000, 0,000, 1,452 | Gelenk |
-| `spieler2` | `spieler2_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
-| `spieler3` | `spieler3_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
-| `spieler3` | `spieler3_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
-| `spieler3` | `spieler3_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
-| `spieler3` | `spieler3_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
-| `spieler3` | `spieler3_kopf` | 0,000, 0,000, 1,454 | Gelenk |
-| `spieler3` | `spieler3_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
-| `spieler4` | `spieler4_arm_l` | 0,180, 0,000, 1,395 | Gelenk |
-| `spieler4` | `spieler4_arm_r` | -0,180, 0,000, 1,395 | Gelenk |
-| `spieler4` | `spieler4_bein_l` | 0,094, 0,000, 0,915 | Gelenk |
-| `spieler4` | `spieler4_bein_r` | -0,094, 0,000, 0,915 | Gelenk |
-| `spieler4` | `spieler4_kopf` | 0,000, 0,000, 1,454 | Gelenk |
-| `spieler4` | `spieler4_rumpf` | 0,000, 0,000, 0,915 | Gelenk |
-| `kunde_vip` | `kunde_vip_arm_l` | 0,171, 0,000, 1,372 | Gelenk |
-| `kunde_vip` | `kunde_vip_arm_r` | -0,171, 0,000, 1,372 | Gelenk |
-| `kunde_vip` | `kunde_vip_bein_l` | 0,093, 0,000, 0,906 | Gelenk |
-| `kunde_vip` | `kunde_vip_bein_r` | -0,093, 0,000, 0,906 | Gelenk |
-| `kunde_vip` | `kunde_vip_kopf` | 0,000, 0,000, 1,446 | Gelenk |
-| `kunde_vip` | `kunde_vip_rumpf` | 0,000, 0,000, 0,906 | Gelenk |
-| `kunde_kritiker` | `kunde_kritiker_arm_l` | 0,182, 0,000, 1,411 | Gelenk |
-| `kunde_kritiker` | `kunde_kritiker_arm_r` | -0,182, 0,000, 1,411 | Gelenk |
-| `kunde_kritiker` | `kunde_kritiker_bein_l` | 0,095, 0,000, 0,925 | Gelenk |
-| `kunde_kritiker` | `kunde_kritiker_bein_r` | -0,095, 0,000, 0,925 | Gelenk |
-| `kunde_kritiker` | `kunde_kritiker_kopf` | 0,000, 0,000, 1,481 | Gelenk |
-| `kunde_kritiker` | `kunde_kritiker_rumpf` | 0,000, 0,000, 0,925 | Gelenk |
-| `kunde_kind` | `kunde_kind_arm_l` | 0,120, 0,000, 0,968 | Gelenk |
-| `kunde_kind` | `kunde_kind_arm_r` | -0,120, 0,000, 0,968 | Gelenk |
-| `kunde_kind` | `kunde_kind_bein_l` | 0,069, 0,000, 0,600 | Gelenk |
-| `kunde_kind` | `kunde_kind_bein_r` | -0,069, 0,000, 0,600 | Gelenk |
-| `kunde_kind` | `kunde_kind_kopf` | 0,000, 0,000, 1,017 | Gelenk |
-| `kunde_kind` | `kunde_kind_rumpf` | 0,000, 0,000, 0,600 | Gelenk |
-| `kunde_rentner` | `kunde_rentner_arm_l` | 0,174, 0,000, 1,347 | Gelenk |
-| `kunde_rentner` | `kunde_rentner_arm_r` | -0,174, 0,000, 1,347 | Gelenk |
-| `kunde_rentner` | `kunde_rentner_bein_l` | 0,091, 0,000, 0,884 | Gelenk |
-| `kunde_rentner` | `kunde_rentner_bein_r` | -0,091, 0,000, 0,884 | Gelenk |
-| `kunde_rentner` | `kunde_rentner_kopf` | 0,000, 0,000, 1,389 | Gelenk |
-| `kunde_rentner` | `kunde_rentner_rumpf` | 0,000, 0,000, 0,884 | Gelenk |
 | `hund` | `hund_bein_hl` | 0,084, 0,230, 0,375 | Gelenk |
 | `hund` | `hund_bein_hr` | -0,084, 0,230, 0,375 | Gelenk |
 | `hund` | `hund_bein_vl` | 0,080, -0,220, 0,370 | Gelenk |
 | `hund` | `hund_bein_vr` | -0,080, -0,220, 0,370 | Gelenk |
 | `hund` | `hund_kopf` | 0,000, -0,220, 0,410 | Gelenk |
 | `hund` | `hund_rumpf` | 0,000, 0,000, 0,380 | Gelenk |
-| `verkaeufer` | `verkaeufer_arm_l` | 0,167, 0,000, 1,341 | Gelenk |
-| `verkaeufer` | `verkaeufer_arm_r` | -0,167, 0,000, 1,341 | Gelenk |
-| `verkaeufer` | `verkaeufer_bein_l` | 0,091, 0,000, 0,885 | Gelenk |
-| `verkaeufer` | `verkaeufer_bein_r` | -0,091, 0,000, 0,885 | Gelenk |
-| `verkaeufer` | `verkaeufer_kopf` | 0,000, 0,000, 1,399 | Gelenk |
-| `verkaeufer` | `verkaeufer_rumpf` | 0,000, 0,000, 0,885 | Gelenk |
-| `buero` | `buero_arm_l` | 0,182, 0,000, 1,411 | Gelenk |
-| `buero` | `buero_arm_r` | -0,182, 0,000, 1,411 | Gelenk |
-| `buero` | `buero_bein_l` | 0,095, 0,000, 0,925 | Gelenk |
-| `buero` | `buero_bein_r` | -0,095, 0,000, 0,925 | Gelenk |
-| `buero` | `buero_kopf` | 0,000, 0,000, 1,475 | Gelenk |
-| `buero` | `buero_rumpf` | 0,000, 0,000, 0,925 | Gelenk |
-| `arbeiter` | `arbeiter_arm_l` | 0,186, 0,000, 1,443 | Gelenk |
-| `arbeiter` | `arbeiter_arm_r` | -0,186, 0,000, 1,443 | Gelenk |
-| `arbeiter` | `arbeiter_bein_l` | 0,097, 0,000, 0,946 | Gelenk |
-| `arbeiter` | `arbeiter_bein_r` | -0,097, 0,000, 0,946 | Gelenk |
-| `arbeiter` | `arbeiter_kopf` | 0,000, 0,000, 1,486 | Gelenk |
-| `arbeiter` | `arbeiter_rumpf` | 0,000, 0,000, 0,946 | Gelenk |
-| `croupier` | `croupier_arm_l` | 0,169, 0,000, 1,357 | Gelenk |
-| `croupier` | `croupier_arm_r` | -0,169, 0,000, 1,357 | Gelenk |
-| `croupier` | `croupier_bein_l` | 0,092, 0,000, 0,896 | Gelenk |
-| `croupier` | `croupier_bein_r` | -0,092, 0,000, 0,896 | Gelenk |
-| `croupier` | `croupier_kopf` | 0,000, 0,000, 1,432 | Gelenk |
-| `croupier` | `croupier_rumpf` | 0,000, 0,000, 0,896 | Gelenk |
-| `tuersteher` | `tuersteher_arm_l` | 0,230, 0,000, 1,522 | Gelenk |
-| `tuersteher` | `tuersteher_arm_r` | -0,230, 0,000, 1,522 | Gelenk |
-| `tuersteher` | `tuersteher_bein_l` | 0,117, 0,000, 0,998 | Gelenk |
-| `tuersteher` | `tuersteher_bein_r` | -0,117, 0,000, 0,998 | Gelenk |
-| `tuersteher` | `tuersteher_kopf` | 0,000, 0,000, 1,623 | Gelenk |
-| `tuersteher` | `tuersteher_rumpf` | 0,000, 0,000, 0,998 | Gelenk |
 | `startzimmer` | `fenster_klebeband` | -0,760, 1,600, 0,000 | wechselbar |
 | `startzimmer` | `startzimmer_tuer` | 0,620, 1,545, 0,000 | beweglich |
 | `altbau_dach` | `schnee_altbau` | 0,000, 0,000, 0,000 | ein-/ausblendbar |
@@ -338,45 +276,360 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 | `limousine` | `pkw_rad_2` (= `pkw_rad`) | -0,810, -1,617, 0,314 | Rad |
 | `limousine` | `pkw_rad_3` (= `pkw_rad`) | 0,810, 1,603, 0,314 | Rad |
 | `limousine` | `pkw_rad_4` (= `pkw_rad`) | -0,810, 1,603, 0,314 | Rad |
+| `spieler1` | `spieler1_arm_l` | 0,180, 0,004, 1,429 | Gelenk |
+| `spieler1` | `spieler1_arm_r` | -0,180, 0,004, 1,429 | Gelenk |
+| `spieler1` | `spieler1_auge` (= `?`) | 0,000, -0,097, 1,663 | wechselbar |
+| `spieler1` | `spieler1_bein_l` | 0,088, 0,000, 0,942 | Gelenk |
+| `spieler1` | `spieler1_bein_r` | -0,088, 0,000, 0,942 | Gelenk |
+| `spieler1` | `spieler1_ellbogen_l` (= `?`) | 0,206, 0,004, 1,131 | wechselbar |
+| `spieler1` | `spieler1_ellbogen_r` (= `?`) | -0,206, 0,004, 1,131 | wechselbar |
+| `spieler1` | `spieler1_hand_l` (= `?`) | 0,223, 0,004, 0,801 | wechselbar |
+| `spieler1` | `spieler1_hand_r` (= `?`) | -0,223, 0,004, 0,801 | wechselbar |
+| `spieler1` | `spieler1_knie_l` (= `?`) | 0,094, 0,000, 0,526 | wechselbar |
+| `spieler1` | `spieler1_knie_r` (= `?`) | -0,094, 0,000, 0,526 | wechselbar |
+| `spieler1` | `spieler1_kopf` | 0,000, 0,016, 1,491 | Gelenk |
+| `spieler1` | `spieler1_rumpf` | 0,000, 0,000, 0,942 | Gelenk |
+| `spieler1` | `spieler1_taille` (= `?`) | 0,000, 0,020, 1,087 | wechselbar |
+| `spieler2` | `spieler2_arm_l` | 0,180, 0,004, 1,430 | Gelenk |
+| `spieler2` | `spieler2_arm_r` | -0,180, 0,004, 1,430 | Gelenk |
+| `spieler2` | `spieler2_auge` (= `?`) | 0,000, -0,097, 1,663 | wechselbar |
+| `spieler2` | `spieler2_bein_l` | 0,088, 0,000, 0,943 | Gelenk |
+| `spieler2` | `spieler2_bein_r` | -0,088, 0,000, 0,943 | Gelenk |
+| `spieler2` | `spieler2_ellbogen_l` (= `?`) | 0,206, 0,004, 1,132 | wechselbar |
+| `spieler2` | `spieler2_ellbogen_r` (= `?`) | -0,206, 0,004, 1,132 | wechselbar |
+| `spieler2` | `spieler2_hand_l` (= `?`) | 0,223, 0,004, 0,802 | wechselbar |
+| `spieler2` | `spieler2_hand_r` (= `?`) | -0,223, 0,004, 0,802 | wechselbar |
+| `spieler2` | `spieler2_knie_l` (= `?`) | 0,094, 0,000, 0,527 | wechselbar |
+| `spieler2` | `spieler2_knie_r` (= `?`) | -0,094, 0,000, 0,527 | wechselbar |
+| `spieler2` | `spieler2_kopf` | 0,000, 0,016, 1,491 | Gelenk |
+| `spieler2` | `spieler2_rumpf` | 0,000, 0,000, 0,943 | Gelenk |
+| `spieler2` | `spieler2_taille` (= `?`) | 0,000, 0,020, 1,088 | wechselbar |
+| `spieler3` | `spieler3_arm_l` | 0,181, 0,004, 1,428 | Gelenk |
+| `spieler3` | `spieler3_arm_r` | -0,181, 0,004, 1,428 | Gelenk |
+| `spieler3` | `spieler3_auge` (= `?`) | 0,000, -0,098, 1,663 | wechselbar |
+| `spieler3` | `spieler3_bein_l` | 0,088, 0,000, 0,938 | Gelenk |
+| `spieler3` | `spieler3_bein_r` | -0,088, 0,000, 0,938 | Gelenk |
+| `spieler3` | `spieler3_ellbogen_l` (= `?`) | 0,207, 0,004, 1,128 | wechselbar |
+| `spieler3` | `spieler3_ellbogen_r` (= `?`) | -0,207, 0,004, 1,128 | wechselbar |
+| `spieler3` | `spieler3_hand_l` (= `?`) | 0,224, 0,004, 0,796 | wechselbar |
+| `spieler3` | `spieler3_hand_r` (= `?`) | -0,224, 0,004, 0,796 | wechselbar |
+| `spieler3` | `spieler3_knie_l` (= `?`) | 0,094, 0,000, 0,520 | wechselbar |
+| `spieler3` | `spieler3_knie_r` (= `?`) | -0,094, 0,000, 0,520 | wechselbar |
+| `spieler3` | `spieler3_kopf` | 0,000, 0,016, 1,489 | Gelenk |
+| `spieler3` | `spieler3_rumpf` | 0,000, 0,000, 0,938 | Gelenk |
+| `spieler3` | `spieler3_taille` (= `?`) | 0,000, 0,020, 1,084 | wechselbar |
+| `spieler4` | `spieler4_arm_l` | 0,184, 0,004, 1,428 | Gelenk |
+| `spieler4` | `spieler4_arm_r` | -0,184, 0,004, 1,428 | Gelenk |
+| `spieler4` | `spieler4_auge` (= `?`) | 0,000, -0,098, 1,663 | wechselbar |
+| `spieler4` | `spieler4_bein_l` | 0,088, 0,000, 0,938 | Gelenk |
+| `spieler4` | `spieler4_bein_r` | -0,088, 0,000, 0,938 | Gelenk |
+| `spieler4` | `spieler4_ellbogen_l` (= `?`) | 0,211, 0,004, 1,128 | wechselbar |
+| `spieler4` | `spieler4_ellbogen_r` (= `?`) | -0,211, 0,004, 1,128 | wechselbar |
+| `spieler4` | `spieler4_hand_l` (= `?`) | 0,227, 0,004, 0,796 | wechselbar |
+| `spieler4` | `spieler4_hand_r` (= `?`) | -0,227, 0,004, 0,796 | wechselbar |
+| `spieler4` | `spieler4_knie_l` (= `?`) | 0,094, 0,000, 0,520 | wechselbar |
+| `spieler4` | `spieler4_knie_r` (= `?`) | -0,094, 0,000, 0,520 | wechselbar |
+| `spieler4` | `spieler4_kopf` | 0,000, 0,016, 1,489 | Gelenk |
+| `spieler4` | `spieler4_rumpf` | 0,000, 0,000, 0,938 | Gelenk |
+| `spieler4` | `spieler4_taille` (= `?`) | 0,000, 0,020, 1,084 | wechselbar |
+| `kunde_normal` | `kunde_normal_arm_l` | 0,178, 0,004, 1,413 | Gelenk |
+| `kunde_normal` | `kunde_normal_arm_r` | -0,178, 0,004, 1,413 | Gelenk |
+| `kunde_normal` | `kunde_normal_auge` (= `?`) | 0,000, -0,096, 1,644 | wechselbar |
+| `kunde_normal` | `kunde_normal_bein_l` | 0,087, 0,000, 0,931 | Gelenk |
+| `kunde_normal` | `kunde_normal_bein_r` | -0,087, 0,000, 0,931 | Gelenk |
+| `kunde_normal` | `kunde_normal_ellbogen_l` (= `?`) | 0,204, 0,004, 1,118 | wechselbar |
+| `kunde_normal` | `kunde_normal_ellbogen_r` (= `?`) | -0,204, 0,004, 1,118 | wechselbar |
+| `kunde_normal` | `kunde_normal_hand_l` (= `?`) | 0,220, 0,004, 0,792 | wechselbar |
+| `kunde_normal` | `kunde_normal_hand_r` (= `?`) | -0,220, 0,004, 0,792 | wechselbar |
+| `kunde_normal` | `kunde_normal_knie_l` (= `?`) | 0,093, 0,000, 0,519 | wechselbar |
+| `kunde_normal` | `kunde_normal_knie_r` (= `?`) | -0,093, 0,000, 0,519 | wechselbar |
+| `kunde_normal` | `kunde_normal_kopf` | 0,000, 0,016, 1,474 | Gelenk |
+| `kunde_normal` | `kunde_normal_rumpf` | 0,000, 0,000, 0,931 | Gelenk |
+| `kunde_normal` | `kunde_normal_taille` (= `?`) | 0,000, 0,020, 1,075 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_arm_l` | 0,183, 0,004, 1,444 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_arm_r` | -0,183, 0,004, 1,444 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_auge` (= `?`) | 0,000, -0,099, 1,681 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_bein_l` | 0,089, 0,000, 0,948 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_bein_r` | -0,089, 0,000, 0,948 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_ellbogen_l` (= `?`) | 0,209, 0,004, 1,141 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_ellbogen_r` (= `?`) | -0,209, 0,004, 1,141 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_hand_l` (= `?`) | 0,203, -0,324, 1,070 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_hand_r` (= `?`) | -0,226, 0,004, 0,805 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_knie_l` (= `?`) | 0,096, 0,000, 0,526 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_knie_r` (= `?`) | -0,096, 0,000, 0,526 | wechselbar |
+| `kunde_eilig` | `kunde_eilig_kopf` | 0,000, 0,016, 1,506 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_rumpf` | 0,000, 0,000, 0,948 | Gelenk |
+| `kunde_eilig` | `kunde_eilig_taille` (= `?`) | 0,000, 0,021, 1,096 | wechselbar |
+| `kunde_vip` | `kunde_vip_arm_l` | 0,163, 0,004, 1,383 | Gelenk |
+| `kunde_vip` | `kunde_vip_arm_r` | -0,163, 0,004, 1,383 | Gelenk |
+| `kunde_vip` | `kunde_vip_auge` (= `?`) | 0,000, -0,091, 1,609 | wechselbar |
+| `kunde_vip` | `kunde_vip_bein_l` | 0,092, 0,000, 0,925 | Gelenk |
+| `kunde_vip` | `kunde_vip_bein_r` | -0,092, 0,000, 0,925 | Gelenk |
+| `kunde_vip` | `kunde_vip_ellbogen_l` (= `?`) | 0,187, 0,004, 1,102 | wechselbar |
+| `kunde_vip` | `kunde_vip_ellbogen_r` (= `?`) | -0,187, 0,004, 1,102 | wechselbar |
+| `kunde_vip` | `kunde_vip_hand_l` (= `?`) | 0,203, 0,004, 0,789 | wechselbar |
+| `kunde_vip` | `kunde_vip_hand_r` (= `?`) | -0,203, 0,004, 0,789 | wechselbar |
+| `kunde_vip` | `kunde_vip_knie_l` (= `?`) | 0,098, 0,000, 0,526 | wechselbar |
+| `kunde_vip` | `kunde_vip_knie_r` (= `?`) | -0,098, 0,000, 0,526 | wechselbar |
+| `kunde_vip` | `kunde_vip_kopf` | 0,000, 0,016, 1,443 | Gelenk |
+| `kunde_vip` | `kunde_vip_rumpf` | 0,000, 0,000, 0,925 | Gelenk |
+| `kunde_vip` | `kunde_vip_taille` (= `?`) | 0,000, 0,021, 1,082 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_arm_l` | 0,180, 0,004, 1,420 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_arm_r` | -0,180, 0,004, 1,420 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_auge` (= `?`) | 0,000, -0,097, 1,653 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_bein_l` | 0,088, 0,000, 0,932 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_bein_r` | -0,088, 0,000, 0,932 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_ellbogen_l` (= `?`) | 0,206, 0,004, 1,122 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_ellbogen_r` (= `?`) | -0,206, 0,004, 1,122 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_hand_l` (= `?`) | 0,203, -0,310, 1,019 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_hand_r` (= `?`) | -0,223, 0,004, 0,792 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_knie_l` (= `?`) | 0,094, 0,000, 0,517 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_knie_r` (= `?`) | -0,094, 0,000, 0,517 | wechselbar |
+| `kunde_kritiker` | `kunde_kritiker_kopf` | 0,000, 0,016, 1,481 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_rumpf` | 0,000, 0,000, 0,932 | Gelenk |
+| `kunde_kritiker` | `kunde_kritiker_taille` (= `?`) | 0,000, 0,020, 1,078 | wechselbar |
+| `kunde_kind` | `kunde_kind_arm_l` | 0,124, 0,004, 0,959 | Gelenk |
+| `kunde_kind` | `kunde_kind_arm_r` | -0,124, 0,004, 0,959 | Gelenk |
+| `kunde_kind` | `kunde_kind_auge` (= `?`) | 0,000, -0,092, 1,141 | wechselbar |
+| `kunde_kind` | `kunde_kind_bein_l` | 0,060, 0,000, 0,627 | Gelenk |
+| `kunde_kind` | `kunde_kind_bein_r` | -0,060, 0,000, 0,627 | Gelenk |
+| `kunde_kind` | `kunde_kind_ellbogen_l` (= `?`) | 0,142, 0,004, 0,745 | wechselbar |
+| `kunde_kind` | `kunde_kind_ellbogen_r` (= `?`) | -0,142, 0,004, 0,745 | wechselbar |
+| `kunde_kind` | `kunde_kind_hand_l` (= `?`) | 0,150, 0,004, 0,522 | wechselbar |
+| `kunde_kind` | `kunde_kind_hand_r` (= `?`) | -0,150, 0,004, 0,522 | wechselbar |
+| `kunde_kind` | `kunde_kind_knie_l` (= `?`) | 0,066, 0,000, 0,353 | wechselbar |
+| `kunde_kind` | `kunde_kind_knie_r` (= `?`) | -0,066, 0,000, 0,353 | wechselbar |
+| `kunde_kind` | `kunde_kind_kopf` | 0,000, 0,016, 1,005 | Gelenk |
+| `kunde_kind` | `kunde_kind_rumpf` | 0,000, 0,000, 0,627 | Gelenk |
+| `kunde_kind` | `kunde_kind_taille` (= `?`) | 0,000, 0,020, 0,729 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_arm_l` | 0,174, -0,058, 1,366 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_arm_r` | -0,174, -0,058, 1,366 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_auge` (= `?`) | 0,000, -0,191, 1,588 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_bein_l` | 0,085, 0,000, 0,904 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_bein_r` | -0,085, 0,000, 0,904 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_ellbogen_l` (= `?`) | 0,199, -0,058, 1,078 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_ellbogen_r` (= `?`) | -0,199, -0,058, 1,078 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_hand_l` (= `?`) | 0,215, -0,058, 0,760 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_hand_r` (= `?`) | -0,212, -0,208, 0,797 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_knie_l` (= `?`) | 0,091, 0,000, 0,503 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_knie_r` (= `?`) | -0,091, 0,000, 0,503 | wechselbar |
+| `kunde_rentner` | `kunde_rentner_kopf` | 0,000, -0,081, 1,421 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_rumpf` | 0,000, 0,000, 0,904 | Gelenk |
+| `kunde_rentner` | `kunde_rentner_taille` (= `?`) | 0,000, 0,019, 1,045 | wechselbar |
+| `verkaeufer` | `verkaeufer_arm_l` | 0,181, 0,004, 1,437 | Gelenk |
+| `verkaeufer` | `verkaeufer_arm_r` | -0,181, 0,004, 1,437 | Gelenk |
+| `verkaeufer` | `verkaeufer_auge` (= `?`) | 0,000, -0,098, 1,672 | wechselbar |
+| `verkaeufer` | `verkaeufer_bein_l` | 0,088, 0,000, 0,947 | Gelenk |
+| `verkaeufer` | `verkaeufer_bein_r` | -0,088, 0,000, 0,947 | Gelenk |
+| `verkaeufer` | `verkaeufer_ellbogen_l` (= `?`) | 0,207, 0,004, 1,137 | wechselbar |
+| `verkaeufer` | `verkaeufer_ellbogen_r` (= `?`) | -0,207, 0,004, 1,137 | wechselbar |
+| `verkaeufer` | `verkaeufer_hand_l` (= `?`) | 0,224, 0,004, 0,805 | wechselbar |
+| `verkaeufer` | `verkaeufer_hand_r` (= `?`) | -0,224, 0,004, 0,805 | wechselbar |
+| `verkaeufer` | `verkaeufer_knie_l` (= `?`) | 0,095, 0,000, 0,529 | wechselbar |
+| `verkaeufer` | `verkaeufer_knie_r` (= `?`) | -0,095, 0,000, 0,529 | wechselbar |
+| `verkaeufer` | `verkaeufer_kopf` | 0,000, 0,016, 1,499 | Gelenk |
+| `verkaeufer` | `verkaeufer_rumpf` | 0,000, 0,000, 0,947 | Gelenk |
+| `verkaeufer` | `verkaeufer_taille` (= `?`) | 0,000, 0,020, 1,093 | wechselbar |
+| `buero` | `buero_arm_l` | 0,183, 0,004, 1,444 | Gelenk |
+| `buero` | `buero_arm_r` | -0,183, 0,004, 1,444 | Gelenk |
+| `buero` | `buero_auge` (= `?`) | 0,000, -0,099, 1,681 | wechselbar |
+| `buero` | `buero_bein_l` | 0,089, 0,000, 0,948 | Gelenk |
+| `buero` | `buero_bein_r` | -0,089, 0,000, 0,948 | Gelenk |
+| `buero` | `buero_ellbogen_l` (= `?`) | 0,209, 0,004, 1,141 | wechselbar |
+| `buero` | `buero_ellbogen_r` (= `?`) | -0,209, 0,004, 1,141 | wechselbar |
+| `buero` | `buero_hand_l` (= `?`) | 0,226, 0,004, 0,805 | wechselbar |
+| `buero` | `buero_hand_r` (= `?`) | -0,226, 0,004, 0,805 | wechselbar |
+| `buero` | `buero_knie_l` (= `?`) | 0,096, 0,000, 0,526 | wechselbar |
+| `buero` | `buero_knie_r` (= `?`) | -0,096, 0,000, 0,526 | wechselbar |
+| `buero` | `buero_kopf` | 0,000, 0,016, 1,506 | Gelenk |
+| `buero` | `buero_rumpf` | 0,000, 0,000, 0,948 | Gelenk |
+| `buero` | `buero_taille` (= `?`) | 0,000, 0,021, 1,096 | wechselbar |
+| `arbeiter` | `arbeiter_arm_l` | 0,195, 0,004, 1,462 | Gelenk |
+| `arbeiter` | `arbeiter_arm_r` | -0,195, 0,004, 1,462 | Gelenk |
+| `arbeiter` | `arbeiter_auge` (= `?`) | 0,000, -0,099, 1,701 | wechselbar |
+| `arbeiter` | `arbeiter_bein_l` | 0,090, 0,000, 0,964 | Gelenk |
+| `arbeiter` | `arbeiter_bein_r` | -0,090, 0,000, 0,964 | Gelenk |
+| `arbeiter` | `arbeiter_ellbogen_l` (= `?`) | 0,221, 0,004, 1,158 | wechselbar |
+| `arbeiter` | `arbeiter_ellbogen_r` (= `?`) | -0,221, 0,004, 1,158 | wechselbar |
+| `arbeiter` | `arbeiter_hand_l` (= `?`) | 0,238, 0,004, 0,821 | wechselbar |
+| `arbeiter` | `arbeiter_hand_r` (= `?`) | -0,238, 0,004, 0,821 | wechselbar |
+| `arbeiter` | `arbeiter_knie_l` (= `?`) | 0,096, 0,000, 0,540 | wechselbar |
+| `arbeiter` | `arbeiter_knie_r` (= `?`) | -0,096, 0,000, 0,540 | wechselbar |
+| `arbeiter` | `arbeiter_kopf` | 0,000, 0,017, 1,525 | Gelenk |
+| `arbeiter` | `arbeiter_rumpf` | 0,000, 0,000, 0,964 | Gelenk |
+| `arbeiter` | `arbeiter_taille` (= `?`) | 0,000, 0,021, 1,113 | wechselbar |
+| `croupier` | `croupier_arm_l` | 0,163, 0,004, 1,363 | Gelenk |
+| `croupier` | `croupier_arm_r` | -0,163, 0,004, 1,363 | Gelenk |
+| `croupier` | `croupier_auge` (= `?`) | 0,000, -0,091, 1,589 | wechselbar |
+| `croupier` | `croupier_bein_l` | 0,092, 0,000, 0,905 | Gelenk |
+| `croupier` | `croupier_bein_r` | -0,092, 0,000, 0,905 | Gelenk |
+| `croupier` | `croupier_ellbogen_l` (= `?`) | 0,187, 0,004, 1,082 | wechselbar |
+| `croupier` | `croupier_ellbogen_r` (= `?`) | -0,187, 0,004, 1,082 | wechselbar |
+| `croupier` | `croupier_hand_l` (= `?`) | 0,203, 0,004, 0,769 | wechselbar |
+| `croupier` | `croupier_hand_r` (= `?`) | -0,203, 0,004, 0,769 | wechselbar |
+| `croupier` | `croupier_knie_l` (= `?`) | 0,098, 0,000, 0,506 | wechselbar |
+| `croupier` | `croupier_knie_r` (= `?`) | -0,098, 0,000, 0,506 | wechselbar |
+| `croupier` | `croupier_kopf` | 0,000, 0,016, 1,423 | Gelenk |
+| `croupier` | `croupier_rumpf` | 0,000, 0,000, 0,905 | Gelenk |
+| `croupier` | `croupier_taille` (= `?`) | 0,000, 0,021, 1,062 | wechselbar |
+| `tuersteher` | `tuersteher_arm_l` | 0,226, 0,004, 1,540 | Gelenk |
+| `tuersteher` | `tuersteher_arm_r` | -0,226, 0,004, 1,540 | Gelenk |
+| `tuersteher` | `tuersteher_auge` (= `?`) | 0,000, -0,105, 1,793 | wechselbar |
+| `tuersteher` | `tuersteher_bein_l` | 0,095, 0,000, 1,012 | Gelenk |
+| `tuersteher` | `tuersteher_bein_r` | -0,095, 0,000, 1,012 | Gelenk |
+| `tuersteher` | `tuersteher_ellbogen_l` (= `?`) | 0,254, 0,004, 1,217 | wechselbar |
+| `tuersteher` | `tuersteher_ellbogen_r` (= `?`) | -0,254, 0,004, 1,217 | wechselbar |
+| `tuersteher` | `tuersteher_hand_l` (= `?`) | 0,273, 0,004, 0,860 | wechselbar |
+| `tuersteher` | `tuersteher_hand_r` (= `?`) | -0,273, 0,004, 0,860 | wechselbar |
+| `tuersteher` | `tuersteher_knie_l` (= `?`) | 0,102, 0,000, 0,561 | wechselbar |
+| `tuersteher` | `tuersteher_knie_r` (= `?`) | -0,102, 0,000, 0,561 | wechselbar |
+| `tuersteher` | `tuersteher_kopf` | 0,000, 0,018, 1,607 | Gelenk |
+| `tuersteher` | `tuersteher_rumpf` | 0,000, 0,000, 1,012 | Gelenk |
+| `tuersteher` | `tuersteher_taille` (= `?`) | 0,000, 0,022, 1,169 | wechselbar |
+| `kundin` | `kundin_arm_l` | 0,159, 0,004, 1,330 | Gelenk |
+| `kundin` | `kundin_arm_r` | -0,159, 0,004, 1,330 | Gelenk |
+| `kundin` | `kundin_auge` (= `?`) | 0,000, -0,089, 1,551 | wechselbar |
+| `kundin` | `kundin_bein_l` | 0,090, 0,000, 0,882 | Gelenk |
+| `kundin` | `kundin_bein_r` | -0,090, 0,000, 0,882 | Gelenk |
+| `kundin` | `kundin_ellbogen_l` (= `?`) | 0,183, 0,004, 1,055 | wechselbar |
+| `kundin` | `kundin_ellbogen_r` (= `?`) | -0,183, 0,004, 1,055 | wechselbar |
+| `kundin` | `kundin_hand_l` (= `?`) | 0,198, 0,004, 0,750 | wechselbar |
+| `kundin` | `kundin_hand_r` (= `?`) | -0,198, 0,004, 0,750 | wechselbar |
+| `kundin` | `kundin_knie_l` (= `?`) | 0,096, 0,000, 0,492 | wechselbar |
+| `kundin` | `kundin_knie_r` (= `?`) | -0,096, 0,000, 0,492 | wechselbar |
+| `kundin` | `kundin_kopf` | 0,000, 0,016, 1,389 | Gelenk |
+| `kundin` | `kundin_rumpf` | 0,000, 0,000, 0,882 | Gelenk |
+| `kundin` | `kundin_taille` (= `?`) | 0,000, 0,020, 1,036 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_arm_l` | 0,160, 0,004, 1,350 | Gelenk |
+| `kundin_eilig` | `kundin_eilig_arm_r` | -0,160, 0,004, 1,350 | Gelenk |
+| `kundin_eilig` | `kundin_eilig_auge` (= `?`) | 0,000, -0,089, 1,571 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_bein_l` | 0,090, 0,000, 0,902 | Gelenk |
+| `kundin_eilig` | `kundin_eilig_bein_r` | -0,090, 0,000, 0,902 | Gelenk |
+| `kundin_eilig` | `kundin_eilig_ellbogen_l` (= `?`) | 0,183, 0,004, 1,075 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_ellbogen_r` (= `?`) | -0,183, 0,004, 1,075 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_hand_l` (= `?`) | 0,198, 0,004, 0,769 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_hand_r` (= `?`) | -0,198, 0,004, 0,769 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_knie_l` (= `?`) | 0,096, 0,000, 0,511 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_knie_r` (= `?`) | -0,096, 0,000, 0,511 | wechselbar |
+| `kundin_eilig` | `kundin_eilig_kopf` | 0,000, 0,016, 1,409 | Gelenk |
+| `kundin_eilig` | `kundin_eilig_rumpf` | 0,000, 0,000, 0,902 | Gelenk |
+| `kundin_eilig` | `kundin_eilig_taille` (= `?`) | 0,000, 0,020, 1,055 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_arm_l` | 0,158, 0,004, 1,322 | Gelenk |
+| `verkaeuferin` | `verkaeuferin_arm_r` | -0,158, 0,004, 1,322 | Gelenk |
+| `verkaeuferin` | `verkaeuferin_auge` (= `?`) | 0,000, -0,089, 1,542 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_bein_l` | 0,090, 0,000, 0,877 | Gelenk |
+| `verkaeuferin` | `verkaeuferin_bein_r` | -0,090, 0,000, 0,877 | Gelenk |
+| `verkaeuferin` | `verkaeuferin_ellbogen_l` (= `?`) | 0,182, 0,004, 1,049 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_ellbogen_r` (= `?`) | -0,182, 0,004, 1,049 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_hand_l` (= `?`) | 0,197, 0,004, 0,745 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_hand_r` (= `?`) | -0,197, 0,004, 0,745 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_knie_l` (= `?`) | 0,096, 0,000, 0,489 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_knie_r` (= `?`) | -0,096, 0,000, 0,489 | wechselbar |
+| `verkaeuferin` | `verkaeuferin_kopf` | 0,000, 0,016, 1,380 | Gelenk |
+| `verkaeuferin` | `verkaeuferin_rumpf` | 0,000, 0,000, 0,877 | Gelenk |
+| `verkaeuferin` | `verkaeuferin_taille` (= `?`) | 0,000, 0,020, 1,030 | wechselbar |
+| `buero_frau` | `buero_frau_arm_l` | 0,160, 0,004, 1,339 | Gelenk |
+| `buero_frau` | `buero_frau_arm_r` | -0,160, 0,004, 1,339 | Gelenk |
+| `buero_frau` | `buero_frau_auge` (= `?`) | 0,000, -0,090, 1,561 | wechselbar |
+| `buero_frau` | `buero_frau_bein_l` | 0,091, 0,000, 0,889 | Gelenk |
+| `buero_frau` | `buero_frau_bein_r` | -0,091, 0,000, 0,889 | Gelenk |
+| `buero_frau` | `buero_frau_ellbogen_l` (= `?`) | 0,184, 0,004, 1,063 | wechselbar |
+| `buero_frau` | `buero_frau_ellbogen_r` (= `?`) | -0,184, 0,004, 1,063 | wechselbar |
+| `buero_frau` | `buero_frau_hand_l` (= `?`) | 0,199, 0,004, 0,756 | wechselbar |
+| `buero_frau` | `buero_frau_hand_r` (= `?`) | -0,199, 0,004, 0,756 | wechselbar |
+| `buero_frau` | `buero_frau_knie_l` (= `?`) | 0,097, 0,000, 0,497 | wechselbar |
+| `buero_frau` | `buero_frau_knie_r` (= `?`) | -0,097, 0,000, 0,497 | wechselbar |
+| `buero_frau` | `buero_frau_kopf` | 0,000, 0,016, 1,398 | Gelenk |
+| `buero_frau` | `buero_frau_rumpf` | 0,000, 0,000, 0,889 | Gelenk |
+| `buero_frau` | `buero_frau_taille` (= `?`) | 0,000, 0,020, 1,044 | wechselbar |
+| `jogger` | `jogger_arm_l` | 0,161, 0,004, 1,347 | Gelenk |
+| `jogger` | `jogger_arm_r` | -0,161, 0,004, 1,347 | Gelenk |
+| `jogger` | `jogger_auge` (= `?`) | 0,000, -0,090, 1,570 | wechselbar |
+| `jogger` | `jogger_bein_l` | 0,091, 0,000, 0,896 | Gelenk |
+| `jogger` | `jogger_bein_r` | -0,091, 0,000, 0,896 | Gelenk |
+| `jogger` | `jogger_ellbogen_l` (= `?`) | 0,185, 0,004, 1,070 | wechselbar |
+| `jogger` | `jogger_ellbogen_r` (= `?`) | -0,185, 0,004, 1,070 | wechselbar |
+| `jogger` | `jogger_hand_l` (= `?`) | 0,200, 0,004, 0,762 | wechselbar |
+| `jogger` | `jogger_hand_r` (= `?`) | -0,200, 0,004, 0,762 | wechselbar |
+| `jogger` | `jogger_knie_l` (= `?`) | 0,097, 0,000, 0,502 | wechselbar |
+| `jogger` | `jogger_knie_r` (= `?`) | -0,097, 0,000, 0,502 | wechselbar |
+| `jogger` | `jogger_kopf` | 0,000, 0,016, 1,406 | Gelenk |
+| `jogger` | `jogger_rumpf` | 0,000, 0,000, 0,896 | Gelenk |
+| `jogger` | `jogger_taille` (= `?`) | 0,000, 0,020, 1,050 | wechselbar |
+| `teenager` | `teenager_arm_l` | 0,167, 0,004, 1,398 | Gelenk |
+| `teenager` | `teenager_arm_r` | -0,167, 0,004, 1,398 | Gelenk |
+| `teenager` | `teenager_auge` (= `?`) | 0,000, -0,095, 1,626 | wechselbar |
+| `teenager` | `teenager_bein_l` | 0,086, 0,000, 0,922 | Gelenk |
+| `teenager` | `teenager_bein_r` | -0,086, 0,000, 0,922 | Gelenk |
+| `teenager` | `teenager_ellbogen_l` (= `?`) | 0,192, 0,004, 1,107 | wechselbar |
+| `teenager` | `teenager_ellbogen_r` (= `?`) | -0,192, 0,004, 1,107 | wechselbar |
+| `teenager` | `teenager_hand_l` (= `?`) | 0,209, 0,004, 0,784 | wechselbar |
+| `teenager` | `teenager_hand_r` (= `?`) | -0,209, 0,004, 0,784 | wechselbar |
+| `teenager` | `teenager_knie_l` (= `?`) | 0,092, 0,000, 0,516 | wechselbar |
+| `teenager` | `teenager_knie_r` (= `?`) | -0,092, 0,000, 0,516 | wechselbar |
+| `teenager` | `teenager_kopf` | 0,000, 0,016, 1,458 | Gelenk |
+| `teenager` | `teenager_rumpf` | 0,000, 0,000, 0,922 | Gelenk |
+| `teenager` | `teenager_taille` (= `?`) | 0,000, 0,020, 1,064 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_arm_l` | 0,158, 0,004, 1,313 | Gelenk |
+| `einkaeuferin` | `einkaeuferin_arm_r` | -0,158, 0,004, 1,313 | Gelenk |
+| `einkaeuferin` | `einkaeuferin_auge` (= `?`) | 0,000, -0,088, 1,532 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_bein_l` | 0,089, 0,000, 0,869 | Gelenk |
+| `einkaeuferin` | `einkaeuferin_bein_r` | -0,089, 0,000, 0,869 | Gelenk |
+| `einkaeuferin` | `einkaeuferin_ellbogen_l` (= `?`) | 0,182, 0,004, 1,041 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_ellbogen_r` (= `?`) | -0,182, 0,004, 1,041 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_hand_l` (= `?`) | 0,196, 0,004, 0,737 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_hand_r` (= `?`) | -0,196, 0,004, 0,737 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_knie_l` (= `?`) | 0,095, 0,000, 0,482 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_knie_r` (= `?`) | -0,095, 0,000, 0,482 | wechselbar |
+| `einkaeuferin` | `einkaeuferin_kopf` | 0,000, 0,016, 1,371 | Gelenk |
+| `einkaeuferin` | `einkaeuferin_rumpf` | 0,000, 0,000, 0,869 | Gelenk |
+| `einkaeuferin` | `einkaeuferin_taille` (= `?`) | 0,000, 0,020, 1,021 | wechselbar |
+| `herr_hut` | `herr_hut_arm_l` | 0,178, -0,020, 1,402 | Gelenk |
+| `herr_hut` | `herr_hut_arm_r` | -0,178, -0,020, 1,402 | Gelenk |
+| `herr_hut` | `herr_hut_auge` (= `?`) | 0,000, -0,134, 1,632 | wechselbar |
+| `herr_hut` | `herr_hut_bein_l` | 0,087, 0,000, 0,922 | Gelenk |
+| `herr_hut` | `herr_hut_bein_r` | -0,087, 0,000, 0,922 | Gelenk |
+| `herr_hut` | `herr_hut_ellbogen_l` (= `?`) | 0,203, -0,020, 1,107 | wechselbar |
+| `herr_hut` | `herr_hut_ellbogen_r` (= `?`) | -0,203, -0,020, 1,107 | wechselbar |
+| `herr_hut` | `herr_hut_hand_l` (= `?`) | 0,220, -0,020, 0,781 | wechselbar |
+| `herr_hut` | `herr_hut_hand_r` (= `?`) | -0,220, -0,020, 0,781 | wechselbar |
+| `herr_hut` | `herr_hut_knie_l` (= `?`) | 0,093, 0,000, 0,512 | wechselbar |
+| `herr_hut` | `herr_hut_knie_r` (= `?`) | -0,093, 0,000, 0,512 | wechselbar |
+| `herr_hut` | `herr_hut_kopf` | 0,000, -0,021, 1,462 | Gelenk |
+| `herr_hut` | `herr_hut_rumpf` | 0,000, 0,000, 0,922 | Gelenk |
+| `herr_hut` | `herr_hut_taille` (= `?`) | 0,000, 0,020, 1,066 | wechselbar |
+| `studentin` | `studentin_arm_l` | 0,160, 0,004, 1,338 | Gelenk |
+| `studentin` | `studentin_arm_r` | -0,160, 0,004, 1,338 | Gelenk |
+| `studentin` | `studentin_auge` (= `?`) | 0,000, -0,090, 1,560 | wechselbar |
+| `studentin` | `studentin_bein_l` | 0,091, 0,000, 0,887 | Gelenk |
+| `studentin` | `studentin_bein_r` | -0,091, 0,000, 0,887 | Gelenk |
+| `studentin` | `studentin_ellbogen_l` (= `?`) | 0,184, 0,004, 1,062 | wechselbar |
+| `studentin` | `studentin_ellbogen_r` (= `?`) | -0,184, 0,004, 1,062 | wechselbar |
+| `studentin` | `studentin_hand_l` (= `?`) | 0,199, 0,004, 0,754 | wechselbar |
+| `studentin` | `studentin_hand_r` (= `?`) | -0,199, 0,004, 0,754 | wechselbar |
+| `studentin` | `studentin_knie_l` (= `?`) | 0,097, 0,000, 0,494 | wechselbar |
+| `studentin` | `studentin_knie_r` (= `?`) | -0,097, 0,000, 0,494 | wechselbar |
+| `studentin` | `studentin_kopf` | 0,000, 0,016, 1,397 | Gelenk |
+| `studentin` | `studentin_rumpf` | 0,000, 0,000, 0,887 | Gelenk |
+| `studentin` | `studentin_taille` (= `?`) | 0,000, 0,020, 1,042 | wechselbar |
 <!-- /PUNKTE -->
 
 ## Modelle
 
 <!-- MODELLE -->
-290 von 290 Modellen gebaut, zusammen 115.340 Dreiecke.
+344 von 344 Modellen gebaut, zusammen 156.514 Dreiecke.
 
-### Figuren: Spieler, erste Kunden, Taube (`models.json`)
+### Figuren: Taube (`models.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/spieler1_kopf.png" width="110" alt="spieler1_kopf"> | **Spieler, Stufe 1 – Kopf**<br>`spieler1_kopf` | 367 / 1500 | 0,20 × 0,23 × 0,33 | plastik, stoff |
-| <img src="previews/spieler1_rumpf.png" width="110" alt="spieler1_rumpf"> | **Spieler, Stufe 1 – Rumpf**<br>`spieler1_rumpf` | 428 / 1500 | 0,39 × 0,29 × 0,65 | plastik, stoff |
-| <img src="previews/spieler1_arm_l.png" width="110" alt="spieler1_arm_l"> | **Spieler, Stufe 1 – linker Arm**<br>`spieler1_arm_l` | 149 / 1500 | 0,15 × 0,12 × 0,79 | plastik, stoff |
-| <img src="previews/spieler1_arm_r.png" width="110" alt="spieler1_arm_r"> | **Spieler, Stufe 1 – rechter Arm**<br>`spieler1_arm_r` | 149 / 1500 | 0,15 × 0,12 × 0,79 | plastik, stoff |
-| <img src="previews/spieler1_bein_l.png" width="110" alt="spieler1_bein_l"> | **Spieler, Stufe 1 – linkes Bein**<br>`spieler1_bein_l` | 174 / 1500 | 0,16 × 0,30 × 0,98 | plastik, stoff |
-| <img src="previews/spieler1_bein_r.png" width="110" alt="spieler1_bein_r"> | **Spieler, Stufe 1 – rechtes Bein**<br>`spieler1_bein_r` | 174 / 1500 | 0,16 × 0,30 × 0,98 | plastik, stoff |
-| <img src="previews/kunde_normal_kopf.png" width="110" alt="kunde_normal_kopf"> | **Kundin – Kopf**<br>`kunde_normal_kopf` | 377 / 1500 | 0,17 × 0,26 × 0,32 | plastik, stoff |
-| <img src="previews/kunde_normal_rumpf.png" width="110" alt="kunde_normal_rumpf"> | **Kundin – Rumpf**<br>`kunde_normal_rumpf` | 472 / 1500 | 0,34 × 0,27 × 0,63 | plastik, stoff |
-| <img src="previews/kunde_normal_arm_l.png" width="110" alt="kunde_normal_arm_l"> | **Kundin – linker Arm**<br>`kunde_normal_arm_l` | 149 / 1500 | 0,13 × 0,10 × 0,72 | plastik, stoff |
-| <img src="previews/kunde_normal_arm_r.png" width="110" alt="kunde_normal_arm_r"> | **Kundin – rechter Arm**<br>`kunde_normal_arm_r` | 149 / 1500 | 0,13 × 0,10 × 0,72 | plastik, stoff |
-| <img src="previews/kunde_normal_bein_l.png" width="110" alt="kunde_normal_bein_l"> | **Kundin – linkes Bein**<br>`kunde_normal_bein_l` | 174 / 1500 | 0,16 × 0,27 × 0,94 | plastik, stoff |
-| <img src="previews/kunde_normal_bein_r.png" width="110" alt="kunde_normal_bein_r"> | **Kundin – rechtes Bein**<br>`kunde_normal_bein_r` | 174 / 1500 | 0,16 × 0,27 × 0,94 | plastik, stoff |
-| <img src="previews/kunde_eilig_kopf.png" width="110" alt="kunde_eilig_kopf"> | **Kunde – Kopf**<br>`kunde_eilig_kopf` | 369 / 1500 | 0,20 × 0,23 × 0,33 | plastik, stoff |
-| <img src="previews/kunde_eilig_rumpf.png" width="110" alt="kunde_eilig_rumpf"> | **Kunde – Rumpf**<br>`kunde_eilig_rumpf` | 414 / 1500 | 0,40 × 0,25 × 0,68 | plastik, stoff |
-| <img src="previews/kunde_eilig_arm_l.png" width="110" alt="kunde_eilig_arm_l"> | **Kunde – linker Arm**<br>`kunde_eilig_arm_l` | 179 / 1500 | 0,15 × 0,48 × 0,39 | leuchtend, plastik, stoff |
-| <img src="previews/kunde_eilig_arm_r.png" width="110" alt="kunde_eilig_arm_r"> | **Kunde – rechter Arm**<br>`kunde_eilig_arm_r` | 209 / 1500 | 0,16 × 0,41 × 1,11 | metall, plastik, stoff |
-| <img src="previews/kunde_eilig_bein_l.png" width="110" alt="kunde_eilig_bein_l"> | **Kunde – linkes Bein**<br>`kunde_eilig_bein_l` | 142 / 1500 | 0,16 × 0,32 × 1,00 | lack, plastik, stoff |
-| <img src="previews/kunde_eilig_bein_r.png" width="110" alt="kunde_eilig_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_eilig_bein_r` | 142 / 1500 | 0,16 × 0,32 × 1,00 | lack, plastik, stoff |
 | <img src="previews/taube_rumpf.png" width="110" alt="taube_rumpf"> | **Taube – Rumpf**<br>`taube_rumpf` | 164 / 400 | 0,10 × 0,30 × 0,20 | plastik, stoff |
 | <img src="previews/taube_kopf.png" width="110" alt="taube_kopf"> | **Taube – Kopf**<br>`taube_kopf` | 112 / 400 | 0,060 × 0,104 × 0,123 | plastik, stoff |
 | <img src="previews/taube_fluegel_l.png" width="110" alt="taube_fluegel_l"> | **Taube – linker Flügel**<br>`taube_fluegel_l` | 44 / 400 | 0,050 × 0,251 × 0,078 | stoff |
 | <img src="previews/taube_fluegel_r.png" width="110" alt="taube_fluegel_r"> | **Taube – rechter Flügel**<br>`taube_fluegel_r` | 44 / 400 | 0,050 × 0,251 × 0,078 | stoff |
 
-Figuren zusammen (Summe der Teile, Grenze 1.500):
+Figuren zusammen (Summe der Teile, Grenze 400):
 
-- `spieler1` – Spieler, Stufe 1: Hoodie mit Loch, Jogginghose: 1.441 Dreiecke (Grenze 1.500)
-- `kunde_normal` – Kundin: normal: 1.495 Dreiecke (Grenze 1.500)
-- `kunde_eilig` – Kunde: eilig, mit Aktentasche und Handy: 1.455 Dreiecke (Grenze 1.500)
 - `taube` – Taube: 364 Dreiecke (Grenze 400)
 
 ### Welt 1: Startzimmer (`models.json`)
@@ -465,104 +718,20 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 | <img src="previews/pkw_rad.png" width="110" alt="pkw_rad"> | **Auto-Rad**<br>`pkw_rad` | 286 / 300 | 0,21 × 0,63 × 0,63 | chrom, metall, plastik |
 | <img src="previews/bus_rad.png" width="110" alt="bus_rad"> | **Bus-Rad**<br>`bus_rad` | 288 / 300 | 0,30 × 0,98 × 0,98<br>(vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander) | chrom, metall, plastik |
 
-### Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund (`models_figuren.json`)
+### Figuren: Hund (`models_figuren.json`)
 
 | Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
 |---|---|---:|---|---|
-| <img src="previews/spieler2_kopf.png" width="110" alt="spieler2_kopf"> | **Spieler, Stufe 2 – Kopf**<br>`spieler2_kopf` | 367 / 1500 | 0,20 × 0,23 × 0,34 | plastik, stoff |
-| <img src="previews/spieler2_rumpf.png" width="110" alt="spieler2_rumpf"> | **Spieler, Stufe 2 – Rumpf**<br>`spieler2_rumpf` | 374 / 1500 | 0,38 × 0,24 × 0,65 | stoff |
-| <img src="previews/spieler2_arm_l.png" width="110" alt="spieler2_arm_l"> | **Spieler, Stufe 2 – linker Arm**<br>`spieler2_arm_l` | 149 / 1500 | 0,14 × 0,11 × 0,78 | plastik, stoff |
-| <img src="previews/spieler2_arm_r.png" width="110" alt="spieler2_arm_r"> | **Spieler, Stufe 2 – rechter Arm**<br>`spieler2_arm_r` | 149 / 1500 | 0,14 × 0,11 × 0,78 | plastik, stoff |
-| <img src="previews/spieler2_bein_l.png" width="110" alt="spieler2_bein_l"> | **Spieler, Stufe 2 – linkes Bein**<br>`spieler2_bein_l` | 142 / 1500 | 0,16 × 0,30 × 0,97 | plastik, stoff |
-| <img src="previews/spieler2_bein_r.png" width="110" alt="spieler2_bein_r"> | **Spieler, Stufe 2 – rechtes Bein**<br>`spieler2_bein_r` | 142 / 1500 | 0,16 × 0,30 × 0,97 | plastik, stoff |
-| <img src="previews/spieler3_kopf.png" width="110" alt="spieler3_kopf"> | **Spieler, Stufe 3 – Kopf**<br>`spieler3_kopf` | 367 / 1500 | 0,20 × 0,23 × 0,34 | plastik, stoff |
-| <img src="previews/spieler3_rumpf.png" width="110" alt="spieler3_rumpf"> | **Spieler, Stufe 3 – Rumpf**<br>`spieler3_rumpf` | 431 / 1500 | 0,39 × 0,24 × 0,65 | gold, plastik, stoff |
-| <img src="previews/spieler3_arm_l.png" width="110" alt="spieler3_arm_l"> | **Spieler, Stufe 3 – linker Arm**<br>`spieler3_arm_l` | 165 / 1500 | 0,15 × 0,12 × 0,78 | plastik, stoff |
-| <img src="previews/spieler3_arm_r.png" width="110" alt="spieler3_arm_r"> | **Spieler, Stufe 3 – rechter Arm**<br>`spieler3_arm_r` | 165 / 1500 | 0,15 × 0,12 × 0,78 | plastik, stoff |
-| <img src="previews/spieler3_bein_l.png" width="110" alt="spieler3_bein_l"> | **Spieler, Stufe 3 – linkes Bein**<br>`spieler3_bein_l` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
-| <img src="previews/spieler3_bein_r.png" width="110" alt="spieler3_bein_r"> | **Spieler, Stufe 3 – rechtes Bein**<br>`spieler3_bein_r` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
-| <img src="previews/spieler4_kopf.png" width="110" alt="spieler4_kopf"> | **Spieler, Stufe 4 – Kopf**<br>`spieler4_kopf` | 381 / 1500 | 0,20 × 0,23 × 0,34 | lack, plastik, stoff |
-| <img src="previews/spieler4_rumpf.png" width="110" alt="spieler4_rumpf"> | **Spieler, Stufe 4 – Rumpf**<br>`spieler4_rumpf` | 403 / 1500 | 0,39 × 0,25 × 0,65 | plastik, stoff |
-| <img src="previews/spieler4_arm_l.png" width="110" alt="spieler4_arm_l"> | **Spieler, Stufe 4 – linker Arm**<br>`spieler4_arm_l` | 197 / 1500 | 0,16 × 0,11 × 0,78 | gold, keramik, plastik, stoff |
-| <img src="previews/spieler4_arm_r.png" width="110" alt="spieler4_arm_r"> | **Spieler, Stufe 4 – rechter Arm**<br>`spieler4_arm_r` | 149 / 1500 | 0,15 × 0,11 × 0,78 | plastik, stoff |
-| <img src="previews/spieler4_bein_l.png" width="110" alt="spieler4_bein_l"> | **Spieler, Stufe 4 – linkes Bein**<br>`spieler4_bein_l` | 142 / 1500 | 0,16 × 0,31 × 0,98 | lack, plastik, stoff |
-| <img src="previews/spieler4_bein_r.png" width="110" alt="spieler4_bein_r"> | **Spieler, Stufe 4 – rechtes Bein**<br>`spieler4_bein_r` | 142 / 1500 | 0,16 × 0,31 × 0,98 | lack, plastik, stoff |
-| <img src="previews/kunde_vip_kopf.png" width="110" alt="kunde_vip_kopf"> | **Kundin – Kopf**<br>`kunde_vip_kopf` | 417 / 1500 | 0,18 × 0,22 × 0,37 | plastik, stoff |
-| <img src="previews/kunde_vip_rumpf.png" width="110" alt="kunde_vip_rumpf"> | **Kundin – Rumpf**<br>`kunde_vip_rumpf` | 421 / 1500 | 0,48 × 0,31 × 0,86 | gold, stoff |
-| <img src="previews/kunde_vip_arm_l.png" width="110" alt="kunde_vip_arm_l"> | **Kundin – linker Arm**<br>`kunde_vip_arm_l` | 209 / 1500 | 0,17 × 0,24 × 0,89 | gold, lack, plastik, stoff |
-| <img src="previews/kunde_vip_arm_r.png" width="110" alt="kunde_vip_arm_r"> | **Kundin – rechter Arm**<br>`kunde_vip_arm_r` | 149 / 1500 | 0,17 × 0,13 × 0,76 | plastik, stoff |
-| <img src="previews/kunde_vip_bein_l.png" width="110" alt="kunde_vip_bein_l"> | **Kundin – linkes Bein**<br>`kunde_vip_bein_l` | 142 / 1500 | 0,16 × 0,30 × 0,97 | lack, plastik, stoff |
-| <img src="previews/kunde_vip_bein_r.png" width="110" alt="kunde_vip_bein_r"> | **Kundin – rechtes Bein**<br>`kunde_vip_bein_r` | 142 / 1500 | 0,16 × 0,30 × 0,97 | lack, plastik, stoff |
-| <img src="previews/kunde_kritiker_kopf.png" width="110" alt="kunde_kritiker_kopf"> | **Kunde – Kopf**<br>`kunde_kritiker_kopf` | 421 / 1500 | 0,20 × 0,23 × 0,33 | metall, plastik, stoff |
-| <img src="previews/kunde_kritiker_rumpf.png" width="110" alt="kunde_kritiker_rumpf"> | **Kunde – Rumpf**<br>`kunde_kritiker_rumpf` | 404 / 1500 | 0,38 × 0,24 × 0,67 | plastik, stoff |
-| <img src="previews/kunde_kritiker_arm_l.png" width="110" alt="kunde_kritiker_arm_l"> | **Kunde – linker Arm**<br>`kunde_kritiker_arm_l` | 191 / 1500 | 0,24 × 0,43 × 0,38<br>(Unterarm nach vorne, hält den Notizblock (Papier als schild-Fläche mit UV 0–1)) | lack, metall, plastik, schild, stoff |
-| <img src="previews/kunde_kritiker_arm_r.png" width="110" alt="kunde_kritiker_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kritiker_arm_r` | 187 / 1500 | 0,30 × 0,42 × 0,38<br>(Unterarm nach vorne, hält den Stift) | plastik, stoff |
-| <img src="previews/kunde_kritiker_bein_l.png" width="110" alt="kunde_kritiker_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kritiker_bein_l` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
-| <img src="previews/kunde_kritiker_bein_r.png" width="110" alt="kunde_kritiker_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kritiker_bein_r` | 142 / 1500 | 0,16 × 0,32 × 0,98 | lack, plastik, stoff |
-| <img src="previews/kunde_kind_kopf.png" width="110" alt="kunde_kind_kopf"> | **Kunde – Kopf**<br>`kunde_kind_kopf` | 359 / 1500 | 0,18 × 0,21 × 0,31 | plastik, stoff |
-| <img src="previews/kunde_kind_rumpf.png" width="110" alt="kunde_kind_rumpf"> | **Kunde – Rumpf**<br>`kunde_kind_rumpf` | 456 / 1500 | 0,28 × 0,33 × 0,49 | plastik, stoff |
-| <img src="previews/kunde_kind_arm_l.png" width="110" alt="kunde_kind_arm_l"> | **Kunde – linker Arm**<br>`kunde_kind_arm_l` | 149 / 1500 | 0,095 × 0,088 × 0,574 | plastik, stoff |
-| <img src="previews/kunde_kind_arm_r.png" width="110" alt="kunde_kind_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kind_arm_r` | 149 / 1500 | 0,095 × 0,088 × 0,574 | plastik, stoff |
-| <img src="previews/kunde_kind_bein_l.png" width="110" alt="kunde_kind_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kind_bein_l` | 174 / 1500 | 0,12 × 0,22 × 0,64 | plastik, stoff |
-| <img src="previews/kunde_kind_bein_r.png" width="110" alt="kunde_kind_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kind_bein_r` | 174 / 1500 | 0,12 × 0,22 × 0,64 | plastik, stoff |
-| <img src="previews/kunde_rentner_kopf.png" width="110" alt="kunde_rentner_kopf"> | **Kunde – Kopf**<br>`kunde_rentner_kopf` | 438 / 1500 | 0,20 × 0,27 × 0,34 | plastik, stoff |
-| <img src="previews/kunde_rentner_rumpf.png" width="110" alt="kunde_rentner_rumpf"> | **Kunde – Rumpf**<br>`kunde_rentner_rumpf` | 426 / 1500 | 0,39 × 0,25 × 0,61 | plastik, stoff |
-| <img src="previews/kunde_rentner_arm_l.png" width="110" alt="kunde_rentner_arm_l"> | **Kunde – linker Arm**<br>`kunde_rentner_arm_l` | 149 / 1500 | 0,15 × 0,12 × 0,76 | plastik, stoff |
-| <img src="previews/kunde_rentner_arm_r.png" width="110" alt="kunde_rentner_arm_r"> | **Kunde – rechter Arm**<br>`kunde_rentner_arm_r` | 197 / 1500 | 0,34 × 0,79 × 0,88<br>(hält die Leine; ihr Karabiner hängt bei (−0,45, −0,73, 0,51) m im Raum der Figur an der Öse des Halsbands, wenn der Hund (Rahmen hund) mit Ursprung (−0,45, −0,55, 0) neben ihm läuft) | metall, plastik, stoff |
-| <img src="previews/kunde_rentner_bein_l.png" width="110" alt="kunde_rentner_bein_l"> | **Kunde – linkes Bein**<br>`kunde_rentner_bein_l` | 142 / 1500 | 0,17 × 0,31 × 0,95 | lack, plastik, stoff |
-| <img src="previews/kunde_rentner_bein_r.png" width="110" alt="kunde_rentner_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_rentner_bein_r` | 142 / 1500 | 0,17 × 0,31 × 0,95 | lack, plastik, stoff |
 | <img src="previews/hund_rumpf.png" width="110" alt="hund_rumpf"> | **Hund – Rumpf**<br>`hund_rumpf` | 147 / 1500 | 0,24 × 0,88 × 0,23 | stoff |
 | <img src="previews/hund_kopf.png" width="110" alt="hund_kopf"> | **Hund – Kopf**<br>`hund_kopf` | 220 / 1500 | 0,20 × 0,42 × 0,28<br>(mit Halsband; dessen Öse (für die Leine des Rentners) liegt bei (0, −0,18, 0,51) m im Raum des Hundes) | gold, plastik, stoff |
 | <img src="previews/hund_bein_vl.png" width="110" alt="hund_bein_vl"> | **Hund – linkes Vorderbein**<br>`hund_bein_vl` | 80 / 1500 | 0,092 × 0,125 × 0,435 | stoff |
 | <img src="previews/hund_bein_vr.png" width="110" alt="hund_bein_vr"> | **Hund – rechtes Vorderbein**<br>`hund_bein_vr` | 80 / 1500 | 0,092 × 0,125 × 0,435 | stoff |
 | <img src="previews/hund_bein_hl.png" width="110" alt="hund_bein_hl"> | **Hund – linkes Hinterbein**<br>`hund_bein_hl` | 80 / 1500 | 0,11 × 0,18 × 0,44 | stoff |
 | <img src="previews/hund_bein_hr.png" width="110" alt="hund_bein_hr"> | **Hund – rechtes Hinterbein**<br>`hund_bein_hr` | 80 / 1500 | 0,11 × 0,18 × 0,44 | stoff |
-| <img src="previews/verkaeufer_kopf.png" width="110" alt="verkaeufer_kopf"> | **Mitarbeiterin – Kopf**<br>`verkaeufer_kopf` | 457 / 1500 | 0,20 × 0,34 × 0,33 | plastik, stoff |
-| <img src="previews/verkaeufer_rumpf.png" width="110" alt="verkaeufer_rumpf"> | **Mitarbeiterin – Rumpf**<br>`verkaeufer_rumpf` | 430 / 1500 | 0,34 × 0,25 × 0,81 | stoff |
-| <img src="previews/verkaeufer_arm_l.png" width="110" alt="verkaeufer_arm_l"> | **Mitarbeiterin – linker Arm**<br>`verkaeufer_arm_l` | 149 / 1500 | 0,128 × 0,099 × 0,731 | plastik, stoff |
-| <img src="previews/verkaeufer_arm_r.png" width="110" alt="verkaeufer_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`verkaeufer_arm_r` | 149 / 1500 | 0,128 × 0,099 × 0,731 | plastik, stoff |
-| <img src="previews/verkaeufer_bein_l.png" width="110" alt="verkaeufer_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`verkaeufer_bein_l` | 142 / 1500 | 0,16 × 0,28 × 0,95 | plastik, stoff |
-| <img src="previews/verkaeufer_bein_r.png" width="110" alt="verkaeufer_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`verkaeufer_bein_r` | 142 / 1500 | 0,16 × 0,28 × 0,95 | plastik, stoff |
-| <img src="previews/buero_kopf.png" width="110" alt="buero_kopf"> | **Mitarbeiter – Kopf**<br>`buero_kopf` | 453 / 1500 | 0,20 × 0,23 × 0,33 | plastik, stoff |
-| <img src="previews/buero_rumpf.png" width="110" alt="buero_rumpf"> | **Mitarbeiter – Rumpf**<br>`buero_rumpf` | 330 / 1500 | 0,38 × 0,24 × 0,66 | plastik, schild, stoff |
-| <img src="previews/buero_arm_l.png" width="110" alt="buero_arm_l"> | **Mitarbeiter – linker Arm**<br>`buero_arm_l` | 149 / 1500 | 0,15 × 0,12 × 0,79 | plastik, stoff |
-| <img src="previews/buero_arm_r.png" width="110" alt="buero_arm_r"> | **Mitarbeiter – rechter Arm**<br>`buero_arm_r` | 213 / 1500 | 0,19 × 0,45 × 0,37 | plastik, stoff |
-| <img src="previews/buero_bein_l.png" width="110" alt="buero_bein_l"> | **Mitarbeiter – linkes Bein**<br>`buero_bein_l` | 142 / 1500 | 0,16 × 0,32 × 0,99 | lack, plastik, stoff |
-| <img src="previews/buero_bein_r.png" width="110" alt="buero_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`buero_bein_r` | 142 / 1500 | 0,16 × 0,32 × 0,99 | lack, plastik, stoff |
-| <img src="previews/arbeiter_kopf.png" width="110" alt="arbeiter_kopf"> | **Mitarbeiter – Kopf**<br>`arbeiter_kopf` | 475 / 1500 | 0,23 × 0,32 × 0,37 | lack, plastik, stoff |
-| <img src="previews/arbeiter_rumpf.png" width="110" alt="arbeiter_rumpf"> | **Mitarbeiter – Rumpf**<br>`arbeiter_rumpf` | 368 / 1500 | 0,43 × 0,27 × 0,65 | plastik, stoff |
-| <img src="previews/arbeiter_arm_l.png" width="110" alt="arbeiter_arm_l"> | **Mitarbeiter – linker Arm**<br>`arbeiter_arm_l` | 149 / 1500 | 0,17 × 0,13 × 0,81 | stoff |
-| <img src="previews/arbeiter_arm_r.png" width="110" alt="arbeiter_arm_r"> | **Mitarbeiter – rechter Arm**<br>`arbeiter_arm_r` | 149 / 1500 | 0,17 × 0,13 × 0,81 | stoff |
-| <img src="previews/arbeiter_bein_l.png" width="110" alt="arbeiter_bein_l"> | **Mitarbeiter – linkes Bein**<br>`arbeiter_bein_l` | 174 / 1500 | 0,18 × 0,31 × 1,02 | plastik, stoff |
-| <img src="previews/arbeiter_bein_r.png" width="110" alt="arbeiter_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`arbeiter_bein_r` | 174 / 1500 | 0,18 × 0,31 × 1,02 | plastik, stoff |
-| <img src="previews/croupier_kopf.png" width="110" alt="croupier_kopf"> | **Mitarbeiterin – Kopf**<br>`croupier_kopf` | 443 / 1500 | 0,17 × 0,27 × 0,32 | gold, plastik, stoff |
-| <img src="previews/croupier_rumpf.png" width="110" alt="croupier_rumpf"> | **Mitarbeiterin – Rumpf**<br>`croupier_rumpf` | 308 / 1500 | 0,35 × 0,25 × 0,65 | gold, stoff |
-| <img src="previews/croupier_arm_l.png" width="110" alt="croupier_arm_l"> | **Mitarbeiterin – linker Arm**<br>`croupier_arm_l` | 149 / 1500 | 0,12 × 0,43 × 0,43 | plastik, stoff |
-| <img src="previews/croupier_arm_r.png" width="110" alt="croupier_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`croupier_arm_r` | 149 / 1500 | 0,12 × 0,43 × 0,43 | plastik, stoff |
-| <img src="previews/croupier_bein_l.png" width="110" alt="croupier_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`croupier_bein_l` | 142 / 1500 | 0,17 × 0,30 × 0,96 | lack, plastik, stoff |
-| <img src="previews/croupier_bein_r.png" width="110" alt="croupier_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`croupier_bein_r` | 142 / 1500 | 0,17 × 0,30 × 0,96 | lack, plastik, stoff |
-| <img src="previews/tuersteher_kopf.png" width="110" alt="tuersteher_kopf"> | **Türsteher – Kopf**<br>`tuersteher_kopf` | 518 / 1500 | 0,21 × 0,23 × 0,33 | plastik, stoff |
-| <img src="previews/tuersteher_rumpf.png" width="110" alt="tuersteher_rumpf"> | **Türsteher – Rumpf**<br>`tuersteher_rumpf` | 390 / 1500 | 0,51 × 0,30 × 0,75 | plastik, stoff |
-| <img src="previews/tuersteher_arm_l.png" width="110" alt="tuersteher_arm_l"> | **Türsteher – linker Arm**<br>`tuersteher_arm_l` | 149 / 1500 | 0,41 × 0,35 × 0,61 | plastik, stoff |
-| <img src="previews/tuersteher_arm_r.png" width="110" alt="tuersteher_arm_r"> | **Türsteher – rechter Arm**<br>`tuersteher_arm_r` | 149 / 1500 | 0,41 × 0,33 × 0,64 | plastik, stoff |
-| <img src="previews/tuersteher_bein_l.png" width="110" alt="tuersteher_bein_l"> | **Türsteher – linkes Bein**<br>`tuersteher_bein_l` | 142 / 1500 | 0,21 × 0,36 × 1,08 | lack, plastik, stoff |
-| <img src="previews/tuersteher_bein_r.png" width="110" alt="tuersteher_bein_r"> | **Türsteher – rechtes Bein**<br>`tuersteher_bein_r` | 142 / 1500 | 0,21 × 0,36 × 1,08 | lack, plastik, stoff |
 
 Figuren zusammen (Summe der Teile, Grenze 1.500):
 
-- `spieler2` – Spieler, Stufe 2: saubere Freizeitkleidung: 1.323 Dreiecke (Grenze 1.500)
-- `spieler3` – Spieler, Stufe 3: Hemd mit Weste: 1.412 Dreiecke (Grenze 1.500)
-- `spieler4` – Spieler, Stufe 4: Anzug, Uhr, Sonnenbrille: 1.414 Dreiecke (Grenze 1.500)
-- `kunde_vip` – Kundin: VIP mit Pelzmantel und Goldkette: 1.480 Dreiecke (Grenze 1.500)
-- `kunde_kritiker` – Kunde: Restaurantkritiker mit Notizblock: 1.487 Dreiecke (Grenze 1.500)
-- `kunde_kind` – Kunde: Kind: 1.461 Dreiecke (Grenze 1.500)
-- `kunde_rentner` – Kunde: Rentner mit Hundeleine: 1.494 Dreiecke (Grenze 1.500)
 - `hund` – Hund: 687 Dreiecke (Grenze 1.500)
-- `verkaeufer` – Mitarbeiterin: Verkäuferin mit Schürze und Cap: 1.469 Dreiecke (Grenze 1.500)
-- `buero` – Mitarbeiter: Büroangestellter: 1.429 Dreiecke (Grenze 1.500)
-- `arbeiter` – Mitarbeiter: Fabrikarbeiter mit Helm: 1.489 Dreiecke (Grenze 1.500)
-- `croupier` – Mitarbeiterin: Croupière: 1.333 Dreiecke (Grenze 1.500)
-- `tuersteher` – Türsteher: 1.490 Dreiecke (Grenze 1.500)
 
 ### Welt 2: Garage mit 3D-Druckern (`models_welt2.json`)
 
@@ -742,16 +911,200 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 | <img src="previews/schnee_bushaltestelle.png" width="110" alt="schnee_bushaltestelle"> | **Schneehaube Bushaltestelle**<br>`schnee_bushaltestelle` | 128 / 400 | 4,28 × 1,57 × 0,33<br>(Schnee auf dem Dach und dem H-Schild, Eiszapfen; dockt an bushaltestelle an) | glas, stoff |
 | <img src="previews/schnee_altbau.png" width="110" alt="schnee_altbau"> | **Schneehaube Altbau-Dach**<br>`schnee_altbau` | 312 / 400 | 8,00 × 8,30 × 4,93<br>(Schnee auf beiden Dachflächen, First, Gauben und Schornstein, Eiszapfen an der Rinne; dockt an altbau_dach an) | glas, stoff |
 | <img src="previews/schnee_plattenbau.png" width="110" alt="schnee_plattenbau"> | **Schneehaube Plattenbau-Dach**<br>`schnee_plattenbau` | 204 / 400 | 10,86 × 10,09 × 1,48<br>(Schnee auf Dachfläche (an der Attika angeweht), Attika, Aufbau und Luke; dockt an plattenbau_dach an) | glas, stoff |
+
+### Menschen: Spieler, Kunden, Personal (`models_menschen.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/spieler1_kopf.png" width="110" alt="spieler1_kopf"> | **Spieler, Stufe 1 – Kopf**<br>`spieler1_kopf` | 768 / 900 | 0,18 × 0,24 × 0,35 | haare, haut, keramik, plastik |
+| <img src="previews/spieler1_rumpf.png" width="110" alt="spieler1_rumpf"> | **Spieler, Stufe 1 – Rumpf**<br>`spieler1_rumpf` | 827 / 900 | 0,36 × 0,28 × 0,72 | plastik, stoff |
+| <img src="previews/spieler1_arm_l.png" width="110" alt="spieler1_arm_l"> | **Spieler, Stufe 1 – linker Arm**<br>`spieler1_arm_l` | 240 / 300 | 0,14 × 0,13 × 0,77 | haut, stoff |
+| <img src="previews/spieler1_arm_r.png" width="110" alt="spieler1_arm_r"> | **Spieler, Stufe 1 – rechter Arm**<br>`spieler1_arm_r` | 240 / 300 | 0,14 × 0,13 × 0,77 | haut, stoff |
+| <img src="previews/spieler1_bein_l.png" width="110" alt="spieler1_bein_l"> | **Spieler, Stufe 1 – linkes Bein**<br>`spieler1_bein_l` | 294 / 300 | 0,18 × 0,31 × 1,01 | gummi, stoff |
+| <img src="previews/spieler1_bein_r.png" width="110" alt="spieler1_bein_r"> | **Spieler, Stufe 1 – rechtes Bein**<br>`spieler1_bein_r` | 294 / 300 | 0,18 × 0,31 × 1,01 | gummi, stoff |
+| <img src="previews/spieler2_kopf.png" width="110" alt="spieler2_kopf"> | **Spieler, Stufe 2 – Kopf**<br>`spieler2_kopf` | 768 / 900 | 0,17 × 0,23 × 0,34 | haare, haut, keramik, plastik |
+| <img src="previews/spieler2_rumpf.png" width="110" alt="spieler2_rumpf"> | **Spieler, Stufe 2 – Rumpf**<br>`spieler2_rumpf` | 666 / 900 | 0,34 × 0,25 × 0,71 | plastik, stoff |
+| <img src="previews/spieler2_arm_l.png" width="110" alt="spieler2_arm_l"> | **Spieler, Stufe 2 – linker Arm**<br>`spieler2_arm_l` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
+| <img src="previews/spieler2_arm_r.png" width="110" alt="spieler2_arm_r"> | **Spieler, Stufe 2 – rechter Arm**<br>`spieler2_arm_r` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
+| <img src="previews/spieler2_bein_l.png" width="110" alt="spieler2_bein_l"> | **Spieler, Stufe 2 – linkes Bein**<br>`spieler2_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, stoff |
+| <img src="previews/spieler2_bein_r.png" width="110" alt="spieler2_bein_r"> | **Spieler, Stufe 2 – rechtes Bein**<br>`spieler2_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, stoff |
+| <img src="previews/spieler3_kopf.png" width="110" alt="spieler3_kopf"> | **Spieler, Stufe 3 – Kopf**<br>`spieler3_kopf` | 768 / 900 | 0,18 × 0,24 × 0,35 | haare, haut, keramik, plastik |
+| <img src="previews/spieler3_rumpf.png" width="110" alt="spieler3_rumpf"> | **Spieler, Stufe 3 – Rumpf**<br>`spieler3_rumpf` | 737 / 900 | 0,35 × 0,25 × 0,72 | leder, plastik, stoff |
+| <img src="previews/spieler3_arm_l.png" width="110" alt="spieler3_arm_l"> | **Spieler, Stufe 3 – linker Arm**<br>`spieler3_arm_l` | 240 / 300 | 0,14 × 0,12 × 0,78 | haut, stoff |
+| <img src="previews/spieler3_arm_r.png" width="110" alt="spieler3_arm_r"> | **Spieler, Stufe 3 – rechter Arm**<br>`spieler3_arm_r` | 240 / 300 | 0,14 × 0,12 × 0,78 | haut, stoff |
+| <img src="previews/spieler3_bein_l.png" width="110" alt="spieler3_bein_l"> | **Spieler, Stufe 3 – linkes Bein**<br>`spieler3_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
+| <img src="previews/spieler3_bein_r.png" width="110" alt="spieler3_bein_r"> | **Spieler, Stufe 3 – rechtes Bein**<br>`spieler3_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
+| <img src="previews/spieler4_kopf.png" width="110" alt="spieler4_kopf"> | **Spieler, Stufe 4 – Kopf**<br>`spieler4_kopf` | 838 / 900 | 0,17 × 0,24 × 0,34 | glas, haare, haut, keramik, plastik |
+| <img src="previews/spieler4_rumpf.png" width="110" alt="spieler4_rumpf"> | **Spieler, Stufe 4 – Rumpf**<br>`spieler4_rumpf` | 865 / 900 | 0,37 × 0,27 × 0,72 | plastik, stoff |
+| <img src="previews/spieler4_arm_l.png" width="110" alt="spieler4_arm_l"> | **Spieler, Stufe 4 – linker Arm**<br>`spieler4_arm_l` | 300 / 300 | 0,14 × 0,13 × 0,78 | gold, haut, stoff |
+| <img src="previews/spieler4_arm_r.png" width="110" alt="spieler4_arm_r"> | **Spieler, Stufe 4 – rechter Arm**<br>`spieler4_arm_r` | 272 / 300 | 0,14 × 0,13 × 0,78 | haut, stoff |
+| <img src="previews/spieler4_bein_l.png" width="110" alt="spieler4_bein_l"> | **Spieler, Stufe 4 – linkes Bein**<br>`spieler4_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
+| <img src="previews/spieler4_bein_r.png" width="110" alt="spieler4_bein_r"> | **Spieler, Stufe 4 – rechtes Bein**<br>`spieler4_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
+| <img src="previews/kunde_normal_kopf.png" width="110" alt="kunde_normal_kopf"> | **Kunde – Kopf**<br>`kunde_normal_kopf` | 768 / 900 | 0,17 × 0,23 × 0,34 | haare, haut, keramik, plastik |
+| <img src="previews/kunde_normal_rumpf.png" width="110" alt="kunde_normal_rumpf"> | **Kunde – Rumpf**<br>`kunde_normal_rumpf` | 600 / 900 | 0,34 × 0,25 × 0,68 | stoff |
+| <img src="previews/kunde_normal_arm_l.png" width="110" alt="kunde_normal_arm_l"> | **Kunde – linker Arm**<br>`kunde_normal_arm_l` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
+| <img src="previews/kunde_normal_arm_r.png" width="110" alt="kunde_normal_arm_r"> | **Kunde – rechter Arm**<br>`kunde_normal_arm_r` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
+| <img src="previews/kunde_normal_bein_l.png" width="110" alt="kunde_normal_bein_l"> | **Kunde – linkes Bein**<br>`kunde_normal_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, stoff |
+| <img src="previews/kunde_normal_bein_r.png" width="110" alt="kunde_normal_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_normal_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, stoff |
+| <img src="previews/kunde_eilig_kopf.png" width="110" alt="kunde_eilig_kopf"> | **Kunde – Kopf**<br>`kunde_eilig_kopf` | 768 / 900 | 0,18 × 0,24 × 0,35 | haare, haut, keramik, plastik |
+| <img src="previews/kunde_eilig_rumpf.png" width="110" alt="kunde_eilig_rumpf"> | **Kunde – Rumpf**<br>`kunde_eilig_rumpf` | 858 / 900 | 0,37 × 0,27 × 0,73 | stoff |
+| <img src="previews/kunde_eilig_arm_l.png" width="110" alt="kunde_eilig_arm_l"> | **Kunde – linker Arm**<br>`kunde_eilig_arm_l` | 226 / 300 | 0,14 × 0,50 × 0,47 | haut, leuchtend, plastik, stoff |
+| <img src="previews/kunde_eilig_arm_r.png" width="110" alt="kunde_eilig_arm_r"> | **Kunde – rechter Arm**<br>`kunde_eilig_arm_r` | 298 / 300 | 0,18 × 0,41 × 1,04 | haut, leder, metall, stoff |
+| <img src="previews/kunde_eilig_bein_l.png" width="110" alt="kunde_eilig_bein_l"> | **Kunde – linkes Bein**<br>`kunde_eilig_bein_l` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
+| <img src="previews/kunde_eilig_bein_r.png" width="110" alt="kunde_eilig_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_eilig_bein_r` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
+| <img src="previews/kunde_vip_kopf.png" width="110" alt="kunde_vip_kopf"> | **Kundin – Kopf**<br>`kunde_vip_kopf` | 796 / 900 | 0,18 × 0,24 × 0,36 | haare, haut, keramik, plastik |
+| <img src="previews/kunde_vip_rumpf.png" width="110" alt="kunde_vip_rumpf"> | **Kundin – Rumpf**<br>`kunde_vip_rumpf` | 812 / 900 | 0,41 × 0,31 × 0,70 | gold, stoff |
+| <img src="previews/kunde_vip_arm_l.png" width="110" alt="kunde_vip_arm_l"> | **Kundin – linker Arm**<br>`kunde_vip_arm_l` | 240 / 300 | 0,15 × 0,13 × 0,73 | haut, stoff |
+| <img src="previews/kunde_vip_arm_r.png" width="110" alt="kunde_vip_arm_r"> | **Kundin – rechter Arm**<br>`kunde_vip_arm_r` | 240 / 300 | 0,15 × 0,13 × 0,73 | haut, stoff |
+| <img src="previews/kunde_vip_bein_l.png" width="110" alt="kunde_vip_bein_l"> | **Kundin – linkes Bein**<br>`kunde_vip_bein_l` | 278 / 300 | 0,17 × 0,29 × 1,00 | gummi, leder, stoff |
+| <img src="previews/kunde_vip_bein_r.png" width="110" alt="kunde_vip_bein_r"> | **Kundin – rechtes Bein**<br>`kunde_vip_bein_r` | 278 / 300 | 0,17 × 0,29 × 1,00 | gummi, leder, stoff |
+| <img src="previews/kunde_kritiker_kopf.png" width="110" alt="kunde_kritiker_kopf"> | **Kunde – Kopf**<br>`kunde_kritiker_kopf` | 898 / 900 | 0,17 × 0,23 × 0,34 | haare, haut, keramik, plastik |
+| <img src="previews/kunde_kritiker_rumpf.png" width="110" alt="kunde_kritiker_rumpf"> | **Kunde – Rumpf**<br>`kunde_kritiker_rumpf` | 824 / 900 | 0,36 × 0,27 × 0,71 | stoff |
+| <img src="previews/kunde_kritiker_arm_l.png" width="110" alt="kunde_kritiker_arm_l"> | **Kunde – linker Arm**<br>`kunde_kritiker_arm_l` | 236 / 300 | 0,13 × 0,51 × 0,50 | haut, leder, plastik, stoff |
+| <img src="previews/kunde_kritiker_arm_r.png" width="110" alt="kunde_kritiker_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kritiker_arm_r` | 240 / 300 | 0,14 × 0,13 × 0,77 | haut, stoff |
+| <img src="previews/kunde_kritiker_bein_l.png" width="110" alt="kunde_kritiker_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kritiker_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, leder, stoff |
+| <img src="previews/kunde_kritiker_bein_r.png" width="110" alt="kunde_kritiker_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kritiker_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, leder, stoff |
+| <img src="previews/kunde_kind_kopf.png" width="110" alt="kunde_kind_kopf"> | **Kunde – Kopf**<br>`kunde_kind_kopf` | 768 / 900 | 0,17 × 0,22 × 0,30 | haare, haut, keramik, plastik |
+| <img src="previews/kunde_kind_rumpf.png" width="110" alt="kunde_kind_rumpf"> | **Kunde – Rumpf**<br>`kunde_kind_rumpf` | 568 / 900 | 0,25 × 0,17 × 0,49 | stoff |
+| <img src="previews/kunde_kind_arm_l.png" width="110" alt="kunde_kind_arm_l"> | **Kunde – linker Arm**<br>`kunde_kind_arm_l` | 256 / 300 | 0,083 × 0,088 × 0,557 | haut, stoff |
+| <img src="previews/kunde_kind_arm_r.png" width="110" alt="kunde_kind_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kind_arm_r` | 256 / 300 | 0,083 × 0,088 × 0,557 | haut, stoff |
+| <img src="previews/kunde_kind_bein_l.png" width="110" alt="kunde_kind_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kind_bein_l` | 290 / 300 | 0,13 × 0,22 × 0,70 | gummi, haut, stoff |
+| <img src="previews/kunde_kind_bein_r.png" width="110" alt="kunde_kind_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kind_bein_r` | 290 / 300 | 0,13 × 0,22 × 0,70 | gummi, haut, stoff |
+| <img src="previews/kunde_rentner_kopf.png" width="110" alt="kunde_rentner_kopf"> | **Kunde – Kopf**<br>`kunde_rentner_kopf` | 798 / 900 | 0,17 × 0,23 × 0,31 | haare, haut, keramik, metall, plastik |
+| <img src="previews/kunde_rentner_rumpf.png" width="110" alt="kunde_rentner_rumpf"> | **Kunde – Rumpf**<br>`kunde_rentner_rumpf` | 685 / 900 | 0,35 × 0,31 × 0,69 | plastik, stoff |
+| <img src="previews/kunde_rentner_arm_l.png" width="110" alt="kunde_rentner_arm_l"> | **Kunde – linker Arm**<br>`kunde_rentner_arm_l` | 240 / 300 | 0,14 × 0,12 × 0,75 | haut, stoff |
+| <img src="previews/kunde_rentner_arm_r.png" width="110" alt="kunde_rentner_arm_r"> | **Kunde – rechter Arm**<br>`kunde_rentner_arm_r` | 276 / 300 | 0,33 × 0,74 × 0,90 | haut, leder, metall, stoff |
+| <img src="previews/kunde_rentner_bein_l.png" width="110" alt="kunde_rentner_bein_l"> | **Kunde – linkes Bein**<br>`kunde_rentner_bein_l` | 278 / 300 | 0,17 × 0,30 × 0,97 | gummi, leder, stoff |
+| <img src="previews/kunde_rentner_bein_r.png" width="110" alt="kunde_rentner_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_rentner_bein_r` | 278 / 300 | 0,17 × 0,30 × 0,97 | gummi, leder, stoff |
+| <img src="previews/verkaeufer_kopf.png" width="110" alt="verkaeufer_kopf"> | **Mitarbeiter – Kopf**<br>`verkaeufer_kopf` | 824 / 900 | 0,18 × 0,30 × 0,34 | haare, haut, keramik, plastik, stoff |
+| <img src="previews/verkaeufer_rumpf.png" width="110" alt="verkaeufer_rumpf"> | **Mitarbeiter – Rumpf**<br>`verkaeufer_rumpf` | 826 / 900 | 0,35 × 0,26 × 0,89 | stoff |
+| <img src="previews/verkaeufer_arm_l.png" width="110" alt="verkaeufer_arm_l"> | **Mitarbeiter – linker Arm**<br>`verkaeufer_arm_l` | 256 / 300 | 0,12 × 0,12 × 0,78 | haut, stoff |
+| <img src="previews/verkaeufer_arm_r.png" width="110" alt="verkaeufer_arm_r"> | **Mitarbeiter – rechter Arm**<br>`verkaeufer_arm_r` | 256 / 300 | 0,12 × 0,12 × 0,78 | haut, stoff |
+| <img src="previews/verkaeufer_bein_l.png" width="110" alt="verkaeufer_bein_l"> | **Mitarbeiter – linkes Bein**<br>`verkaeufer_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,02 | gummi, stoff |
+| <img src="previews/verkaeufer_bein_r.png" width="110" alt="verkaeufer_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`verkaeufer_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,02 | gummi, stoff |
+| <img src="previews/buero_kopf.png" width="110" alt="buero_kopf"> | **Mitarbeiter – Kopf**<br>`buero_kopf` | 768 / 900 | 0,18 × 0,24 × 0,35 | haare, haut, keramik, plastik |
+| <img src="previews/buero_rumpf.png" width="110" alt="buero_rumpf"> | **Mitarbeiter – Rumpf**<br>`buero_rumpf` | 685 / 900 | 0,35 × 0,25 × 0,73 | leder, stoff |
+| <img src="previews/buero_arm_l.png" width="110" alt="buero_arm_l"> | **Mitarbeiter – linker Arm**<br>`buero_arm_l` | 272 / 300 | 0,14 × 0,13 × 0,79 | haut, stoff |
+| <img src="previews/buero_arm_r.png" width="110" alt="buero_arm_r"> | **Mitarbeiter – rechter Arm**<br>`buero_arm_r` | 272 / 300 | 0,14 × 0,13 × 0,79 | haut, stoff |
+| <img src="previews/buero_bein_l.png" width="110" alt="buero_bein_l"> | **Mitarbeiter – linkes Bein**<br>`buero_bein_l` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
+| <img src="previews/buero_bein_r.png" width="110" alt="buero_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`buero_bein_r` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
+
+Figuren zusammen (Summe der Teile, Grenze 3.000):
+
+- `spieler1` – Spieler, Stufe 1: Hoodie mit Loch, Jogginghose, alte Turnschuhe: 2.663 Dreiecke (Grenze 3.000)
+- `spieler2` – Spieler, Stufe 2: saubere Freizeitkleidung: 2.502 Dreiecke (Grenze 3.000)
+- `spieler3` – Spieler, Stufe 3: Hemd mit Weste: 2.541 Dreiecke (Grenze 3.000)
+- `spieler4` – Spieler, Stufe 4: Anzug, Uhr, Sonnenbrille: 2.831 Dreiecke (Grenze 3.000)
+- `kunde_normal` – Kunde: normal: 2.436 Dreiecke (Grenze 3.000)
+- `kunde_eilig` – Kunde: eilig, mit Aktentasche und Handy: 2.706 Dreiecke (Grenze 3.000)
+- `kunde_vip` – Kundin: VIP mit Pelzmantel und Goldkette: 2.644 Dreiecke (Grenze 3.000)
+- `kunde_kritiker` – Kunde: Restaurantkritiker mit Notizblock und Brille: 2.754 Dreiecke (Grenze 3.000)
+- `kunde_kind` – Kunde: Kind: 2.428 Dreiecke (Grenze 3.000)
+- `kunde_rentner` – Kunde: Rentner, leicht gebeugt, Strickjacke, Hundeleine: 2.555 Dreiecke (Grenze 3.000)
+- `verkaeufer` – Mitarbeiter: Verkäufer mit Schürze und Cap: 2.718 Dreiecke (Grenze 3.000)
+- `buero` – Mitarbeiter: Büroangestellter: 2.553 Dreiecke (Grenze 3.000)
+
+### Menschen: Personal und Passanten (`models_menschen_2.json`)
+
+| Vorschau | Modell | Dreiecke | Größe B × T × H (m) | Materialien |
+|---|---|---:|---|---|
+| <img src="previews/arbeiter_kopf.png" width="110" alt="arbeiter_kopf"> | **Mitarbeiter – Kopf**<br>`arbeiter_kopf` | 888 / 900 | 0,29 × 0,35 × 0,39 | haare, haut, keramik, plastik |
+| <img src="previews/arbeiter_rumpf.png" width="110" alt="arbeiter_rumpf"> | **Mitarbeiter – Rumpf**<br>`arbeiter_rumpf` | 800 / 900 | 0,38 × 0,26 × 0,73 | leder, plastik, stoff |
+| <img src="previews/arbeiter_arm_l.png" width="110" alt="arbeiter_arm_l"> | **Mitarbeiter – linker Arm**<br>`arbeiter_arm_l` | 272 / 300 | 0,15 × 0,13 × 0,79 | haut, stoff |
+| <img src="previews/arbeiter_arm_r.png" width="110" alt="arbeiter_arm_r"> | **Mitarbeiter – rechter Arm**<br>`arbeiter_arm_r` | 272 / 300 | 0,15 × 0,13 × 0,79 | haut, stoff |
+| <img src="previews/arbeiter_bein_l.png" width="110" alt="arbeiter_bein_l"> | **Mitarbeiter – linkes Bein**<br>`arbeiter_bein_l` | 298 / 300 | 0,18 × 0,32 × 1,04 | gummi, leder, stoff |
+| <img src="previews/arbeiter_bein_r.png" width="110" alt="arbeiter_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`arbeiter_bein_r` | 298 / 300 | 0,18 × 0,32 × 1,04 | gummi, leder, stoff |
+| <img src="previews/croupier_kopf.png" width="110" alt="croupier_kopf"> | **Mitarbeiterin – Kopf**<br>`croupier_kopf` | 758 / 900 | 0,16 × 0,25 × 0,35 | haare, haut, keramik, plastik |
+| <img src="previews/croupier_rumpf.png" width="110" alt="croupier_rumpf"> | **Mitarbeiterin – Rumpf**<br>`croupier_rumpf` | 737 / 900 | 0,36 × 0,27 × 0,69 | gold, stoff |
+| <img src="previews/croupier_arm_l.png" width="110" alt="croupier_arm_l"> | **Mitarbeiterin – linker Arm**<br>`croupier_arm_l` | 240 / 300 | 0,12 × 0,11 × 0,73 | haut, stoff |
+| <img src="previews/croupier_arm_r.png" width="110" alt="croupier_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`croupier_arm_r` | 240 / 300 | 0,12 × 0,11 × 0,73 | haut, stoff |
+| <img src="previews/croupier_bein_l.png" width="110" alt="croupier_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`croupier_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,98 | gummi, leder, stoff |
+| <img src="previews/croupier_bein_r.png" width="110" alt="croupier_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`croupier_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,98 | gummi, leder, stoff |
+| <img src="previews/tuersteher_kopf.png" width="110" alt="tuersteher_kopf"> | **Türsteher – Kopf**<br>`tuersteher_kopf` | 632 / 900 | 0,20 × 0,24 × 0,35 | haare, haut, keramik, plastik |
+| <img src="previews/tuersteher_rumpf.png" width="110" alt="tuersteher_rumpf"> | **Türsteher – Rumpf**<br>`tuersteher_rumpf` | 861 / 900 | 0,45 × 0,30 × 0,78 | plastik, stoff |
+| <img src="previews/tuersteher_arm_l.png" width="110" alt="tuersteher_arm_l"> | **Türsteher – linker Arm**<br>`tuersteher_arm_l` | 272 / 300 | 0,16 × 0,14 × 0,84 | haut, stoff |
+| <img src="previews/tuersteher_arm_r.png" width="110" alt="tuersteher_arm_r"> | **Türsteher – rechter Arm**<br>`tuersteher_arm_r` | 272 / 300 | 0,16 × 0,14 × 0,84 | haut, stoff |
+| <img src="previews/tuersteher_bein_l.png" width="110" alt="tuersteher_bein_l"> | **Türsteher – linkes Bein**<br>`tuersteher_bein_l` | 278 / 300 | 0,20 × 0,34 × 1,09 | gummi, leder, stoff |
+| <img src="previews/tuersteher_bein_r.png" width="110" alt="tuersteher_bein_r"> | **Türsteher – rechtes Bein**<br>`tuersteher_bein_r` | 278 / 300 | 0,20 × 0,34 × 1,09 | gummi, leder, stoff |
+| <img src="previews/kundin_kopf.png" width="110" alt="kundin_kopf"> | **Kundin – Kopf**<br>`kundin_kopf` | 796 / 900 | 0,17 × 0,23 × 0,39 | haare, haut, keramik, plastik |
+| <img src="previews/kundin_rumpf.png" width="110" alt="kundin_rumpf"> | **Kundin – Rumpf**<br>`kundin_rumpf` | 600 / 900 | 0,36 × 0,26 × 0,65 | stoff |
+| <img src="previews/kundin_arm_l.png" width="110" alt="kundin_arm_l"> | **Kundin – linker Arm**<br>`kundin_arm_l` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
+| <img src="previews/kundin_arm_r.png" width="110" alt="kundin_arm_r"> | **Kundin – rechter Arm**<br>`kundin_arm_r` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
+| <img src="previews/kundin_bein_l.png" width="110" alt="kundin_bein_l"> | **Kundin – linkes Bein**<br>`kundin_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,95 | gummi, stoff |
+| <img src="previews/kundin_bein_r.png" width="110" alt="kundin_bein_r"> | **Kundin – rechtes Bein**<br>`kundin_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,95 | gummi, stoff |
+| <img src="previews/kundin_eilig_kopf.png" width="110" alt="kundin_eilig_kopf"> | **Kundin – Kopf**<br>`kundin_eilig_kopf` | 796 / 900 | 0,17 × 0,23 × 0,32 | haare, haut, keramik, plastik |
+| <img src="previews/kundin_eilig_rumpf.png" width="110" alt="kundin_eilig_rumpf"> | **Kundin – Rumpf**<br>`kundin_eilig_rumpf` | 804 / 900 | 0,37 × 0,27 × 0,66 | stoff |
+| <img src="previews/kundin_eilig_arm_l.png" width="110" alt="kundin_eilig_arm_l"> | **Kundin – linker Arm**<br>`kundin_eilig_arm_l` | 240 / 300 | 0,13 × 0,11 × 0,71 | haut, stoff |
+| <img src="previews/kundin_eilig_arm_r.png" width="110" alt="kundin_eilig_arm_r"> | **Kundin – rechter Arm**<br>`kundin_eilig_arm_r` | 298 / 300 | 0,15 × 0,27 × 0,89 | haut, leder, stoff |
+| <img src="previews/kundin_eilig_bein_l.png" width="110" alt="kundin_eilig_bein_l"> | **Kundin – linkes Bein**<br>`kundin_eilig_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,97 | gummi, leder, stoff |
+| <img src="previews/kundin_eilig_bein_r.png" width="110" alt="kundin_eilig_bein_r"> | **Kundin – rechtes Bein**<br>`kundin_eilig_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,97 | gummi, leder, stoff |
+| <img src="previews/verkaeuferin_kopf.png" width="110" alt="verkaeuferin_kopf"> | **Mitarbeiterin – Kopf**<br>`verkaeuferin_kopf` | 766 / 900 | 0,16 × 0,27 × 0,31 | haare, haut, keramik, plastik |
+| <img src="previews/verkaeuferin_rumpf.png" width="110" alt="verkaeuferin_rumpf"> | **Mitarbeiterin – Rumpf**<br>`verkaeuferin_rumpf` | 826 / 900 | 0,35 × 0,26 × 0,83 | stoff |
+| <img src="previews/verkaeuferin_arm_l.png" width="110" alt="verkaeuferin_arm_l"> | **Mitarbeiterin – linker Arm**<br>`verkaeuferin_arm_l` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
+| <img src="previews/verkaeuferin_arm_r.png" width="110" alt="verkaeuferin_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`verkaeuferin_arm_r` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
+| <img src="previews/verkaeuferin_bein_l.png" width="110" alt="verkaeuferin_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`verkaeuferin_bein_l` | 278 / 300 | 0,17 × 0,28 × 0,95 | gummi, stoff |
+| <img src="previews/verkaeuferin_bein_r.png" width="110" alt="verkaeuferin_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`verkaeuferin_bein_r` | 278 / 300 | 0,17 × 0,28 × 0,95 | gummi, stoff |
+| <img src="previews/buero_frau_kopf.png" width="110" alt="buero_frau_kopf"> | **Mitarbeiterin – Kopf**<br>`buero_frau_kopf` | 880 / 900 | 0,17 × 0,23 × 0,33 | haare, haut, keramik, plastik |
+| <img src="previews/buero_frau_rumpf.png" width="110" alt="buero_frau_rumpf"> | **Mitarbeiterin – Rumpf**<br>`buero_frau_rumpf` | 660 / 900 | 0,36 × 0,26 × 0,67 | stoff |
+| <img src="previews/buero_frau_arm_l.png" width="110" alt="buero_frau_arm_l"> | **Mitarbeiterin – linker Arm**<br>`buero_frau_arm_l` | 240 / 300 | 0,12 × 0,11 × 0,72 | haut, stoff |
+| <img src="previews/buero_frau_arm_r.png" width="110" alt="buero_frau_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`buero_frau_arm_r` | 240 / 300 | 0,12 × 0,11 × 0,72 | haut, stoff |
+| <img src="previews/buero_frau_bein_l.png" width="110" alt="buero_frau_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`buero_frau_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, leder, stoff |
+| <img src="previews/buero_frau_bein_r.png" width="110" alt="buero_frau_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`buero_frau_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, leder, stoff |
+| <img src="previews/jogger_kopf.png" width="110" alt="jogger_kopf"> | **Passantin – Kopf**<br>`jogger_kopf` | 838 / 900 | 0,17 × 0,26 × 0,31 | haare, haut, keramik, plastik, stoff |
+| <img src="previews/jogger_rumpf.png" width="110" alt="jogger_rumpf"> | **Passantin – Rumpf**<br>`jogger_rumpf` | 600 / 900 | 0,36 × 0,26 × 0,65 | stoff |
+| <img src="previews/jogger_arm_l.png" width="110" alt="jogger_arm_l"> | **Passantin – linker Arm**<br>`jogger_arm_l` | 284 / 300 | 0,11 × 0,11 × 0,72 | haut, plastik, stoff |
+| <img src="previews/jogger_arm_r.png" width="110" alt="jogger_arm_r"> | **Passantin – rechter Arm**<br>`jogger_arm_r` | 256 / 300 | 0,10 × 0,11 × 0,72 | haut, stoff |
+| <img src="previews/jogger_bein_l.png" width="110" alt="jogger_bein_l"> | **Passantin – linkes Bein**<br>`jogger_bein_l` | 278 / 300 | 0,16 × 0,29 × 0,97 | gummi, stoff |
+| <img src="previews/jogger_bein_r.png" width="110" alt="jogger_bein_r"> | **Passantin – rechtes Bein**<br>`jogger_bein_r` | 278 / 300 | 0,16 × 0,29 × 0,97 | gummi, stoff |
+| <img src="previews/teenager_kopf.png" width="110" alt="teenager_kopf"> | **Passant – Kopf**<br>`teenager_kopf` | 884 / 900 | 0,21 × 0,23 × 0,35 | haare, haut, keramik, plastik |
+| <img src="previews/teenager_rumpf.png" width="110" alt="teenager_rumpf"> | **Passant – Rumpf**<br>`teenager_rumpf` | 804 / 900 | 0,34 × 0,27 × 0,71 | plastik, stoff |
+| <img src="previews/teenager_arm_l.png" width="110" alt="teenager_arm_l"> | **Passant – linker Arm**<br>`teenager_arm_l` | 240 / 300 | 0,14 × 0,12 × 0,76 | haut, stoff |
+| <img src="previews/teenager_arm_r.png" width="110" alt="teenager_arm_r"> | **Passant – rechter Arm**<br>`teenager_arm_r` | 240 / 300 | 0,14 × 0,12 × 0,76 | haut, stoff |
+| <img src="previews/teenager_bein_l.png" width="110" alt="teenager_bein_l"> | **Passant – linkes Bein**<br>`teenager_bein_l` | 278 / 300 | 0,17 × 0,30 × 0,99 | gummi, stoff |
+| <img src="previews/teenager_bein_r.png" width="110" alt="teenager_bein_r"> | **Passant – rechtes Bein**<br>`teenager_bein_r` | 278 / 300 | 0,17 × 0,30 × 0,99 | gummi, stoff |
+| <img src="previews/einkaeuferin_kopf.png" width="110" alt="einkaeuferin_kopf"> | **Passantin – Kopf**<br>`einkaeuferin_kopf` | 764 / 900 | 0,18 × 0,22 × 0,34 | haare, haut, keramik, plastik |
+| <img src="previews/einkaeuferin_rumpf.png" width="110" alt="einkaeuferin_rumpf"> | **Passantin – Rumpf**<br>`einkaeuferin_rumpf` | 653 / 900 | 0,37 × 0,27 × 0,64 | plastik, stoff |
+| <img src="previews/einkaeuferin_arm_l.png" width="110" alt="einkaeuferin_arm_l"> | **Passantin – linker Arm**<br>`einkaeuferin_arm_l` | 240 / 300 | 0,13 × 0,11 × 0,71 | haut, stoff |
+| <img src="previews/einkaeuferin_arm_r.png" width="110" alt="einkaeuferin_arm_r"> | **Passantin – rechter Arm**<br>`einkaeuferin_arm_r` | 296 / 300 | 0,18 × 0,36 × 1,16 | haut, pflanze, stoff |
+| <img src="previews/einkaeuferin_bein_l.png" width="110" alt="einkaeuferin_bein_l"> | **Passantin – linkes Bein**<br>`einkaeuferin_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,94 | gummi, leder, stoff |
+| <img src="previews/einkaeuferin_bein_r.png" width="110" alt="einkaeuferin_bein_r"> | **Passantin – rechtes Bein**<br>`einkaeuferin_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,94 | gummi, leder, stoff |
+| <img src="previews/herr_hut_kopf.png" width="110" alt="herr_hut_kopf"> | **Passant – Kopf**<br>`herr_hut_kopf` | 900 / 900 | 0,29 × 0,34 × 0,35 | haare, haut, keramik, plastik, stoff |
+| <img src="previews/herr_hut_rumpf.png" width="110" alt="herr_hut_rumpf"> | **Passant – Rumpf**<br>`herr_hut_rumpf` | 770 / 900 | 0,37 × 0,29 × 0,71 | plastik, stoff |
+| <img src="previews/herr_hut_arm_l.png" width="110" alt="herr_hut_arm_l"> | **Passant – linker Arm**<br>`herr_hut_arm_l` | 240 / 300 | 0,15 × 0,13 × 0,76 | haut, stoff |
+| <img src="previews/herr_hut_arm_r.png" width="110" alt="herr_hut_arm_r"> | **Passant – rechter Arm**<br>`herr_hut_arm_r` | 240 / 300 | 0,15 × 0,13 × 0,76 | haut, stoff |
+| <img src="previews/herr_hut_bein_l.png" width="110" alt="herr_hut_bein_l"> | **Passant – linkes Bein**<br>`herr_hut_bein_l` | 278 / 300 | 0,17 × 0,31 × 0,99 | gummi, leder, stoff |
+| <img src="previews/herr_hut_bein_r.png" width="110" alt="herr_hut_bein_r"> | **Passant – rechtes Bein**<br>`herr_hut_bein_r` | 278 / 300 | 0,17 × 0,31 × 0,99 | gummi, leder, stoff |
+| <img src="previews/studentin_kopf.png" width="110" alt="studentin_kopf"> | **Passantin – Kopf**<br>`studentin_kopf` | 796 / 900 | 0,18 × 0,24 × 0,38 | haare, haut, keramik, plastik |
+| <img src="previews/studentin_rumpf.png" width="110" alt="studentin_rumpf"> | **Passantin – Rumpf**<br>`studentin_rumpf` | 864 / 900 | 0,36 × 0,41 × 0,65 | stoff |
+| <img src="previews/studentin_arm_l.png" width="110" alt="studentin_arm_l"> | **Passantin – linker Arm**<br>`studentin_arm_l` | 240 / 300 | 0,13 × 0,11 × 0,72 | haut, stoff |
+| <img src="previews/studentin_arm_r.png" width="110" alt="studentin_arm_r"> | **Passantin – rechter Arm**<br>`studentin_arm_r` | 240 / 300 | 0,13 × 0,11 × 0,72 | haut, stoff |
+| <img src="previews/studentin_bein_l.png" width="110" alt="studentin_bein_l"> | **Passantin – linkes Bein**<br>`studentin_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, stoff |
+| <img src="previews/studentin_bein_r.png" width="110" alt="studentin_bein_r"> | **Passantin – rechtes Bein**<br>`studentin_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, stoff |
+
+Figuren zusammen (Summe der Teile, Grenze 3.000):
+
+- `arbeiter` – Mitarbeiter: Fabrikarbeiter mit Helm und Warnweste: 2.828 Dreiecke (Grenze 3.000)
+- `croupier` – Mitarbeiterin: Croupière mit Weste und Fliege: 2.531 Dreiecke (Grenze 3.000)
+- `tuersteher` – Türsteher: breit, schwarzer Anzug: 2.593 Dreiecke (Grenze 3.000)
+- `kundin` – Kundin: normal: 2.464 Dreiecke (Grenze 3.000)
+- `kundin_eilig` – Kundin: Business, mit Handtasche: 2.694 Dreiecke (Grenze 3.000)
+- `verkaeuferin` – Mitarbeiterin: Verkäuferin mit Schürze: 2.660 Dreiecke (Grenze 3.000)
+- `buero_frau` – Mitarbeiterin: Büroangestellte: 2.576 Dreiecke (Grenze 3.000)
+- `jogger` – Passantin: Joggerin in Sportsachen: 2.534 Dreiecke (Grenze 3.000)
+- `teenager` – Passant: Teenager mit Kopfhörern und Hoodie: 2.724 Dreiecke (Grenze 3.000)
+- `einkaeuferin` – Passantin: Einkäuferin mit Stoffbeutel: 2.509 Dreiecke (Grenze 3.000)
+- `herr_hut` – Passant: älterer Herr mit Mantel und Hut: 2.706 Dreiecke (Grenze 3.000)
+- `studentin` – Passantin: Studentin mit Rucksack: 2.696 Dreiecke (Grenze 3.000)
 <!-- /MODELLE -->
 
 ## Annahmen
 
 - **Höhe:** `pos` darf höchstens 6 m vom Ursprung entfernt sein. Gebäude sind darum Stockwerk-Stücke zum
   Stapeln, Bus und Lkw sind höchstens 12 m lang.
-- **Figuren** stehen in Ruhehaltung; Animationen macht das Spiel. Requisiten, die eine Figur immer trägt
-  (Aktentasche, Handy, Notizblock, Leine), sind Teil des Arms, der sie hält.
-- **Haut und Haare:** die Materialliste hat dafür nichts Eigenes. Haut ist `plastik` (glatt, leicht
-  glänzend), Haare, Fell und Federn sind `stoff` (matt), Augen `plastik` in Dunkelbraun.
+- **Figuren** stehen in Ruhehaltung. Requisiten, die eine Figur immer trägt (Aktentasche, Handy,
+  Notizblock, Leine, Rucksack), gehören zum Teil, das sie trägt.
+- **Menschen:** Haut ist `haut`, Haare und Bärte `haare`, Augäpfel `keramik`, Iris und Brauen `plastik`,
+  Sohlen `gummi`. Fell und Federn (Hund, Taube) sind `stoff`.
 - **Schrift:** feste Aufschriften (KIOSK, WAFFELN, TAXI …) sind aus Rechtecken gebaut. Wo das Spiel eigenen
   Text braucht (Preistafeln, Namensschild am Hochhaus), gibt es leere `schild`-Flächen mit UV 0–1.
 - **Leuchtstärken:** Fenster und Bildschirme 0,6–1,2, Lampen und Leuchtschrift 1,5–2,0, kräftige Reklame
@@ -766,10 +1119,15 @@ Blender 5.2, alles per Skript:
 blender -b blender/tycoon_modelle.blend --python scripts/run.py -- auftrag.json
 python scripts/check_models.py
 python scripts/readme.py
+python3 pruefen.py
 ```
 
 `auftrag.json` sagt, was gebaut wird (`{"bauen": ["block:Welt 1: Startzimmer"], "export": true,
 "vorschau": "gebaut", "speichern": true}`). `scripts/spez.py` enthält alle Vorgaben (Größe, Dreiecksgrenze,
 Art, Leuchtstärken, Zieldatei), `scripts/modelle_*.py` die Bau-Funktionen, `scripts/bau.py` die Bausteine.
 `check_models.py` prüft alle Dateien gegen die Vorgaben (Format, Grenzen, Größe, Ursprung, Andockpunkte,
-zusammengesetzte Figuren und Fahrzeuge).
+zusammengesetzte Figuren und Fahrzeuge). `pruefen.py` prüft unabhängig davon alle Regeln des Formats, ohne
+Blender und ohne `scripts/`; vor jedem Push muss es „alles in Ordnung“ melden. Die Menschen entstehen aus
+`scripts/mensch_geo.py` (Körper, Kopf, Hände, Haare), `scripts/mensch_figuren.py` (Kleidung, die 24 Figuren)
+und `scripts/mensch_extras.py` (Kragen, Taschen, Brillen, Hüte …), alles reines Python;
+`scripts/modelle_menschen.py` baut daraus die Blender-Modelle.

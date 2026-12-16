@@ -734,6 +734,8 @@ TEILE_MENSCH = (("kopf", kopf), ("rumpf", rumpf),
 
 def figur_anmelden(f):
     mensch(f)
+    if f["fig"] in bau.spez.MENSCHEN:      # Menschen baut jetzt modelle_menschen.py (Prompt 2)
+        return f
     for teil, fn in TEILE_MENSCH:
         bau.modell("%s_%s" % (f["fig"], teil))(lambda m, f=f, fn=fn: fn(m, f))
     return f

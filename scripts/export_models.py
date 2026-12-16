@@ -77,9 +77,9 @@ def _lin_zu_srgb(c):
 
 
 def material_info(mat):
-    """(Typ, Farbe #rrggbb aus dem Base Color, emit)."""
+    """(Typ, Farbe #rrggbb aus dem Base Color, emit, Rolle oder None)."""
     if mat is None:
-        return "plastik", "#ff00ff", 0
+        return "plastik", "#ff00ff", 0, None
     typ = mat.name.split(".")[0]
     rgb = None
     nt = getattr(mat, "node_tree", None)
@@ -96,7 +96,7 @@ def material_info(mat):
     emit = round(float(mat.get("emit", 0.0)), 2)
     if emit == int(emit):
         emit = int(emit)
-    return typ, farbe, emit
+    return typ, farbe, emit, (mat.get("rolle") or None)
 
 
 def _z(x, lo, hi):
@@ -121,13 +121,18 @@ def modell_lesen(coll, dg):
             cn = me.corner_normals
             uvl = me.uv_layers.active
             verts, loops = me.vertices, me.loops
+            ao = ao_lesen(me)
             infos = [material_info(s.material) for s in obj.material_slots]
             for tri in me.loop_triangles:
                 key = infos[tri.material_index] if tri.material_index < len(infos) else material_info(None)
                 if key not in teile:
-                    typ, farbe, emit = key
+                    typ, farbe, emit, rolle = key
                     teile[key] = {"mat": typ, "farbe": farbe, "emit": emit,
                                   "pos": [], "nor": [], "uv": [], "idx": [], "_map": {}}
+                    if rolle:
+                        teile[key]["rolle"] = rolle
+                    if ao is not None:
+                        teile[key]["ao"] = []
                     reihenfolge.append(key)
                 t = teile[key]
                 schluessel = []
@@ -139,7 +144,8 @@ def modell_lesen(coll, dg):
                         int(round(p.x * 1000)), int(round(p.y * 1000)), int(round(p.z * 1000)),
                         _z(int(round(n.x * 127)), -127, 127), _z(int(round(n.y * 127)), -127, 127),
                         _z(int(round(n.z * 127)), -127, 127),
-                        int(round(uv[0] * 1000)), int(round(uv[1] * 1000))))
+                        int(round(uv[0] * 1000)), int(round(uv[1] * 1000)),
+                        ao[loops[li].vertex_index] if ao is not None else -1))
                 if spiegel:
                     schluessel.reverse()
                 a, b, c = (s[:3] for s in schluessel)
@@ -154,6 +160,8 @@ def modell_lesen(coll, dg):
                         t["pos"].extend(s[0:3])
                         t["nor"].extend(s[3:6])
                         t["uv"].extend(s[6:8])
+                        if "ao" in t:
+                            t["ao"].append(s[8] if s[8] >= 0 else 255)
                     t["idx"].append(i)
         finally:
             ev.to_mesh_clear()
@@ -164,6 +172,19 @@ def modell_lesen(coll, dg):
         if t["idx"]:
             liste.append(t)
     return {"teile": liste}, weg
+
+
+def ao_lesen(me):
+    """AO pro Ecke (0–255) aus dem Farbattribut „ao“ (Punkt-Domäne, Grauwert), sonst None."""
+    a = me.color_attributes.get("ao") if hasattr(me, "color_attributes") else None
+    if a is None or a.domain != 'POINT':
+        return None
+    out = []
+    for d in a.data:
+        c = d.color          # linear
+        v = (c[0] + c[1] + c[2]) / 3.0
+        out.append(max(0, min(255, int(round(v * 255)))))
+    return out
 
 
 def punkte_lesen():
@@ -179,6 +200,11 @@ def punkte_lesen():
         if a:
             a = a.to_dict()
             out.setdefault(a["rahmen"], {})[coll.name] = [round(float(c), 4) for c in a["punkt"]]
+        rp = coll.get("rahmen_punkte")
+        if rp:
+            rp = rp.to_dict()
+            out.setdefault(rp["rahmen"], {}).update(
+                {"%s_%s" % (rp["rahmen"], k): [round(float(c), 4) for c in v] for k, v in rp["punkte"].items()})
     return check_models.punkte_sortiert(out)
 
 
@@ -222,8 +248,13 @@ def export_json(repo=None, warnen=True):
         _schreiben(os.path.join(repo, "models", mid + ".json"), sammel_json([(mid, m)]))
     for datei, paare in nach_datei.items():
         _schreiben(os.path.join(repo, datei), sammel_json(paare))
+    alle = punkte_lesen()
+    menschen = {r: t for r, t in alle.items() if r in spez.MENSCHEN}
+    rest = {r: t for r, t in alle.items() if r not in spez.MENSCHEN}
     with open(os.path.join(repo, "andockpunkte.json"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(check_models.punkte_text(punkte_lesen()))
+        f.write(check_models.punkte_text(rest))
+    with open(os.path.join(repo, "andockpunkte_menschen.json"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(check_models.punkte_text(menschen))
     erg = check_models.repo_pruefen(repo)
     if warnen:
         for mid, f in erg["fehler"].items():

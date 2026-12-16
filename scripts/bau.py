@@ -92,6 +92,10 @@ LOOK = {
     "stoff": (0.95, 0.0, 0.0), "pflanze": (0.6, 0.0, 0.0), "glas": (0.04, 0.0, 0.0),
     "leuchtend": (0.35, 0.0, 0.0), "schild": (0.4, 0.0, 0.0), "stein": (0.85, 0.0, 0.0),
     "beton": (0.9, 0.0, 0.0), "essen": (0.5, 0.0, 0.15), "gold": (0.22, 1.0, 0.0),
+    # neu (Schön-Modus)
+    "spiegel": (0.03, 1.0, 0.0), "wasser": (0.05, 0.0, 0.3), "fliese": (0.15, 0.0, 0.4),
+    "marmor": (0.12, 0.0, 0.5), "asphalt": (0.92, 0.0, 0.0), "gummi": (0.85, 0.0, 0.0),
+    "leder": (0.45, 0.0, 0.1), "haut": (0.5, 0.0, 0.0), "haare": (0.55, 0.0, 0.0),
 }
 VORSCHAU_EMIT = 2.5          # Leuchtstärke in den Vorschaubildern = emit × diesem Wert
 
@@ -114,15 +118,20 @@ def hex_lin(farbe):
     return tuple(out)
 
 
-def material(typ, farbe, name=None, emit=None, alpha=None):
+def material(typ, farbe, name=None, emit=None, alpha=None, rolle=None):
     """Material „typ.name“. Blender erlaubt jeden Namen nur einmal, darum hängt hinter dem Punkt die
     Variante (meist die Farbe); exportiert wird nur „typ“. alpha < 1 macht das Material nur in Blender
-    (Vorschau) durchsichtig; in models.json steht es nicht."""
+    (Vorschau) durchsichtig; in models.json steht es nicht. rolle (nur Menschen): haut, haare, oberteil, hose,
+    schuhe, akzent – das Spiel färbt solche Teile pro Person um; steht als „rolle“ im Teil."""
     if typ not in spez.MATERIALIEN:
         raise ValueError("unbekannter Materialtyp %r" % typ)
+    if rolle is not None and rolle not in spez.ROLLEN:
+        raise ValueError("unbekannte Rolle %r" % rolle)
     hx = hex_norm(farbe)
     if name is None:
         name = farbe if farbe in FARBEN else hx[1:]
+        if rolle:
+            name = "%s_%s" % (rolle, name)
     mname = "%s.%s" % (typ, name)
     if emit is None:
         emit = 1.0 if typ == "leuchtend" else 0.0
@@ -133,10 +142,14 @@ def material(typ, farbe, name=None, emit=None, alpha=None):
         raise ValueError("Material %s gibt es schon mit Farbe %s (neu: %s)" % (mname, mat.get("farbe"), hx))
     if mat is not None and abs(float(mat.get("emit", 0.0)) - float(emit)) > 1e-6:
         raise ValueError("Material %s gibt es schon mit emit %s" % (mname, mat.get("emit")))
+    if mat is not None and (mat.get("rolle") or None) != rolle:
+        raise ValueError("Material %s gibt es schon mit Rolle %s" % (mname, mat.get("rolle")))
     if mat is None:
         mat = bpy.data.materials.new(mname)
     mat["typ"] = typ
     mat["farbe"] = hx
+    if rolle:
+        mat["rolle"] = rolle
     if typ == "leuchtend" or emit:
         mat["emit"] = float(emit)
     if alpha is not None:
@@ -176,7 +189,11 @@ def _material_einrichten(mat, typ, hx, emit, alpha=1.0):
     inp["Metallic"].default_value = metall
     if "Coat Weight" in inp:
         inp["Coat Weight"].default_value = lack
-    if typ == "stoff" and "Sheen Weight" in inp:
+    if typ == "haut" and "Subsurface Weight" in inp:
+        inp["Subsurface Weight"].default_value = 0.25
+        if "Subsurface Scale" in inp:
+            inp["Subsurface Scale"].default_value = 0.008
+    if typ in ("stoff", "haare") and "Sheen Weight" in inp:
         inp["Sheen Weight"].default_value = 0.4
         if "Sheen Tint" in inp:
             # Glanz in der Stofffarbe, sonst wirken dunkle Stoffe in den Vorschauen grau
@@ -288,6 +305,7 @@ class Modell:
         self.punkte = {}
         self.ursprung = None        # Drehpunkt/Gelenk im Bau-Raum → wird zum Ursprung
         self.anker = None           # (Rahmen, Punkt): Figurteil meldet sein Gelenk selbst
+        self.rahmen_punkte = None   # (Rahmen, {Schlüssel: Punkt}): Punkte ohne Modell (Knie, Hand, Auge …)
 
     def drehpunkt(self, p):
         """Andockteil oder Rad: der Punkt p (im Bau-Raum) wird zum Ursprung des Modells."""
@@ -836,7 +854,7 @@ class Modell:
         if art == "gelenk" and self.anker is None:
             raise ValueError("%s: Figurteil ohne gelenk()" % self.id)
         self.uv_rechnen()
-        teile = {(mt["typ"], mt["farbe"], round(float(mt.get("emit", 0.0)), 2)) for mt in self.mats}
+        teile = {(mt["typ"], mt["farbe"], round(float(mt.get("emit", 0.0)), 2), mt.get("rolle")) for mt in self.mats}
         if len(teile) > spez.MAX_TEILE:
             raise ValueError("%s: %d Teile (Material + Farbe), höchstens %d: %s" % (
                 self.id, len(teile), spez.MAX_TEILE, sorted(teile)))

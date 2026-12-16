@@ -36,6 +36,8 @@ def dateiliste(erg):
             inhalt[d].append(b)
     for d in spez.DATEIEN:
         i = erg["dateien"].get(d)
+        if i is None and not inhalt.get(d):
+            continue                      # Datei ist geplant, hat aber noch keine Modelle
         if i is None:
             zeilen.append("| `%s` | %s | – | – | noch nicht gebaut |" % (d, "; ".join(inhalt.get(d, []))))
         else:
@@ -71,7 +73,8 @@ def modellliste(erg):
         figs = [f for f in spez.FIGUREN if spez.FIGUREN[f][1] == block
                 and all(t in erg["modelle"] for t in spez.figur_teile(f))]
         if figs:
-            zeilen += ["", "Figuren zusammen (Summe der Teile, Grenze %s):" % _tausend(spez.FIGUR), ""]
+            grenzen = sorted({spez.FIGUREN[f][3] for f in figs})
+            zeilen += ["", "Figuren zusammen (Summe der Teile, Grenze %s):" % " bzw. ".join(_tausend(g) for g in grenzen), ""]
             for f in figs:
                 summe = sum(erg["werte"][t]["dreiecke"] for t in spez.figur_teile(f))
                 zeilen.append("- `%s` – %s: %s Dreiecke (Grenze %s)" % (f, spez.FIGUREN[f][0], _tausend(summe),

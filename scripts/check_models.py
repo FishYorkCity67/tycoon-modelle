@@ -33,6 +33,7 @@ import spez  # noqa: E402
 REPO = os.path.dirname(HIER)
 HEX = re.compile(r"^#[0-9a-f]{6}$")
 TEIL_FELDER = {"mat", "farbe", "emit", "pos", "nor", "uv", "idx"}
+TEIL_FREI = {"rolle", "ao"}             # freiwillig (Prompt 2)
 KOPIE = re.compile(r"^(.+)_(\d+)$")
 
 
@@ -112,9 +113,16 @@ def modell_pruefen(mid, m, rahmen=()):
     for t in teile:
         mat = t.get("mat")
         mats.append(mat)
-        if set(t) != TEIL_FELDER:
+        if not (TEIL_FELDER <= set(t) <= TEIL_FELDER | TEIL_FREI):
             fehler.append("%s: Felder %s" % (mat, ", ".join(sorted(set(t) ^ TEIL_FELDER))))
             continue
+        if "rolle" in t and t["rolle"] not in spez.ROLLEN:
+            fehler.append("%s: Rolle %r ist nicht erlaubt" % (mat, t["rolle"]))
+        if "ao" in t:
+            ao = t["ao"]
+            if (not isinstance(ao, list) or len(ao) != len(t["pos"]) // 3
+                    or not all(_ist_int(a) and 0 <= a <= 255 for a in ao)):
+                fehler.append("%s: ao braucht eine ganze Zahl 0–255 pro Ecke" % mat)
         if mat not in spez.MATERIALIEN:
             fehler.append("Material %r ist nicht erlaubt" % mat)
         if not HEX.match(str(t["farbe"])):
@@ -128,7 +136,7 @@ def modell_pruefen(mid, m, rahmen=()):
             emits.append(round(float(emit), 2))
         elif emit:
             fehler.append("%s hat emit %s (nur „leuchtend“ leuchtet)" % (mat, emit))
-        schluessel.append((mat, t["farbe"], emit))
+        schluessel.append((mat, t["farbe"], emit, t.get("rolle")))
         pos, nor, uv, idx = t["pos"], t["nor"], t["uv"], t["idx"]
         nv = len(pos) // 3
         if len(pos) % 3 or len(nor) != len(pos) or len(uv) != 2 * nv or len(idx) % 3 or not idx:
@@ -171,6 +179,8 @@ def modell_pruefen(mid, m, rahmen=()):
         hinweise.append("zwei Teile mit gleichem Material, gleicher Farbe und gleichem emit")
     if tris > info["max"]:
         fehler.append("%d Dreiecke (höchstens %d)" % (tris, info["max"]))
+    if tris > spez.MAX_DREIECKE:
+        fehler.append("%d Dreiecke (hart höchstens %d)" % (tris, spez.MAX_DREIECKE))
     if entartet:
         fehler.append("%d entartete Dreiecke" % entartet)
     if verdreht_flach:
@@ -278,6 +288,10 @@ def punkte_pruefen(punkte, werte):
             fehler.append("Andockpunkte %s: %d Teile (höchstens %d)" % (rahmen, len(teile), spez.MAX_TEILE_PRO_RAHMEN))
         for schl, p in teile.items():
             mid = teil_modell(schl, alle_ids)
+            if mid is None and rahmen in spez.MENSCHEN and schl in ["%s_%s" % (rahmen, k) for k in spez.MENSCH_PUNKTE]:
+                if not (isinstance(p, list) and len(p) == 3 and all(_zahl(c) for c in p)) or max(abs(c) for c in p) > 8:
+                    fehler.append("Andockpunkte %s/%s: kein [x, y, z] mit |Wert| ≤ 8 m" % (rahmen, schl))
+                continue
             if mid is None:
                 fehler.append("Andockpunkte %s: %r ist kein Modell" % (rahmen, schl))
                 continue
@@ -307,13 +321,23 @@ def punkte_pruefen(punkte, werte):
             gebaut = soll & set(werte)
             if gebaut != soll:
                 continue                                  # Figur noch nicht vollständig gebaut
-            fremd = {teil_modell(s, alle_ids) for s in teile} - soll
+            if rahmen in spez.MENSCHEN:
+                fehlt = ["%s_%s" % (rahmen, k) for k in spez.MENSCH_PUNKTE if "%s_%s" % (rahmen, k) not in teile]
+                if fehlt:
+                    fehler.append("Figur %s: Andockpunkte fehlen: %s" % (rahmen, ", ".join(fehlt)))
+            fremd = {teil_modell(s, alle_ids) for s in teile if teil_modell(s, alle_ids)} - soll
             if fremd:
                 fehler.append("Figur %s: fremde Teile %s" % (rahmen, sorted(str(f) for f in fremd)))
             if abs(box[2]) > 0.0015:
                 fehler.append("Figur %s: steht nicht auf Z = 0 (Unterkante %.4f)" % (rahmen, box[2]))
-            if abs(box[5] - box[2] - hoehe) > 0.04 * hoehe:
-                fehler.append("Figur %s: %.3f m hoch (soll %.2f)" % (rahmen, box[5] - box[2], hoehe))
+            h_ist = box[5] - box[2]
+            if rahmen in spez.MENSCHEN:
+                # Größe bis zum Scheitel; Haare, Hut und Helm dürfen bis 13 cm dazukommen
+                if h_ist < hoehe - 0.01 or h_ist > hoehe + 0.13:
+                    fehler.append("Figur %s: %.3f m hoch (Körper %.2f, mit Haaren/Hut höchstens +0,13)" % (
+                        rahmen, h_ist, hoehe))
+            elif abs(h_ist - hoehe) > 0.04 * hoehe:
+                fehler.append("Figur %s: %.3f m hoch (soll %.2f)" % (rahmen, h_ist, hoehe))
             # mittig: der Rumpf (Requisiten in einer Hand dürfen die Gesamtbreite einseitig machen)
             schl_r = next((s for s in teile if teil_modell(s, alle_ids) == rahmen + "_rumpf"), None)
             rb = werte.get(rahmen + "_rumpf", {}).get("box")
@@ -357,12 +381,18 @@ def repo_pruefen(repo=None):
             modelle[mid] = m
         dateien[datei] = {"modelle": len(ms), "bytes": nbytes}
     punkte = {}
-    pfad = os.path.join(repo, "andockpunkte.json")
-    if os.path.exists(pfad):
-        try:
-            punkte, _ = _lesen(pfad)
-        except (OSError, ValueError) as e:
-            gesamt.append("andockpunkte.json: nicht lesbar (%s)" % e)
+    for name in ("andockpunkte.json", "andockpunkte_menschen.json"):
+        pfad = os.path.join(repo, name)
+        if os.path.exists(pfad):
+            try:
+                p_, _ = _lesen(pfad)
+            except (OSError, ValueError) as e:
+                gesamt.append("%s: nicht lesbar (%s)" % (name, e))
+                continue
+            for r in p_:
+                if r in punkte:
+                    gesamt.append("%s: Rahmen %s steht schon in einer anderen Andockpunkte-Datei" % (name, r))
+            punkte.update(p_)
     rahmen = set(punkte) if isinstance(punkte, dict) else set()
     ergebnisse = {mid: modell_pruefen(mid, m, rahmen) for mid, m in modelle.items()}
     werte = {mid: e[2] for mid, e in ergebnisse.items() if e[2]}

@@ -27,14 +27,18 @@ import re
 
 MAX_JSON_BYTES = 3 * 1000 * 1000
 MAX_MODELLE_PRO_DATEI = 130
-MAX_TEILE = 6
-MAX_TEILE_PRO_RAHMEN = 6
+MAX_TEILE = 8
+MAX_TEILE_PRO_RAHMEN = 16
+MAX_DREIECKE = 2500                 # hart, pro Modell (auch nach Fasen)
 POS_MAX = 6000                      # mm, jeder Wert von pos
 MAX_ECKEN_PRO_TEIL = 65000
 EMIT_MAX = 3.0
 ID_MUSTER = re.compile(r"^[a-z0-9_]{1,24}$")
 MATERIALIEN = ("holz", "metall", "lack", "plastik", "keramik", "chrom", "stoff", "pflanze", "glas",
-               "leuchtend", "schild", "stein", "beton", "essen", "gold")
+               "leuchtend", "schild", "stein", "beton", "essen", "gold",
+               # neu (Schön-Modus); im Schnell-Modus nimmt das Spiel ein ähnliches altes Material
+               "spiegel", "wasser", "fliese", "marmor", "asphalt", "gummi", "leder", "haut", "haare")
+ROLLEN = ("haut", "haare", "oberteil", "hose", "schuhe", "akzent")   # nur bei Menschen: färbt das Spiel pro Person
 UV_NULL_EINS = ("glas", "leuchtend", "schild")   # UV 0–1 über jede Fläche bzw. Flächengruppe
 RASTER = 4.0
 STOCKWERK = 3.0
@@ -49,16 +53,19 @@ D2, D3, D4, D5, D6 = ("models_welt%d.json" % i for i in range(2, 7))
 DW = "models_wohnen.json"
 DV = "models_fahrzeuge.json"
 DS = "models_stadt.json"
-DATEIEN = [D0, DF, D2, D3, D4, D5, D6, DW, DV, DS]
+DM = "models_menschen.json"
+DM2 = "models_menschen_2.json"
+DZ = "models_zubereitung.json"
+DATEIEN = [D0, DF, D2, D3, D4, D5, D6, DW, DV, DS, DM, DM2, DZ]
 
-B_START = "Figuren: Spieler, erste Kunden, Taube"
+B_START = "Figuren: Taube"
 B_ZIMMER = "Welt 1: Startzimmer"
 B_STRASSE = "Welt 1: Straße"
 B_MARKT = "Welt 1: Marktplatz"
 B_STAND = "Welt 1: Waffelstände"
 B_ZUB = "Welt 1: Zubehör"
 B_VERKEHR = "Fahrrad und Verkehr"
-B_FIG = "Figuren: weitere Stufen, Kunden, Mitarbeiter, Hund"
+B_FIG = "Figuren: Hund"
 B_W2 = "Welt 2: Garage mit 3D-Druckern"
 B_W3 = "Welt 3: Laden und Foodtruck"
 B_W4 = "Welt 4: Büro"
@@ -68,9 +75,12 @@ B_WOHNEN = "Wohnen"
 B_FAHRZ = "Fahrzeuge"
 B_STADT = "Stadt-Baukasten"
 B_WETTER = "Wetter und Jahreszeit"
+B_MENSCHEN = "Menschen: Spieler, Kunden, Personal"
+B_MENSCHEN2 = "Menschen: Personal und Passanten"
+B_ZUBEREITUNG = "Zubereitung: Waffelstand, 3D-Druck, Café"
 
 BLOECKE = [B_START, B_ZIMMER, B_STRASSE, B_MARKT, B_STAND, B_ZUB, B_VERKEHR, B_FIG, B_W2, B_W3, B_W4, B_W5,
-           B_W6, B_WOHNEN, B_FAHRZ, B_STADT, B_WETTER]
+           B_W6, B_WOHNEN, B_FAHRZ, B_STADT, B_WETTER, B_MENSCHEN, B_MENSCHEN2, B_ZUBEREITUNG]
 
 # ------------------------------------------------------------------------------
 # Figuren: Rahmen-id → Teile; jedes Teil ist ein eigenes Modell <figur>_<teil>
@@ -84,25 +94,44 @@ TEILNAMEN = {"kopf": "Kopf", "rumpf": "Rumpf", "arm_l": "linker Arm", "arm_r": "
              "bein_hr": "rechtes Hinterbein"}
 
 # figur: (Name, Block, Datei, Grenze Summe, Höhe in m, Teile)
+# Menschen (Prompt 2): Höhe = Körpergröße mit Schuhen bis zum Scheitel (Haare, Hut und Helm kommen dazu)
+MENSCH_GRENZE = 3000
+MENSCH_TEIL_MAX = {"kopf": 900, "rumpf": 900, "arm_l": 300, "arm_r": 300, "bein_l": 300, "bein_r": 300}
+MENSCH_PUNKTE = ("knie_l", "knie_r", "ellbogen_l", "ellbogen_r", "taille", "hand_l", "hand_r", "auge")
 FIGUREN = {
-    "spieler1": ("Spieler, Stufe 1: Hoodie mit Loch, Jogginghose", B_START, D0, FIGUR, 1.76, MENSCH),
-    "kunde_normal": ("Kundin: normal", B_START, D0, FIGUR, 1.68, MENSCH),
-    "kunde_eilig": ("Kunde: eilig, mit Aktentasche und Handy", B_START, D0, FIGUR, 1.81, MENSCH),
     "taube": ("Taube", B_START, D0, DEKO, 0.28, ("rumpf", "kopf", "fluegel_l", "fluegel_r")),
-    "spieler2": ("Spieler, Stufe 2: saubere Freizeitkleidung", B_FIG, DF, FIGUR, 1.76, MENSCH),
-    "spieler3": ("Spieler, Stufe 3: Hemd mit Weste", B_FIG, DF, FIGUR, 1.76, MENSCH),
-    "spieler4": ("Spieler, Stufe 4: Anzug, Uhr, Sonnenbrille", B_FIG, DF, FIGUR, 1.76, MENSCH),
-    "kunde_vip": ("Kundin: VIP mit Pelzmantel und Goldkette", B_FIG, DF, FIGUR, 1.74, MENSCH),
-    "kunde_kritiker": ("Kunde: Restaurantkritiker mit Notizblock", B_FIG, DF, FIGUR, 1.78, MENSCH),
-    "kunde_kind": ("Kunde: Kind", B_FIG, DF, FIGUR, 1.30, MENSCH),
-    "kunde_rentner": ("Kunde: Rentner mit Hundeleine", B_FIG, DF, FIGUR, 1.70, MENSCH),
     "hund": ("Hund", B_FIG, DF, FIGUR, 0.62, ("rumpf", "kopf", "bein_vl", "bein_vr", "bein_hl", "bein_hr")),
-    "verkaeufer": ("Mitarbeiterin: Verkäuferin mit Schürze und Cap", B_FIG, DF, FIGUR, 1.70, MENSCH),
-    "buero": ("Mitarbeiter: Büroangestellter", B_FIG, DF, FIGUR, 1.78, MENSCH),
-    "arbeiter": ("Mitarbeiter: Fabrikarbeiter mit Helm", B_FIG, DF, FIGUR, 1.82, MENSCH),
-    "croupier": ("Mitarbeiterin: Croupière", B_FIG, DF, FIGUR, 1.72, MENSCH),
-    "tuersteher": ("Türsteher", B_FIG, DF, FIGUR, 1.92, MENSCH),
 }
+_MENSCHEN = (
+    # id, Name, Datei, Größe
+    ("spieler1", "Spieler, Stufe 1: Hoodie mit Loch, Jogginghose, alte Turnschuhe", 1, 1.78),
+    ("spieler2", "Spieler, Stufe 2: saubere Freizeitkleidung", 1, 1.78),
+    ("spieler3", "Spieler, Stufe 3: Hemd mit Weste", 1, 1.78),
+    ("spieler4", "Spieler, Stufe 4: Anzug, Uhr, Sonnenbrille", 1, 1.78),
+    ("kunde_normal", "Kunde: normal", 1, 1.76),
+    ("kunde_eilig", "Kunde: eilig, mit Aktentasche und Handy", 1, 1.80),
+    ("kunde_vip", "Kundin: VIP mit Pelzmantel und Goldkette", 1, 1.72),
+    ("kunde_kritiker", "Kunde: Restaurantkritiker mit Notizblock und Brille", 1, 1.77),
+    ("kunde_kind", "Kunde: Kind", 1, 1.25),
+    ("kunde_rentner", "Kunde: Rentner, leicht gebeugt, Strickjacke, Hundeleine", 1, 1.70),
+    ("verkaeufer", "Mitarbeiter: Verkäufer mit Schürze und Cap", 1, 1.79),
+    ("buero", "Mitarbeiter: Büroangestellter", 1, 1.80),
+    ("arbeiter", "Mitarbeiter: Fabrikarbeiter mit Helm und Warnweste", 2, 1.82),
+    ("croupier", "Mitarbeiterin: Croupière mit Weste und Fliege", 2, 1.70),
+    ("tuersteher", "Türsteher: breit, schwarzer Anzug", 2, 1.92),
+    ("kundin", "Kundin: normal", 2, 1.66),
+    ("kundin_eilig", "Kundin: Business, mit Handtasche", 2, 1.68),
+    ("verkaeuferin", "Mitarbeiterin: Verkäuferin mit Schürze", 2, 1.65),
+    ("buero_frau", "Mitarbeiterin: Büroangestellte", 2, 1.67),
+    ("jogger", "Passantin: Joggerin in Sportsachen", 2, 1.68),
+    ("teenager", "Passant: Teenager mit Kopfhörern und Hoodie", 2, 1.74),
+    ("einkaeuferin", "Passantin: Einkäuferin mit Stoffbeutel", 2, 1.64),
+    ("herr_hut", "Passant: älterer Herr mit Mantel und Hut", 2, 1.75),
+    ("studentin", "Passantin: Studentin mit Rucksack", 2, 1.67),
+)
+MENSCHEN = tuple(f for f, _, _, _ in _MENSCHEN)
+for _f, _name, _d, _h in _MENSCHEN:
+    FIGUREN[_f] = (_name, B_MENSCHEN if _d == 1 else B_MENSCHEN2, DM if _d == 1 else DM2, MENSCH_GRENZE, _h, MENSCH)
 
 
 def _m(mid, name, block, datei, art, mx, groesse, emit=(), tol=0.05, z0=None, figur=None, hinweis="",
@@ -115,14 +144,14 @@ def _m(mid, name, block, datei, art, mx, groesse, emit=(), tol=0.05, z0=None, fi
 def _figur_teile(fig):
     name, block, datei, grenze, _, teile = FIGUREN[fig]
     return [_m("%s_%s" % (fig, t), "%s – %s" % (name.split(":")[0], TEILNAMEN[t]), block, datei, "gelenk",
-               grenze, None, figur=fig) for t in teile]
+               MENSCH_TEIL_MAX[t] if fig in MENSCHEN else grenze, None, figur=fig) for t in teile]
 
 
 N = None
 
 # Reihenfolge = Bau-Reihenfolge
 _LISTE = (
-    _figur_teile("spieler1") + _figur_teile("kunde_normal") + _figur_teile("kunde_eilig") + _figur_teile("taube")
+    _figur_teile("taube")
     + [
         # --- Welt 1: Startzimmer ------------------------------------------------------------------
         _m("startzimmer", "Startzimmer (Raum, vorne offen)", B_ZIMMER, D0, "frei", GEB, (3.84, 3.32, 2.82),
@@ -220,11 +249,7 @@ _LISTE = (
            hinweis="vorne einfach, hinten als Zwillingsreifen zweimal nebeneinander"),
     ]
     # --- Figuren (weitere) ------------------------------------------------------------------------------
-    + _figur_teile("spieler2") + _figur_teile("spieler3") + _figur_teile("spieler4")
-    + _figur_teile("kunde_vip") + _figur_teile("kunde_kritiker") + _figur_teile("kunde_kind")
-    + _figur_teile("kunde_rentner") + _figur_teile("hund")
-    + _figur_teile("verkaeufer") + _figur_teile("buero") + _figur_teile("arbeiter") + _figur_teile("croupier")
-    + _figur_teile("tuersteher")
+    + _figur_teile("hund")
     + [
         # --- Welt 2: Garage mit 3D-Druckern ------------------------------------------------------------
         _m("garage", "Garage (Werkstatt)", B_W2, D2, "frei", GEB, (6.44, 6.64, 3.20), emit=(1.0,), tol=0.03,
@@ -518,6 +543,10 @@ _LISTE = (
     ]
 )
 
+# Menschen (eigene Dateien, Bau in modelle_menschen.py)
+for _f in MENSCHEN:
+    _LISTE += _figur_teile(_f)
+
 SPEZ = dict(_LISTE)
 REIHENFOLGE = [mid for mid, _ in _LISTE]
 
@@ -528,12 +557,8 @@ for _mid, _e in FIGUR_EMIT.items():
 
 # Hinweise zu einzelnen Figurteilen (README)
 FIGUR_HINWEIS = {
-    "kunde_rentner_arm_r": "hält die Leine; ihr Karabiner hängt bei (−0,45, −0,73, 0,51) m im Raum der Figur an der "
-                           "Öse des Halsbands, wenn der Hund (Rahmen hund) mit Ursprung (−0,45, −0,55, 0) neben ihm läuft",
     "hund_kopf": "mit Halsband; dessen Öse (für die Leine des Rentners) liegt bei (0, −0,18, 0,51) m im Raum des "
                  "Hundes",
-    "kunde_kritiker_arm_l": "Unterarm nach vorne, hält den Notizblock (Papier als schild-Fläche mit UV 0–1)",
-    "kunde_kritiker_arm_r": "Unterarm nach vorne, hält den Stift",
 }
 for _mid, _h in FIGUR_HINWEIS.items():
     SPEZ[_mid]["hinweis"] = _h

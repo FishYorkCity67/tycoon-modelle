@@ -213,6 +213,8 @@ TEILE2 = (("kopf", mf.kopf), ("rumpf", rumpf2),
 
 def figur2(f):
     mf.mensch(f)
+    if f["fig"] in bau.spez.MENSCHEN:      # Menschen baut jetzt modelle_menschen.py (Prompt 2)
+        return f
     for teil, fn in TEILE2:
         modell("%s_%s" % (f["fig"], teil))(lambda m, f=f, fn=fn: fn(m, f))
     return f

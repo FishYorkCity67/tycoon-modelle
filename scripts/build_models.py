@@ -36,7 +36,8 @@ if SKRIPTE not in sys.path:
 MODULE = ["modelle_figuren", "modelle_zimmer", "modelle_strasse", "modelle_markt", "modelle_stand",
           "modelle_zubehoer", "modelle_verkehr", "modelle_figuren2", "modelle_figuren3", "modelle_welt2", "modelle_welt3",
           "modelle_welt4", "modelle_welt5", "modelle_welt6", "modelle_wohnen", "modelle_fahrzeuge",
-          "modelle_stadt", "modelle_wetter"]
+          "modelle_stadt", "modelle_wetter", "mensch_geo", "mensch_figuren", "modelle_menschen",
+          "modelle_zubereitung"]
 
 ABSTAND = 14.0
 
@@ -112,13 +113,17 @@ def bauen(ids=None):
         off = platz(mid)
         obj.location = off
         coll.instance_offset = off
-        for schl in ("punkte", "anker"):
+        for schl in ("punkte", "anker", "rahmen_punkte"):
             if schl in coll:
                 del coll[schl]
         if m.punkte:
             coll["punkte"] = {k: list(v) for k, v in m.punkte.items()}
         if m.anker:
             coll["anker"] = {"rahmen": m.anker[0], "punkt": list(m.anker[1])}
+        if m.rahmen_punkte:
+            coll["rahmen_punkte"] = {"rahmen": m.rahmen_punkte[0],
+                                     "punkte": {k: [round(float(c), 4) for c in v]
+                                                for k, v in m.rahmen_punkte[1].items()}}
         me = obj.data
         me.calc_loop_triangles()
         tris = len(me.loop_triangles)

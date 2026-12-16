@@ -428,6 +428,8 @@ def croupier_extra(m, f, ctx):
 
 def anmelden(f):
     mf.mensch(f)
+    if f["fig"] in bau.spez.MENSCHEN:      # Menschen baut jetzt modelle_menschen.py (Prompt 2)
+        return f
     arm_fn = f.get("arm_fn", arm3)
     bein_fn = f.get("bein_fn", mf.bein)
     teile_ = (("kopf", lambda m: mf.kopf(m, _teil_f(f, "kopf"))),
