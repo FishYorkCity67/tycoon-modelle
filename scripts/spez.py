@@ -135,10 +135,10 @@ for _f, _name, _d, _h in _MENSCHEN:
 
 
 def _m(mid, name, block, datei, art, mx, groesse, emit=(), tol=0.05, z0=None, figur=None, hinweis="",
-       h_genau=True):
+       h_genau=True, wie=None):
     return mid, {"name": name, "block": block, "datei": datei, "art": art, "max": mx, "groesse": groesse,
                  "emit": tuple(emit), "tol": tol, "z0": z0, "figur": figur, "hinweis": hinweis,
-                 "h_genau": h_genau}
+                 "h_genau": h_genau, "wie": wie}
 
 
 def _figur_teile(fig):
@@ -620,9 +620,45 @@ _LISTE += [
     _m("tablett", "Tablett", BZ, DZ, "frei", ZK, (0.45, 0.33, 0.02), tol=0.08),
 ]
 
+# Arm-Varianten (Punkt 6): gleiches Schultergelenk und gleiche Ruhehaltung wie <figur>_arm_l/_r, aber ohne
+# eigenen Andockpunkt – das Spiel tauscht nur das Modell am Punkt <figur>_<wie> aus.
+# teil: (wie, Name, höchstens Dreiecke, faust, fein)
+ARM_VARIANTEN = {
+    "faust_l": ("arm_l", "linker Faustarm", 300, True, False),
+    "faust_r": ("arm_r", "rechter Faustarm", 300, True, False),
+}
+ICH_FIGUR = "spieler1"
+ICH_VARIANTEN = {
+    "ich_l": ("arm_l", "linker Ich-Arm", 1200, False, True),
+    "ich_r": ("arm_r", "rechter Ich-Arm", 1200, False, True),
+    "ich_faust_l": ("arm_l", "linker Ich-Arm, Faust", 1200, True, True),
+    "ich_faust_r": ("arm_r", "rechter Ich-Arm, Faust", 1200, True, True),
+}
+
+
+def _arm_varianten(fig):
+    name, block, datei = FIGUREN[fig][:3]
+    tabelle = dict(ARM_VARIANTEN)
+    if fig == ICH_FIGUR:
+        tabelle.update(ICH_VARIANTEN)
+    out = []
+    for teil, (wie, tname, mx, faust, fein) in tabelle.items():
+        if fein:
+            h = ("Ich-Perspektive: einzelne Finger mit drei Gliedern, Bündchen am Ärmel; " +
+                 ("Faust um einen 3-cm-Griff entlang Y, " if faust else "offene Hand, ") +
+                 "gestreckt in Ruhehaltung, dockt am Punkt %s_%s an" % (fig, wie))
+        else:
+            h = ("Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in "
+                 "Ruhehaltung, ohne Requisiten; dockt am Punkt %s_%s an" % (fig, wie))
+        out.append(_m("%s_%s" % (fig, teil), "%s – %s" % (name.split(":")[0], tname), block, datei, "gelenk", mx,
+                      None, figur=fig, hinweis=h, wie=wie))
+    return out
+
+
 # Menschen (eigene Dateien, Bau in modelle_menschen.py)
 for _f in MENSCHEN:
     _LISTE += _figur_teile(_f)
+    _LISTE += _arm_varianten(_f)
 
 SPEZ = dict(_LISTE)
 REIHENFOLGE = [mid for mid, _ in _LISTE]

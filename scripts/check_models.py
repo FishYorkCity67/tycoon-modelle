@@ -310,6 +310,12 @@ def punkte_pruefen(punkte, werte):
             if spez.SPEZ[mid]["art"] == "gelenk" and spez.SPEZ[mid]["figur"] != rahmen:
                 fehler.append("Andockpunkte %s/%s: Figurteil gehört zu %s" % (rahmen, schl, spez.SPEZ[mid]["figur"]))
     for mid in werte:
+        wie = spez.SPEZ[mid].get("wie")
+        if wie:                                       # Arm-Variante: dockt am Punkt des normalen Arms an
+            basis = "%s_%s" % (spez.SPEZ[mid]["figur"], wie)
+            if basis not in benutzt:
+                fehler.append("%s: %s hat keinen Andockpunkt" % (mid, basis))
+            continue
         if spez.SPEZ[mid]["art"] in ("teil", "rad", "gelenk") and mid not in benutzt:
             fehler.append("%s: Andockteil ohne Rahmen in andockpunkte.json" % mid)
     # zusammengesetzt prüfen: Figuren und alles mit Rädern

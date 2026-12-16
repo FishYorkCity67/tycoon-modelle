@@ -721,6 +721,120 @@ def hand(K, seite_netz=None, faust=False, mat="haut", seg=6, finger_seg=4):
     return n
 
 
+# Feine Hand für die Ich-Arme (Punkt 6): Finger mit drei Gliedern, als Faust einzeln um den Griff gelegt.
+GRIFF_R = 0.015                     # Griff: 3 cm dick, entlang Y (v) durch den Griffpunkt
+FINGER_GLIEDER = (0.45, 0.30, 0.25)     # Grund-, Mittel-, Endglied (Anteil der Fingerlänge)
+# Zeigefinger vorne (−v) … kleiner Finger hinten: (v-Versatz, Ansatz t, Länge, Breite) in Handmaß
+FINGER_DEF = ((-0.029, 0.0955, 0.072, 0.0092), (-0.0095, 0.099, 0.080, 0.0096),
+              (0.0095, 0.097, 0.075, 0.0090), (0.0275, 0.091, 0.060, 0.0080))
+FINGER_RINGE = ((1.0, 1.0), (1.03, 1.05), (0.96, 0.96), (0.9, 0.88), (0.8, 0.74))   # Basis, Knöchel … Spitze
+
+
+def finger_punkte(n, pts, ruecken, breite, dicke, mat="haut", seg=6, rs=FINGER_RINGE):
+    """Finger als Schlauch durch pts (Basis … Spitze); ruecken[i] = Richtung des Fingerrückens an Punkt i.
+    Ringe laufen von der Spitze zur Basis, die Kuppe ist ein Fächer."""
+    k = len(pts)
+    ringe = []
+    for i in reversed(range(k)):
+        if i == 0:
+            ee = norm(sub(pts[1], pts[0]))
+        elif i == k - 1:
+            ee = norm(sub(pts[-1], pts[-2]))
+        else:
+            ee = norm(add(norm(sub(pts[i], pts[i - 1])), norm(sub(pts[i + 1], pts[i]))))
+        r = ruecken[i]
+        uu = norm(sub(r, mul(ee, dot(r, ee))))
+        vv = cross(ee, uu)
+        if dot(cross(uu, vv), ee) > 0:
+            vv = mul(vv, -1.0)
+        fb, fd = rs[i]
+        ringe.append(ring_rahmen(pts[i], uu, vv, seg, dicke * fd, dicke * fd, breite * fb, breite * fb, 2.0,
+                                 versatz=0.5))
+    idx = n.loft(ringe, mat)
+    ee = norm(sub(pts[-1], pts[-2]))
+    n.spitze(idx[0], n.p(add(pts[-1], mul(ee, dicke * rs[-1][1] * 0.9))), mat, oben=False)
+    return idx
+
+
+def finger_kette(n, basis, e0, u0, laengen, winkel, breite, dicke, mat="haut", seg=6, einbettung=0.012):
+    """Finger ab dem Knöchel basis in Richtung e0, Rücken u0. winkel: Krümmung jedes Glieds zur Handfläche
+    (−u0), aufsummiert ab e0 in Grad. Der Schlauch beginnt einbettung tiefer in der Mittelhand."""
+    achse = norm(cross(u0, e0))
+    u0 = norm(sub(u0, mul(e0, dot(u0, e0))))
+
+    def rot(vek, w):
+        return norm(drehen(vek, achse, rad(w)))
+
+    pts = [sub(basis, mul(e0, einbettung)), basis]
+    p = basis
+    for L, w in zip(laengen, winkel):
+        p = add(p, mul(rot(e0, w), L))
+        pts.append(p)
+    w = (0.0,) + tuple(winkel)
+    ruecken = [u0, rot(u0, w[1] / 2)] + [rot(u0, (w[i] + w[i + 1]) / 2) for i in range(1, len(winkel))] \
+        + [rot(u0, w[-1])]
+    return finger_punkte(n, pts, ruecken[:len(pts)], breite, dicke, mat, seg)
+
+
+def hand_fein(K, faust=False, mat="haut", seg=10, finger_seg=6):
+    """Linke Hand für die Ich-Arme: wie hand(), aber jeder Finger mit drei Gliedern. faust=True: Grund-,
+    Mittel- und Endglied legen sich um einen 3-cm-Griff entlang Y durch K.griffpunkt(), der Daumen liegt quer
+    vor Zeige- und Mittelfinger."""
+    n = Netz(glatt=70)
+    d, u, v = K.arm_rahmen()
+    s = K.hand_l / 0.187
+    if K.art == "w":
+        s *= 0.97
+    W = K.handgelenk
+
+    def ort(t, du, dv):
+        """Punkt im Handrahmen: t entlang des Arms (Handmaß), du nach außen (m), dv nach hinten (Handmaß)."""
+        return add(add(add(W, mul(d, t * s)), mul(u, du)), mul(v, dv * s))
+
+    def ring_h(t, a_aus, a_in, f, b, du=0.0, p=2.4):
+        return ring_rahmen(ort(t, du * s, 0.0), u, v, seg, a_aus * s, a_in * s, f * s, b * s, p)
+
+    dicke = 0.0085 * s
+    if not faust:
+        ringe = [ring_h(0.096, 0.012, 0.012, 0.041, 0.039),
+                 ring_h(0.070, 0.015, 0.015, 0.042, 0.040),
+                 ring_h(0.045, 0.016, 0.017, 0.042, 0.040),
+                 ring_h(-0.002, 0.017, 0.016, 0.027, 0.024),
+                 ring_h(-0.030, 0.019, 0.018, 0.027, 0.025)]
+        idx = n.loft(ringe, mat)
+        n.deckel(idx[0], mat, oben=False)
+        for dv, t0, L, br in FINGER_DEF:
+            finger_kette(n, ort(t0 - 0.010, 0.0, dv), d, u, [L * s * a for a in FINGER_GLIEDER], (5.0, 14.0, 22.0),
+                         br * s, dicke, mat, finger_seg)
+        db = ort(0.030, -0.006 * s, -0.026)
+        de = norm(add(add(mul(d, 0.78), mul(v, -0.55)), mul(u, -0.28)))
+        finger_kette(n, db, de, u, [0.066 * s * a for a in (0.40, 0.33, 0.27)], (6.0, 14.0, 24.0),
+                     0.0105 * s, 0.0095 * s, mat, finger_seg)
+        return n
+    # Faust: Mittelhand bis zur Knöchellinie, der Griff steckt zum Teil in der Handfläche
+    G = K.griffpunkt()
+    gt, gu = dot(sub(G, W), d), dot(sub(G, W), u)
+    rw = GRIFF_R + dicke                        # Abstand der Fingerachse von der Griffachse
+    ringe = [ring_h(0.098, 0.011, 0.010, 0.040, 0.036),
+             ring_h(0.088, 0.016, 0.013, 0.043, 0.040),
+             ring_h(0.060, 0.017, 0.016, 0.043, 0.040),
+             ring_h(0.035, 0.017, 0.019, 0.041, 0.037),
+             ring_h(0.000, 0.017, 0.016, 0.027, 0.024),
+             ring_h(-0.030, 0.019, 0.018, 0.027, 0.025)]
+    idx = n.loft(ringe, mat)
+    n.deckel(idx[0], mat, oben=False)
+    for dv, _, L, br in FINGER_DEF:
+        gl = [L * s * a for a in FINGER_GLIEDER]
+        # Grundglied läuft unter dem Griff quer zur Handfläche, Mittelglied an seiner Vorderseite hoch,
+        # Endglied zurück zur Handfläche; die Knöchel stehen am Handrücken etwas vor
+        knoechel = add(add(add(W, mul(d, gt + rw)), mul(u, gu - rw + gl[0] + 0.007 * s)), mul(v, dv * s))
+        finger_kette(n, knoechel, d, u, gl, (90.0, 185.0, 245.0), br * s, dicke, mat, finger_seg)
+    daumen = [ort(0.030, -0.008 * s, -0.022), ort(0.052, -0.030 * s, -0.032), ort(0.070, gu - rw - 0.016 * s, -0.026),
+              ort(0.077, gu - rw - 0.020 * s, -0.010), ort(0.079, gu - rw - 0.019 * s, 0.004)]
+    finger_punkte(n, daumen, [mul(u, -1.0)] * len(daumen), 0.0105 * s, 0.0095 * s, mat, finger_seg)
+    return n
+
+
 # ==============================================================================
 # Schuhe
 # ==============================================================================

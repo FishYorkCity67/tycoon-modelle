@@ -3,6 +3,45 @@
 Neueste Einträge oben. Jeder Eintrag nennt die Dateien und die neuen bzw. geänderten ids.
 Vor jedem Push meldet `python3 pruefen.py` „alles in Ordnung“.
 
+## 2026-12-17 – Punkt 6: Faust- und Ich-Arme
+
+**Neue ids** (52 Modelle, Art `gelenk`)
+
+- `<figur>_faust_l` und `<figur>_faust_r` für alle 24 Menschen, je 212–272 Dreiecke (Grenze 300). Sie
+  stehen in derselben Datei wie die Figur.
+- `spieler1_ich_l`, `spieler1_ich_r`, `spieler1_ich_faust_l`, `spieler1_ich_faust_r` mit 772 bzw. 792
+  Dreiecken (Grenze 1.200), in `models_menschen.json`.
+
+**Geänderte Dateien**
+
+- `models_menschen.json` hat jetzt 100 Modelle, `models_menschen_2.json` 96. Die bestehenden Teile sind
+  unverändert.
+- `scripts/mensch_geo.py`: `hand_fein()`, `finger_kette()`, `finger_punkte()`. Das sind Finger mit drei
+  Gliedern, die sich als Faust einzeln um einen 3-cm-Griff legen.
+- `scripts/mensch_figuren.py`:
+  - `arm_teil(..., fein=True)`: 16 Ecken pro Ring und ein gerippter Ärmelbund (Bündchen).
+  - `arm_variante()`: baut den gestreckten Arm ohne Requisiten.
+- `scripts/modelle_menschen.py`: baut die Varianten.
+- `scripts/spez.py`: `ARM_VARIANTEN`, `ICH_VARIANTEN` und das neue Feld `wie`.
+- `scripts/bau.py` und `scripts/check_models.py`: Arm-Varianten brauchen keinen eigenen Andockpunkt; geprüft
+  wird, dass der Punkt des normalen Arms existiert.
+- `README.md`: Absatz „Faust- und Ich-Arme“ mit der Griffmitte jeder Figur; Modelllisten neu erzeugt.
+- `andockpunkte_menschen.json` und `animationen.json` sind unverändert.
+
+**Was das Spiel wissen muss**
+
+- **Austauschen statt andocken:** Die Varianten ersetzen `arm_l`/`arm_r` am selben Punkt
+  `<figur>_arm_l/_r`. Ursprung, Ruhehaltung und Kleidung sind gleich, also funktionieren die Animationen
+  unverändert.
+- **Griff:** Die Faust umschließt einen 3-cm-Griff entlang Y. Die Griffmitte relativ zum Schultergelenk
+  steht pro Figur in der README; ein Werkzeug (Art `werkzeug`) kommt mit seinem Ursprung dorthin.
+- **Gestreckt:** Die Varianten sind immer gestreckt, auch bei den drei Figuren, deren normaler Arm etwas
+  gebeugt hält (`kunde_eilig` links, `kunde_kritiker` links, `kunde_rentner` rechts).
+- **Ohne Requisiten:** Handy, Aktentasche, Notizblock, Handtasche, Stoffbeutel und Leine fehlen an den
+  Varianten; Uhr und Manschetten bleiben.
+- **Ich-Perspektive:** Die `spieler1_ich_*`-Arme sind für die Kamera aus Kopfhöhe gedacht. Sie haben dieselbe
+  Ruhehaltung wie die normalen Arme; das Spiel bewegt sie selbst ins Bild.
+
 ## 2026-12-17 – Punkt 5: Texturen
 
 **Neue Dateien**

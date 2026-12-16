@@ -886,7 +886,7 @@ class Modell:
             if self.ursprung is None:
                 raise ValueError("%s: Andockteil ohne drehpunkt()/gelenk()" % self.id)
             self.verschieben(-self.ursprung)
-        if art == "gelenk" and self.anker is None:
+        if art == "gelenk" and self.anker is None and not spez.SPEZ.get(self.id, {}).get("wie"):
             raise ValueError("%s: Figurteil ohne gelenk()" % self.id)
         import schoen
         self.mats = schoen.material_tausch(self.id, self.mats)

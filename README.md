@@ -27,8 +27,8 @@ ohne Bilddateien und ohne fremde Modelle. Die Texturen stammen von ambientCG (CC
 | `models_wohnen.json` | Wohnen | 20 | 11.593 | 0,82 MB |
 | `models_fahrzeuge.json` | Fahrzeuge | 7 | 5.296 | 0,42 MB |
 | `models_stadt.json` | Stadt-Baukasten; Wetter und Jahreszeit | 25 | 8.781 | 0,70 MB |
-| `models_menschen.json` | Menschen: Spieler, Kunden, Personal | 72 | 31.331 | 1,38 MB |
-| `models_menschen_2.json` | Menschen: Personal und Passanten | 72 | 31.515 | 1,40 MB |
+| `models_menschen.json` | Menschen: Spieler, Kunden, Personal | 100 | 39.831 | 1,75 MB |
+| `models_menschen_2.json` | Menschen: Personal und Passanten | 96 | 36.855 | 1,63 MB |
 | `models_zubereitung.json` | Zubereitung: Waffelstand, 3D-Druck, Café | 39 | 10.474 | 0,50 MB |
 <!-- /DATEIEN -->
 
@@ -151,6 +151,48 @@ Zeichen.
   2–3 cm in den Rumpf hinein, damit beim Drehen keine Lücke aufgeht. Um Knie, Ellbogen und Taille liegen
   mindestens 4 Ringe für saubere Biegung. Wer etwas trägt (Handy, Aktentasche, Notizblock, Leine), hat es im
   Arm, der es hält; dieser Arm ist gebeugt, der `_hand`-Punkt sitzt an der gebeugten Hand.
+- **Faust- und Ich-Arme** (Punkt 6): zum Austauschen gegen `arm_l`/`arm_r`.
+  - Jede Figur hat `<figur>_faust_l` und `<figur>_faust_r`: der Arm mit geschlossener Faust um einen
+    3-cm-Griff entlang Y.
+  - `spieler1` hat dazu die Ich-Arme `spieler1_ich_l`, `_ich_r`, `_ich_faust_l` und `_ich_faust_r` (höchstens
+    1.200 Dreiecke): einzelne Finger mit drei Gliedern, ein Bündchen am Ärmel, offen oder als Faust.
+  - Gleicher Ursprung im Schultergelenk, gleiche Ruhehaltung, gleiche Kleidung (Uhr und Manschette inklusive)
+    wie der Arm der Figur.
+  - Sie sind immer gestreckt und tragen keine Requisiten.
+  - Sie haben **keinen eigenen Andockpunkt**: Das Spiel setzt sie an den Punkt `<figur>_arm_l/_r`, und die
+    Animationen drehen sie genauso wie den Arm.
+  - Die Griffmitte liegt relativ zum Schultergelenk bei (x, y, z in m; rechts x negativ). Ein Werkzeug (Art
+    `werkzeug`) kommt mit seinem Ursprung genau dorthin.
+  - Bei den meisten Figuren ist das derselbe Punkt wie `_hand_l/_r` minus `_arm_l/_r`. Nur bei `kunde_eilig`
+    (links), `kunde_kritiker` (links) und `kunde_rentner` (rechts) hält der normale Arm etwas mit gebeugtem
+    Ellbogen; dort sitzt `_hand` an der gebeugten Hand.
+
+  | Figur | Griff links − Schulter links |
+  |---|---|
+  | `spieler1` | 0,043, 0,000, -0,628 |
+  | `spieler2` | 0,043, 0,000, -0,627 |
+  | `spieler3` | 0,043, 0,000, -0,631 |
+  | `spieler4` | 0,043, 0,000, -0,631 |
+  | `kunde_normal` | 0,042, 0,000, -0,621 |
+  | `kunde_eilig` | 0,043, 0,000, -0,638 |
+  | `kunde_vip` | 0,040, 0,000, -0,593 |
+  | `kunde_kritiker` | 0,043, 0,000, -0,627 |
+  | `kunde_kind` | 0,026, 0,000, -0,437 |
+  | `kunde_rentner` | 0,041, 0,000, -0,607 |
+  | `verkaeufer` | 0,043, 0,000, -0,632 |
+  | `buero` | 0,043, 0,000, -0,638 |
+  | `arbeiter` | 0,044, 0,000, -0,641 |
+  | `croupier` | 0,040, 0,000, -0,593 |
+  | `tuersteher` | 0,046, 0,000, -0,680 |
+  | `kundin` | 0,039, 0,000, -0,580 |
+  | `kundin_eilig` | 0,039, 0,000, -0,581 |
+  | `verkaeuferin` | 0,038, 0,000, -0,577 |
+  | `buero_frau` | 0,039, 0,000, -0,583 |
+  | `jogger` | 0,039, 0,000, -0,585 |
+  | `teenager` | 0,042, 0,000, -0,613 |
+  | `einkaeuferin` | 0,038, 0,000, -0,576 |
+  | `herr_hut` | 0,042, 0,000, -0,620 |
+  | `studentin` | 0,039, 0,000, -0,584 |
 - **Dreiecke:** bei Figuren gilt die Grenze für die Summe aller Teile (Menschen: 3.000, Kopf mit Haaren
   und Rumpf je 900, jeder Arm und jedes Bein 300).
 - **Hund:** `hund_rumpf`, `hund_kopf` und vier Beine `hund_bein_vl`, `hund_bein_vr`, `hund_bein_hl`,
@@ -625,7 +667,7 @@ Im Verkaufswagen ist über dem Boden 2,15 m Platz, die Verkaufsluke reicht bis 1
 ## Modelle
 
 <!-- MODELLE -->
-383 von 383 Modellen gebaut, zusammen 177.766 Dreiecke.
+435 von 435 Modellen gebaut, zusammen 191.606 Dreiecke.
 
 ### Figuren: Taube (`models.json`)
 
@@ -930,72 +972,100 @@ Figuren zusammen (Summe der Teile, Grenze 1.500):
 | <img src="previews/spieler1_arm_r.png" width="110" alt="spieler1_arm_r"> | **Spieler, Stufe 1 – rechter Arm**<br>`spieler1_arm_r` | 240 / 300 | 0,14 × 0,13 × 0,77 | haut, stoff |
 | <img src="previews/spieler1_bein_l.png" width="110" alt="spieler1_bein_l"> | **Spieler, Stufe 1 – linkes Bein**<br>`spieler1_bein_l` | 294 / 300 | 0,18 × 0,31 × 1,01 | gummi, stoff |
 | <img src="previews/spieler1_bein_r.png" width="110" alt="spieler1_bein_r"> | **Spieler, Stufe 1 – rechtes Bein**<br>`spieler1_bein_r` | 294 / 300 | 0,18 × 0,31 × 1,01 | gummi, stoff |
+| <img src="previews/spieler1_faust_l.png" width="110" alt="spieler1_faust_l"> | **Spieler, Stufe 1 – linker Faustarm**<br>`spieler1_faust_l` | 212 / 300 | 0,14 × 0,12 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler1_arm_l an) | haut, stoff |
+| <img src="previews/spieler1_faust_r.png" width="110" alt="spieler1_faust_r"> | **Spieler, Stufe 1 – rechter Faustarm**<br>`spieler1_faust_r` | 212 / 300 | 0,14 × 0,12 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler1_arm_r an) | haut, stoff |
+| <img src="previews/spieler1_ich_l.png" width="110" alt="spieler1_ich_l"> | **Spieler, Stufe 1 – linker Ich-Arm**<br>`spieler1_ich_l` | 772 / 1200 | 0,15 × 0,13 × 0,78<br>(Ich-Perspektive: einzelne Finger mit drei Gliedern, Bündchen am Ärmel; offene Hand, gestreckt in Ruhehaltung, dockt am Punkt spieler1_arm_l an) | haut, stoff |
+| <img src="previews/spieler1_ich_r.png" width="110" alt="spieler1_ich_r"> | **Spieler, Stufe 1 – rechter Ich-Arm**<br>`spieler1_ich_r` | 772 / 1200 | 0,15 × 0,13 × 0,78<br>(Ich-Perspektive: einzelne Finger mit drei Gliedern, Bündchen am Ärmel; offene Hand, gestreckt in Ruhehaltung, dockt am Punkt spieler1_arm_r an) | haut, stoff |
+| <img src="previews/spieler1_ich_faust_l.png" width="110" alt="spieler1_ich_faust_l"> | **Spieler, Stufe 1 – linker Ich-Arm, Faust**<br>`spieler1_ich_faust_l` | 792 / 1200 | 0,15 × 0,12 × 0,71<br>(Ich-Perspektive: einzelne Finger mit drei Gliedern, Bündchen am Ärmel; Faust um einen 3-cm-Griff entlang Y, gestreckt in Ruhehaltung, dockt am Punkt spieler1_arm_l an) | haut, stoff |
+| <img src="previews/spieler1_ich_faust_r.png" width="110" alt="spieler1_ich_faust_r"> | **Spieler, Stufe 1 – rechter Ich-Arm, Faust**<br>`spieler1_ich_faust_r` | 792 / 1200 | 0,15 × 0,12 × 0,71<br>(Ich-Perspektive: einzelne Finger mit drei Gliedern, Bündchen am Ärmel; Faust um einen 3-cm-Griff entlang Y, gestreckt in Ruhehaltung, dockt am Punkt spieler1_arm_r an) | haut, stoff |
 | <img src="previews/spieler2_kopf.png" width="110" alt="spieler2_kopf"> | **Spieler, Stufe 2 – Kopf**<br>`spieler2_kopf` | 768 / 900 | 0,17 × 0,23 × 0,34 | haare, haut, keramik, plastik |
 | <img src="previews/spieler2_rumpf.png" width="110" alt="spieler2_rumpf"> | **Spieler, Stufe 2 – Rumpf**<br>`spieler2_rumpf` | 666 / 900 | 0,34 × 0,25 × 0,71 | plastik, stoff |
 | <img src="previews/spieler2_arm_l.png" width="110" alt="spieler2_arm_l"> | **Spieler, Stufe 2 – linker Arm**<br>`spieler2_arm_l` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
 | <img src="previews/spieler2_arm_r.png" width="110" alt="spieler2_arm_r"> | **Spieler, Stufe 2 – rechter Arm**<br>`spieler2_arm_r` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
 | <img src="previews/spieler2_bein_l.png" width="110" alt="spieler2_bein_l"> | **Spieler, Stufe 2 – linkes Bein**<br>`spieler2_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, stoff |
 | <img src="previews/spieler2_bein_r.png" width="110" alt="spieler2_bein_r"> | **Spieler, Stufe 2 – rechtes Bein**<br>`spieler2_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, stoff |
+| <img src="previews/spieler2_faust_l.png" width="110" alt="spieler2_faust_l"> | **Spieler, Stufe 2 – linker Faustarm**<br>`spieler2_faust_l` | 228 / 300 | 0,12 × 0,11 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler2_arm_l an) | haut, stoff |
+| <img src="previews/spieler2_faust_r.png" width="110" alt="spieler2_faust_r"> | **Spieler, Stufe 2 – rechter Faustarm**<br>`spieler2_faust_r` | 228 / 300 | 0,12 × 0,11 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler2_arm_r an) | haut, stoff |
 | <img src="previews/spieler3_kopf.png" width="110" alt="spieler3_kopf"> | **Spieler, Stufe 3 – Kopf**<br>`spieler3_kopf` | 768 / 900 | 0,18 × 0,24 × 0,35 | haare, haut, keramik, plastik |
 | <img src="previews/spieler3_rumpf.png" width="110" alt="spieler3_rumpf"> | **Spieler, Stufe 3 – Rumpf**<br>`spieler3_rumpf` | 737 / 900 | 0,35 × 0,25 × 0,72 | leder, plastik, stoff |
 | <img src="previews/spieler3_arm_l.png" width="110" alt="spieler3_arm_l"> | **Spieler, Stufe 3 – linker Arm**<br>`spieler3_arm_l` | 240 / 300 | 0,14 × 0,12 × 0,78 | haut, stoff |
 | <img src="previews/spieler3_arm_r.png" width="110" alt="spieler3_arm_r"> | **Spieler, Stufe 3 – rechter Arm**<br>`spieler3_arm_r` | 240 / 300 | 0,14 × 0,12 × 0,78 | haut, stoff |
 | <img src="previews/spieler3_bein_l.png" width="110" alt="spieler3_bein_l"> | **Spieler, Stufe 3 – linkes Bein**<br>`spieler3_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
 | <img src="previews/spieler3_bein_r.png" width="110" alt="spieler3_bein_r"> | **Spieler, Stufe 3 – rechtes Bein**<br>`spieler3_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
+| <img src="previews/spieler3_faust_l.png" width="110" alt="spieler3_faust_l"> | **Spieler, Stufe 3 – linker Faustarm**<br>`spieler3_faust_l` | 212 / 300 | 0,14 × 0,11 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler3_arm_l an) | haut, stoff |
+| <img src="previews/spieler3_faust_r.png" width="110" alt="spieler3_faust_r"> | **Spieler, Stufe 3 – rechter Faustarm**<br>`spieler3_faust_r` | 212 / 300 | 0,14 × 0,11 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler3_arm_r an) | haut, stoff |
 | <img src="previews/spieler4_kopf.png" width="110" alt="spieler4_kopf"> | **Spieler, Stufe 4 – Kopf**<br>`spieler4_kopf` | 838 / 900 | 0,17 × 0,24 × 0,34 | glas, haare, haut, keramik, plastik |
 | <img src="previews/spieler4_rumpf.png" width="110" alt="spieler4_rumpf"> | **Spieler, Stufe 4 – Rumpf**<br>`spieler4_rumpf` | 865 / 900 | 0,37 × 0,27 × 0,72 | plastik, stoff |
 | <img src="previews/spieler4_arm_l.png" width="110" alt="spieler4_arm_l"> | **Spieler, Stufe 4 – linker Arm**<br>`spieler4_arm_l` | 300 / 300 | 0,14 × 0,13 × 0,78 | gold, haut, stoff |
 | <img src="previews/spieler4_arm_r.png" width="110" alt="spieler4_arm_r"> | **Spieler, Stufe 4 – rechter Arm**<br>`spieler4_arm_r` | 272 / 300 | 0,14 × 0,13 × 0,78 | haut, stoff |
 | <img src="previews/spieler4_bein_l.png" width="110" alt="spieler4_bein_l"> | **Spieler, Stufe 4 – linkes Bein**<br>`spieler4_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
 | <img src="previews/spieler4_bein_r.png" width="110" alt="spieler4_bein_r"> | **Spieler, Stufe 4 – rechtes Bein**<br>`spieler4_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,01 | gummi, leder, stoff |
+| <img src="previews/spieler4_faust_l.png" width="110" alt="spieler4_faust_l"> | **Spieler, Stufe 4 – linker Faustarm**<br>`spieler4_faust_l` | 272 / 300 | 0,14 × 0,12 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler4_arm_l an) | gold, haut, stoff |
+| <img src="previews/spieler4_faust_r.png" width="110" alt="spieler4_faust_r"> | **Spieler, Stufe 4 – rechter Faustarm**<br>`spieler4_faust_r` | 244 / 300 | 0,14 × 0,12 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt spieler4_arm_r an) | haut, stoff |
 | <img src="previews/kunde_normal_kopf.png" width="110" alt="kunde_normal_kopf"> | **Kunde – Kopf**<br>`kunde_normal_kopf` | 768 / 900 | 0,17 × 0,23 × 0,34 | haare, haut, keramik, plastik |
 | <img src="previews/kunde_normal_rumpf.png" width="110" alt="kunde_normal_rumpf"> | **Kunde – Rumpf**<br>`kunde_normal_rumpf` | 600 / 900 | 0,34 × 0,25 × 0,68 | stoff |
 | <img src="previews/kunde_normal_arm_l.png" width="110" alt="kunde_normal_arm_l"> | **Kunde – linker Arm**<br>`kunde_normal_arm_l` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
 | <img src="previews/kunde_normal_arm_r.png" width="110" alt="kunde_normal_arm_r"> | **Kunde – rechter Arm**<br>`kunde_normal_arm_r` | 256 / 300 | 0,12 × 0,12 × 0,77 | haut, stoff |
 | <img src="previews/kunde_normal_bein_l.png" width="110" alt="kunde_normal_bein_l"> | **Kunde – linkes Bein**<br>`kunde_normal_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, stoff |
 | <img src="previews/kunde_normal_bein_r.png" width="110" alt="kunde_normal_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_normal_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, stoff |
+| <img src="previews/kunde_normal_faust_l.png" width="110" alt="kunde_normal_faust_l"> | **Kunde – linker Faustarm**<br>`kunde_normal_faust_l` | 228 / 300 | 0,12 × 0,11 × 0,71<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_normal_arm_l an) | haut, stoff |
+| <img src="previews/kunde_normal_faust_r.png" width="110" alt="kunde_normal_faust_r"> | **Kunde – rechter Faustarm**<br>`kunde_normal_faust_r` | 228 / 300 | 0,12 × 0,11 × 0,71<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_normal_arm_r an) | haut, stoff |
 | <img src="previews/kunde_eilig_kopf.png" width="110" alt="kunde_eilig_kopf"> | **Kunde – Kopf**<br>`kunde_eilig_kopf` | 768 / 900 | 0,18 × 0,24 × 0,35 | haare, haut, keramik, plastik |
 | <img src="previews/kunde_eilig_rumpf.png" width="110" alt="kunde_eilig_rumpf"> | **Kunde – Rumpf**<br>`kunde_eilig_rumpf` | 858 / 900 | 0,37 × 0,27 × 0,73 | stoff |
 | <img src="previews/kunde_eilig_arm_l.png" width="110" alt="kunde_eilig_arm_l"> | **Kunde – linker Arm**<br>`kunde_eilig_arm_l` | 226 / 300 | 0,14 × 0,50 × 0,47 | haut, leuchtend, plastik, stoff |
 | <img src="previews/kunde_eilig_arm_r.png" width="110" alt="kunde_eilig_arm_r"> | **Kunde – rechter Arm**<br>`kunde_eilig_arm_r` | 298 / 300 | 0,18 × 0,41 × 1,04 | haut, leder, metall, stoff |
 | <img src="previews/kunde_eilig_bein_l.png" width="110" alt="kunde_eilig_bein_l"> | **Kunde – linkes Bein**<br>`kunde_eilig_bein_l` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
 | <img src="previews/kunde_eilig_bein_r.png" width="110" alt="kunde_eilig_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_eilig_bein_r` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
+| <img src="previews/kunde_eilig_faust_l.png" width="110" alt="kunde_eilig_faust_l"> | **Kunde – linker Faustarm**<br>`kunde_eilig_faust_l` | 212 / 300 | 0,15 × 0,12 × 0,73<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_eilig_arm_l an) | haut, stoff |
+| <img src="previews/kunde_eilig_faust_r.png" width="110" alt="kunde_eilig_faust_r"> | **Kunde – rechter Faustarm**<br>`kunde_eilig_faust_r` | 212 / 300 | 0,15 × 0,12 × 0,73<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_eilig_arm_r an) | haut, stoff |
 | <img src="previews/kunde_vip_kopf.png" width="110" alt="kunde_vip_kopf"> | **Kundin – Kopf**<br>`kunde_vip_kopf` | 796 / 900 | 0,18 × 0,24 × 0,36 | haare, haut, keramik, plastik |
 | <img src="previews/kunde_vip_rumpf.png" width="110" alt="kunde_vip_rumpf"> | **Kundin – Rumpf**<br>`kunde_vip_rumpf` | 812 / 900 | 0,41 × 0,31 × 0,70 | gold, stoff |
 | <img src="previews/kunde_vip_arm_l.png" width="110" alt="kunde_vip_arm_l"> | **Kundin – linker Arm**<br>`kunde_vip_arm_l` | 240 / 300 | 0,15 × 0,13 × 0,73 | haut, stoff |
 | <img src="previews/kunde_vip_arm_r.png" width="110" alt="kunde_vip_arm_r"> | **Kundin – rechter Arm**<br>`kunde_vip_arm_r` | 240 / 300 | 0,15 × 0,13 × 0,73 | haut, stoff |
 | <img src="previews/kunde_vip_bein_l.png" width="110" alt="kunde_vip_bein_l"> | **Kundin – linkes Bein**<br>`kunde_vip_bein_l` | 278 / 300 | 0,17 × 0,29 × 1,00 | gummi, leder, stoff |
 | <img src="previews/kunde_vip_bein_r.png" width="110" alt="kunde_vip_bein_r"> | **Kundin – rechtes Bein**<br>`kunde_vip_bein_r` | 278 / 300 | 0,17 × 0,29 × 1,00 | gummi, leder, stoff |
+| <img src="previews/kunde_vip_faust_l.png" width="110" alt="kunde_vip_faust_l"> | **Kundin – linker Faustarm**<br>`kunde_vip_faust_l` | 212 / 300 | 0,15 × 0,13 × 0,68<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_vip_arm_l an) | haut, stoff |
+| <img src="previews/kunde_vip_faust_r.png" width="110" alt="kunde_vip_faust_r"> | **Kundin – rechter Faustarm**<br>`kunde_vip_faust_r` | 212 / 300 | 0,15 × 0,13 × 0,68<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_vip_arm_r an) | haut, stoff |
 | <img src="previews/kunde_kritiker_kopf.png" width="110" alt="kunde_kritiker_kopf"> | **Kunde – Kopf**<br>`kunde_kritiker_kopf` | 898 / 900 | 0,17 × 0,23 × 0,34 | haare, haut, keramik, plastik |
 | <img src="previews/kunde_kritiker_rumpf.png" width="110" alt="kunde_kritiker_rumpf"> | **Kunde – Rumpf**<br>`kunde_kritiker_rumpf` | 824 / 900 | 0,36 × 0,27 × 0,71 | stoff |
 | <img src="previews/kunde_kritiker_arm_l.png" width="110" alt="kunde_kritiker_arm_l"> | **Kunde – linker Arm**<br>`kunde_kritiker_arm_l` | 236 / 300 | 0,13 × 0,51 × 0,50 | haut, leder, plastik, stoff |
 | <img src="previews/kunde_kritiker_arm_r.png" width="110" alt="kunde_kritiker_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kritiker_arm_r` | 240 / 300 | 0,14 × 0,13 × 0,77 | haut, stoff |
 | <img src="previews/kunde_kritiker_bein_l.png" width="110" alt="kunde_kritiker_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kritiker_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, leder, stoff |
 | <img src="previews/kunde_kritiker_bein_r.png" width="110" alt="kunde_kritiker_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kritiker_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,00 | gummi, leder, stoff |
+| <img src="previews/kunde_kritiker_faust_l.png" width="110" alt="kunde_kritiker_faust_l"> | **Kunde – linker Faustarm**<br>`kunde_kritiker_faust_l` | 212 / 300 | 0,14 × 0,12 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_kritiker_arm_l an) | haut, stoff |
+| <img src="previews/kunde_kritiker_faust_r.png" width="110" alt="kunde_kritiker_faust_r"> | **Kunde – rechter Faustarm**<br>`kunde_kritiker_faust_r` | 212 / 300 | 0,14 × 0,12 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_kritiker_arm_r an) | haut, stoff |
 | <img src="previews/kunde_kind_kopf.png" width="110" alt="kunde_kind_kopf"> | **Kunde – Kopf**<br>`kunde_kind_kopf` | 768 / 900 | 0,17 × 0,22 × 0,30 | haare, haut, keramik, plastik |
 | <img src="previews/kunde_kind_rumpf.png" width="110" alt="kunde_kind_rumpf"> | **Kunde – Rumpf**<br>`kunde_kind_rumpf` | 568 / 900 | 0,25 × 0,17 × 0,49 | stoff |
 | <img src="previews/kunde_kind_arm_l.png" width="110" alt="kunde_kind_arm_l"> | **Kunde – linker Arm**<br>`kunde_kind_arm_l` | 256 / 300 | 0,083 × 0,088 × 0,557 | haut, stoff |
 | <img src="previews/kunde_kind_arm_r.png" width="110" alt="kunde_kind_arm_r"> | **Kunde – rechter Arm**<br>`kunde_kind_arm_r` | 256 / 300 | 0,083 × 0,088 × 0,557 | haut, stoff |
 | <img src="previews/kunde_kind_bein_l.png" width="110" alt="kunde_kind_bein_l"> | **Kunde – linkes Bein**<br>`kunde_kind_bein_l` | 290 / 300 | 0,13 × 0,22 × 0,70 | gummi, haut, stoff |
 | <img src="previews/kunde_kind_bein_r.png" width="110" alt="kunde_kind_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_kind_bein_r` | 290 / 300 | 0,13 × 0,22 × 0,70 | gummi, haut, stoff |
+| <img src="previews/kunde_kind_faust_l.png" width="110" alt="kunde_kind_faust_l"> | **Kunde – linker Faustarm**<br>`kunde_kind_faust_l` | 228 / 300 | 0,083 × 0,079 × 0,516<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_kind_arm_l an) | haut, stoff |
+| <img src="previews/kunde_kind_faust_r.png" width="110" alt="kunde_kind_faust_r"> | **Kunde – rechter Faustarm**<br>`kunde_kind_faust_r` | 228 / 300 | 0,083 × 0,079 × 0,516<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_kind_arm_r an) | haut, stoff |
 | <img src="previews/kunde_rentner_kopf.png" width="110" alt="kunde_rentner_kopf"> | **Kunde – Kopf**<br>`kunde_rentner_kopf` | 798 / 900 | 0,17 × 0,23 × 0,31 | haare, haut, keramik, metall, plastik |
 | <img src="previews/kunde_rentner_rumpf.png" width="110" alt="kunde_rentner_rumpf"> | **Kunde – Rumpf**<br>`kunde_rentner_rumpf` | 685 / 900 | 0,35 × 0,31 × 0,69 | plastik, stoff |
 | <img src="previews/kunde_rentner_arm_l.png" width="110" alt="kunde_rentner_arm_l"> | **Kunde – linker Arm**<br>`kunde_rentner_arm_l` | 240 / 300 | 0,14 × 0,12 × 0,75 | haut, stoff |
 | <img src="previews/kunde_rentner_arm_r.png" width="110" alt="kunde_rentner_arm_r"> | **Kunde – rechter Arm**<br>`kunde_rentner_arm_r` | 276 / 300 | 0,33 × 0,74 × 0,90 | haut, leder, metall, stoff |
 | <img src="previews/kunde_rentner_bein_l.png" width="110" alt="kunde_rentner_bein_l"> | **Kunde – linkes Bein**<br>`kunde_rentner_bein_l` | 278 / 300 | 0,17 × 0,30 × 0,97 | gummi, leder, stoff |
 | <img src="previews/kunde_rentner_bein_r.png" width="110" alt="kunde_rentner_bein_r"> | **Kunde – rechtes Bein**<br>`kunde_rentner_bein_r` | 278 / 300 | 0,17 × 0,30 × 0,97 | gummi, leder, stoff |
+| <img src="previews/kunde_rentner_faust_l.png" width="110" alt="kunde_rentner_faust_l"> | **Kunde – linker Faustarm**<br>`kunde_rentner_faust_l` | 212 / 300 | 0,14 × 0,11 × 0,69<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_rentner_arm_l an) | haut, stoff |
+| <img src="previews/kunde_rentner_faust_r.png" width="110" alt="kunde_rentner_faust_r"> | **Kunde – rechter Faustarm**<br>`kunde_rentner_faust_r` | 212 / 300 | 0,14 × 0,11 × 0,69<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kunde_rentner_arm_r an) | haut, stoff |
 | <img src="previews/verkaeufer_kopf.png" width="110" alt="verkaeufer_kopf"> | **Mitarbeiter – Kopf**<br>`verkaeufer_kopf` | 824 / 900 | 0,18 × 0,30 × 0,34 | haare, haut, keramik, plastik, stoff |
 | <img src="previews/verkaeufer_rumpf.png" width="110" alt="verkaeufer_rumpf"> | **Mitarbeiter – Rumpf**<br>`verkaeufer_rumpf` | 826 / 900 | 0,35 × 0,26 × 0,89 | stoff |
 | <img src="previews/verkaeufer_arm_l.png" width="110" alt="verkaeufer_arm_l"> | **Mitarbeiter – linker Arm**<br>`verkaeufer_arm_l` | 256 / 300 | 0,12 × 0,12 × 0,78 | haut, stoff |
 | <img src="previews/verkaeufer_arm_r.png" width="110" alt="verkaeufer_arm_r"> | **Mitarbeiter – rechter Arm**<br>`verkaeufer_arm_r` | 256 / 300 | 0,12 × 0,12 × 0,78 | haut, stoff |
 | <img src="previews/verkaeufer_bein_l.png" width="110" alt="verkaeufer_bein_l"> | **Mitarbeiter – linkes Bein**<br>`verkaeufer_bein_l` | 278 / 300 | 0,17 × 0,31 × 1,02 | gummi, stoff |
 | <img src="previews/verkaeufer_bein_r.png" width="110" alt="verkaeufer_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`verkaeufer_bein_r` | 278 / 300 | 0,17 × 0,31 × 1,02 | gummi, stoff |
+| <img src="previews/verkaeufer_faust_l.png" width="110" alt="verkaeufer_faust_l"> | **Mitarbeiter – linker Faustarm**<br>`verkaeufer_faust_l` | 228 / 300 | 0,12 × 0,11 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt verkaeufer_arm_l an) | haut, stoff |
+| <img src="previews/verkaeufer_faust_r.png" width="110" alt="verkaeufer_faust_r"> | **Mitarbeiter – rechter Faustarm**<br>`verkaeufer_faust_r` | 228 / 300 | 0,12 × 0,11 × 0,72<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt verkaeufer_arm_r an) | haut, stoff |
 | <img src="previews/buero_kopf.png" width="110" alt="buero_kopf"> | **Mitarbeiter – Kopf**<br>`buero_kopf` | 768 / 900 | 0,18 × 0,24 × 0,35 | haare, haut, keramik, plastik |
 | <img src="previews/buero_rumpf.png" width="110" alt="buero_rumpf"> | **Mitarbeiter – Rumpf**<br>`buero_rumpf` | 685 / 900 | 0,35 × 0,25 × 0,73 | leder, stoff |
 | <img src="previews/buero_arm_l.png" width="110" alt="buero_arm_l"> | **Mitarbeiter – linker Arm**<br>`buero_arm_l` | 272 / 300 | 0,14 × 0,13 × 0,79 | haut, stoff |
 | <img src="previews/buero_arm_r.png" width="110" alt="buero_arm_r"> | **Mitarbeiter – rechter Arm**<br>`buero_arm_r` | 272 / 300 | 0,14 × 0,13 × 0,79 | haut, stoff |
 | <img src="previews/buero_bein_l.png" width="110" alt="buero_bein_l"> | **Mitarbeiter – linkes Bein**<br>`buero_bein_l` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
 | <img src="previews/buero_bein_r.png" width="110" alt="buero_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`buero_bein_r` | 278 / 300 | 0,17 × 0,32 × 1,02 | gummi, leder, stoff |
+| <img src="previews/buero_faust_l.png" width="110" alt="buero_faust_l"> | **Mitarbeiter – linker Faustarm**<br>`buero_faust_l` | 244 / 300 | 0,14 × 0,12 × 0,73<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt buero_arm_l an) | haut, stoff |
+| <img src="previews/buero_faust_r.png" width="110" alt="buero_faust_r"> | **Mitarbeiter – rechter Faustarm**<br>`buero_faust_r` | 244 / 300 | 0,14 × 0,12 × 0,73<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt buero_arm_r an) | haut, stoff |
 
 Figuren zusammen (Summe der Teile, Grenze 3.000):
 
@@ -1022,72 +1092,96 @@ Figuren zusammen (Summe der Teile, Grenze 3.000):
 | <img src="previews/arbeiter_arm_r.png" width="110" alt="arbeiter_arm_r"> | **Mitarbeiter – rechter Arm**<br>`arbeiter_arm_r` | 272 / 300 | 0,15 × 0,13 × 0,79 | haut, stoff |
 | <img src="previews/arbeiter_bein_l.png" width="110" alt="arbeiter_bein_l"> | **Mitarbeiter – linkes Bein**<br>`arbeiter_bein_l` | 298 / 300 | 0,18 × 0,32 × 1,04 | gummi, leder, stoff |
 | <img src="previews/arbeiter_bein_r.png" width="110" alt="arbeiter_bein_r"> | **Mitarbeiter – rechtes Bein**<br>`arbeiter_bein_r` | 298 / 300 | 0,18 × 0,32 × 1,04 | gummi, leder, stoff |
+| <img src="previews/arbeiter_faust_l.png" width="110" alt="arbeiter_faust_l"> | **Mitarbeiter – linker Faustarm**<br>`arbeiter_faust_l` | 244 / 300 | 0,15 × 0,13 × 0,73<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt arbeiter_arm_l an) | haut, stoff |
+| <img src="previews/arbeiter_faust_r.png" width="110" alt="arbeiter_faust_r"> | **Mitarbeiter – rechter Faustarm**<br>`arbeiter_faust_r` | 244 / 300 | 0,15 × 0,13 × 0,73<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt arbeiter_arm_r an) | haut, stoff |
 | <img src="previews/croupier_kopf.png" width="110" alt="croupier_kopf"> | **Mitarbeiterin – Kopf**<br>`croupier_kopf` | 758 / 900 | 0,16 × 0,25 × 0,35 | haare, haut, keramik, plastik |
 | <img src="previews/croupier_rumpf.png" width="110" alt="croupier_rumpf"> | **Mitarbeiterin – Rumpf**<br>`croupier_rumpf` | 737 / 900 | 0,36 × 0,27 × 0,69 | gold, stoff |
 | <img src="previews/croupier_arm_l.png" width="110" alt="croupier_arm_l"> | **Mitarbeiterin – linker Arm**<br>`croupier_arm_l` | 240 / 300 | 0,12 × 0,11 × 0,73 | haut, stoff |
 | <img src="previews/croupier_arm_r.png" width="110" alt="croupier_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`croupier_arm_r` | 240 / 300 | 0,12 × 0,11 × 0,73 | haut, stoff |
 | <img src="previews/croupier_bein_l.png" width="110" alt="croupier_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`croupier_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,98 | gummi, leder, stoff |
 | <img src="previews/croupier_bein_r.png" width="110" alt="croupier_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`croupier_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,98 | gummi, leder, stoff |
+| <img src="previews/croupier_faust_l.png" width="110" alt="croupier_faust_l"> | **Mitarbeiterin – linker Faustarm**<br>`croupier_faust_l` | 212 / 300 | 0,123 × 0,098 × 0,679<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt croupier_arm_l an) | haut, stoff |
+| <img src="previews/croupier_faust_r.png" width="110" alt="croupier_faust_r"> | **Mitarbeiterin – rechter Faustarm**<br>`croupier_faust_r` | 212 / 300 | 0,123 × 0,098 × 0,679<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt croupier_arm_r an) | haut, stoff |
 | <img src="previews/tuersteher_kopf.png" width="110" alt="tuersteher_kopf"> | **Türsteher – Kopf**<br>`tuersteher_kopf` | 632 / 900 | 0,20 × 0,24 × 0,35 | haare, haut, keramik, plastik |
 | <img src="previews/tuersteher_rumpf.png" width="110" alt="tuersteher_rumpf"> | **Türsteher – Rumpf**<br>`tuersteher_rumpf` | 861 / 900 | 0,45 × 0,30 × 0,78 | plastik, stoff |
 | <img src="previews/tuersteher_arm_l.png" width="110" alt="tuersteher_arm_l"> | **Türsteher – linker Arm**<br>`tuersteher_arm_l` | 272 / 300 | 0,16 × 0,14 × 0,84 | haut, stoff |
 | <img src="previews/tuersteher_arm_r.png" width="110" alt="tuersteher_arm_r"> | **Türsteher – rechter Arm**<br>`tuersteher_arm_r` | 272 / 300 | 0,16 × 0,14 × 0,84 | haut, stoff |
 | <img src="previews/tuersteher_bein_l.png" width="110" alt="tuersteher_bein_l"> | **Türsteher – linkes Bein**<br>`tuersteher_bein_l` | 278 / 300 | 0,20 × 0,34 × 1,09 | gummi, leder, stoff |
 | <img src="previews/tuersteher_bein_r.png" width="110" alt="tuersteher_bein_r"> | **Türsteher – rechtes Bein**<br>`tuersteher_bein_r` | 278 / 300 | 0,20 × 0,34 × 1,09 | gummi, leder, stoff |
+| <img src="previews/tuersteher_faust_l.png" width="110" alt="tuersteher_faust_l"> | **Türsteher – linker Faustarm**<br>`tuersteher_faust_l` | 244 / 300 | 0,16 × 0,14 × 0,78<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt tuersteher_arm_l an) | haut, stoff |
+| <img src="previews/tuersteher_faust_r.png" width="110" alt="tuersteher_faust_r"> | **Türsteher – rechter Faustarm**<br>`tuersteher_faust_r` | 244 / 300 | 0,16 × 0,14 × 0,78<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt tuersteher_arm_r an) | haut, stoff |
 | <img src="previews/kundin_kopf.png" width="110" alt="kundin_kopf"> | **Kundin – Kopf**<br>`kundin_kopf` | 796 / 900 | 0,17 × 0,23 × 0,39 | haare, haut, keramik, plastik |
 | <img src="previews/kundin_rumpf.png" width="110" alt="kundin_rumpf"> | **Kundin – Rumpf**<br>`kundin_rumpf` | 600 / 900 | 0,36 × 0,26 × 0,65 | stoff |
 | <img src="previews/kundin_arm_l.png" width="110" alt="kundin_arm_l"> | **Kundin – linker Arm**<br>`kundin_arm_l` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
 | <img src="previews/kundin_arm_r.png" width="110" alt="kundin_arm_r"> | **Kundin – rechter Arm**<br>`kundin_arm_r` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
 | <img src="previews/kundin_bein_l.png" width="110" alt="kundin_bein_l"> | **Kundin – linkes Bein**<br>`kundin_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,95 | gummi, stoff |
 | <img src="previews/kundin_bein_r.png" width="110" alt="kundin_bein_r"> | **Kundin – rechtes Bein**<br>`kundin_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,95 | gummi, stoff |
+| <img src="previews/kundin_faust_l.png" width="110" alt="kundin_faust_l"> | **Kundin – linker Faustarm**<br>`kundin_faust_l` | 228 / 300 | 0,106 × 0,098 × 0,664<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kundin_arm_l an) | haut, stoff |
+| <img src="previews/kundin_faust_r.png" width="110" alt="kundin_faust_r"> | **Kundin – rechter Faustarm**<br>`kundin_faust_r` | 228 / 300 | 0,106 × 0,098 × 0,664<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kundin_arm_r an) | haut, stoff |
 | <img src="previews/kundin_eilig_kopf.png" width="110" alt="kundin_eilig_kopf"> | **Kundin – Kopf**<br>`kundin_eilig_kopf` | 796 / 900 | 0,17 × 0,23 × 0,32 | haare, haut, keramik, plastik |
 | <img src="previews/kundin_eilig_rumpf.png" width="110" alt="kundin_eilig_rumpf"> | **Kundin – Rumpf**<br>`kundin_eilig_rumpf` | 804 / 900 | 0,37 × 0,27 × 0,66 | stoff |
 | <img src="previews/kundin_eilig_arm_l.png" width="110" alt="kundin_eilig_arm_l"> | **Kundin – linker Arm**<br>`kundin_eilig_arm_l` | 240 / 300 | 0,13 × 0,11 × 0,71 | haut, stoff |
 | <img src="previews/kundin_eilig_arm_r.png" width="110" alt="kundin_eilig_arm_r"> | **Kundin – rechter Arm**<br>`kundin_eilig_arm_r` | 298 / 300 | 0,15 × 0,27 × 0,89 | haut, leder, stoff |
 | <img src="previews/kundin_eilig_bein_l.png" width="110" alt="kundin_eilig_bein_l"> | **Kundin – linkes Bein**<br>`kundin_eilig_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,97 | gummi, leder, stoff |
 | <img src="previews/kundin_eilig_bein_r.png" width="110" alt="kundin_eilig_bein_r"> | **Kundin – rechtes Bein**<br>`kundin_eilig_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,97 | gummi, leder, stoff |
+| <img src="previews/kundin_eilig_faust_l.png" width="110" alt="kundin_eilig_faust_l"> | **Kundin – linker Faustarm**<br>`kundin_eilig_faust_l` | 212 / 300 | 0,13 × 0,10 × 0,67<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kundin_eilig_arm_l an) | haut, stoff |
+| <img src="previews/kundin_eilig_faust_r.png" width="110" alt="kundin_eilig_faust_r"> | **Kundin – rechter Faustarm**<br>`kundin_eilig_faust_r` | 212 / 300 | 0,13 × 0,10 × 0,67<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt kundin_eilig_arm_r an) | haut, stoff |
 | <img src="previews/verkaeuferin_kopf.png" width="110" alt="verkaeuferin_kopf"> | **Mitarbeiterin – Kopf**<br>`verkaeuferin_kopf` | 766 / 900 | 0,16 × 0,27 × 0,31 | haare, haut, keramik, plastik |
 | <img src="previews/verkaeuferin_rumpf.png" width="110" alt="verkaeuferin_rumpf"> | **Mitarbeiterin – Rumpf**<br>`verkaeuferin_rumpf` | 826 / 900 | 0,35 × 0,26 × 0,83 | stoff |
 | <img src="previews/verkaeuferin_arm_l.png" width="110" alt="verkaeuferin_arm_l"> | **Mitarbeiterin – linker Arm**<br>`verkaeuferin_arm_l` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
 | <img src="previews/verkaeuferin_arm_r.png" width="110" alt="verkaeuferin_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`verkaeuferin_arm_r` | 256 / 300 | 0,11 × 0,11 × 0,71 | haut, stoff |
 | <img src="previews/verkaeuferin_bein_l.png" width="110" alt="verkaeuferin_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`verkaeuferin_bein_l` | 278 / 300 | 0,17 × 0,28 × 0,95 | gummi, stoff |
 | <img src="previews/verkaeuferin_bein_r.png" width="110" alt="verkaeuferin_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`verkaeuferin_bein_r` | 278 / 300 | 0,17 × 0,28 × 0,95 | gummi, stoff |
+| <img src="previews/verkaeuferin_faust_l.png" width="110" alt="verkaeuferin_faust_l"> | **Mitarbeiterin – linker Faustarm**<br>`verkaeuferin_faust_l` | 228 / 300 | 0,106 × 0,098 × 0,661<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt verkaeuferin_arm_l an) | haut, stoff |
+| <img src="previews/verkaeuferin_faust_r.png" width="110" alt="verkaeuferin_faust_r"> | **Mitarbeiterin – rechter Faustarm**<br>`verkaeuferin_faust_r` | 228 / 300 | 0,106 × 0,098 × 0,661<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt verkaeuferin_arm_r an) | haut, stoff |
 | <img src="previews/buero_frau_kopf.png" width="110" alt="buero_frau_kopf"> | **Mitarbeiterin – Kopf**<br>`buero_frau_kopf` | 880 / 900 | 0,17 × 0,23 × 0,33 | haare, haut, keramik, plastik |
 | <img src="previews/buero_frau_rumpf.png" width="110" alt="buero_frau_rumpf"> | **Mitarbeiterin – Rumpf**<br>`buero_frau_rumpf` | 660 / 900 | 0,36 × 0,26 × 0,67 | stoff |
 | <img src="previews/buero_frau_arm_l.png" width="110" alt="buero_frau_arm_l"> | **Mitarbeiterin – linker Arm**<br>`buero_frau_arm_l` | 240 / 300 | 0,12 × 0,11 × 0,72 | haut, stoff |
 | <img src="previews/buero_frau_arm_r.png" width="110" alt="buero_frau_arm_r"> | **Mitarbeiterin – rechter Arm**<br>`buero_frau_arm_r` | 240 / 300 | 0,12 × 0,11 × 0,72 | haut, stoff |
 | <img src="previews/buero_frau_bein_l.png" width="110" alt="buero_frau_bein_l"> | **Mitarbeiterin – linkes Bein**<br>`buero_frau_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, leder, stoff |
 | <img src="previews/buero_frau_bein_r.png" width="110" alt="buero_frau_bein_r"> | **Mitarbeiterin – rechtes Bein**<br>`buero_frau_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, leder, stoff |
+| <img src="previews/buero_frau_faust_l.png" width="110" alt="buero_frau_faust_l"> | **Mitarbeiterin – linker Faustarm**<br>`buero_frau_faust_l` | 212 / 300 | 0,119 × 0,094 × 0,667<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt buero_frau_arm_l an) | haut, stoff |
+| <img src="previews/buero_frau_faust_r.png" width="110" alt="buero_frau_faust_r"> | **Mitarbeiterin – rechter Faustarm**<br>`buero_frau_faust_r` | 212 / 300 | 0,119 × 0,094 × 0,667<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt buero_frau_arm_r an) | haut, stoff |
 | <img src="previews/jogger_kopf.png" width="110" alt="jogger_kopf"> | **Passantin – Kopf**<br>`jogger_kopf` | 838 / 900 | 0,17 × 0,26 × 0,31 | haare, haut, keramik, plastik, stoff |
 | <img src="previews/jogger_rumpf.png" width="110" alt="jogger_rumpf"> | **Passantin – Rumpf**<br>`jogger_rumpf` | 600 / 900 | 0,36 × 0,26 × 0,65 | stoff |
 | <img src="previews/jogger_arm_l.png" width="110" alt="jogger_arm_l"> | **Passantin – linker Arm**<br>`jogger_arm_l` | 284 / 300 | 0,11 × 0,11 × 0,72 | haut, plastik, stoff |
 | <img src="previews/jogger_arm_r.png" width="110" alt="jogger_arm_r"> | **Passantin – rechter Arm**<br>`jogger_arm_r` | 256 / 300 | 0,10 × 0,11 × 0,72 | haut, stoff |
 | <img src="previews/jogger_bein_l.png" width="110" alt="jogger_bein_l"> | **Passantin – linkes Bein**<br>`jogger_bein_l` | 278 / 300 | 0,16 × 0,29 × 0,97 | gummi, stoff |
 | <img src="previews/jogger_bein_r.png" width="110" alt="jogger_bein_r"> | **Passantin – rechtes Bein**<br>`jogger_bein_r` | 278 / 300 | 0,16 × 0,29 × 0,97 | gummi, stoff |
+| <img src="previews/jogger_faust_l.png" width="110" alt="jogger_faust_l"> | **Passantin – linker Faustarm**<br>`jogger_faust_l` | 256 / 300 | 0,111 × 0,096 × 0,670<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt jogger_arm_l an) | haut, plastik, stoff |
+| <img src="previews/jogger_faust_r.png" width="110" alt="jogger_faust_r"> | **Passantin – rechter Faustarm**<br>`jogger_faust_r` | 228 / 300 | 0,105 × 0,096 × 0,670<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt jogger_arm_r an) | haut, stoff |
 | <img src="previews/teenager_kopf.png" width="110" alt="teenager_kopf"> | **Passant – Kopf**<br>`teenager_kopf` | 884 / 900 | 0,21 × 0,23 × 0,35 | haare, haut, keramik, plastik |
 | <img src="previews/teenager_rumpf.png" width="110" alt="teenager_rumpf"> | **Passant – Rumpf**<br>`teenager_rumpf` | 804 / 900 | 0,34 × 0,27 × 0,71 | plastik, stoff |
 | <img src="previews/teenager_arm_l.png" width="110" alt="teenager_arm_l"> | **Passant – linker Arm**<br>`teenager_arm_l` | 240 / 300 | 0,14 × 0,12 × 0,76 | haut, stoff |
 | <img src="previews/teenager_arm_r.png" width="110" alt="teenager_arm_r"> | **Passant – rechter Arm**<br>`teenager_arm_r` | 240 / 300 | 0,14 × 0,12 × 0,76 | haut, stoff |
 | <img src="previews/teenager_bein_l.png" width="110" alt="teenager_bein_l"> | **Passant – linkes Bein**<br>`teenager_bein_l` | 278 / 300 | 0,17 × 0,30 × 0,99 | gummi, stoff |
 | <img src="previews/teenager_bein_r.png" width="110" alt="teenager_bein_r"> | **Passant – rechtes Bein**<br>`teenager_bein_r` | 278 / 300 | 0,17 × 0,30 × 0,99 | gummi, stoff |
+| <img src="previews/teenager_faust_l.png" width="110" alt="teenager_faust_l"> | **Passant – linker Faustarm**<br>`teenager_faust_l` | 212 / 300 | 0,14 × 0,12 × 0,70<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt teenager_arm_l an) | haut, stoff |
+| <img src="previews/teenager_faust_r.png" width="110" alt="teenager_faust_r"> | **Passant – rechter Faustarm**<br>`teenager_faust_r` | 212 / 300 | 0,14 × 0,12 × 0,70<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt teenager_arm_r an) | haut, stoff |
 | <img src="previews/einkaeuferin_kopf.png" width="110" alt="einkaeuferin_kopf"> | **Passantin – Kopf**<br>`einkaeuferin_kopf` | 764 / 900 | 0,18 × 0,22 × 0,34 | haare, haut, keramik, plastik |
 | <img src="previews/einkaeuferin_rumpf.png" width="110" alt="einkaeuferin_rumpf"> | **Passantin – Rumpf**<br>`einkaeuferin_rumpf` | 653 / 900 | 0,37 × 0,27 × 0,64 | plastik, stoff |
 | <img src="previews/einkaeuferin_arm_l.png" width="110" alt="einkaeuferin_arm_l"> | **Passantin – linker Arm**<br>`einkaeuferin_arm_l` | 240 / 300 | 0,13 × 0,11 × 0,71 | haut, stoff |
 | <img src="previews/einkaeuferin_arm_r.png" width="110" alt="einkaeuferin_arm_r"> | **Passantin – rechter Arm**<br>`einkaeuferin_arm_r` | 296 / 300 | 0,18 × 0,36 × 1,16 | haut, pflanze, stoff |
 | <img src="previews/einkaeuferin_bein_l.png" width="110" alt="einkaeuferin_bein_l"> | **Passantin – linkes Bein**<br>`einkaeuferin_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,94 | gummi, leder, stoff |
 | <img src="previews/einkaeuferin_bein_r.png" width="110" alt="einkaeuferin_bein_r"> | **Passantin – rechtes Bein**<br>`einkaeuferin_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,94 | gummi, leder, stoff |
+| <img src="previews/einkaeuferin_faust_l.png" width="110" alt="einkaeuferin_faust_l"> | **Passantin – linker Faustarm**<br>`einkaeuferin_faust_l` | 212 / 300 | 0,13 × 0,10 × 0,66<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt einkaeuferin_arm_l an) | haut, stoff |
+| <img src="previews/einkaeuferin_faust_r.png" width="110" alt="einkaeuferin_faust_r"> | **Passantin – rechter Faustarm**<br>`einkaeuferin_faust_r` | 212 / 300 | 0,13 × 0,10 × 0,66<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt einkaeuferin_arm_r an) | haut, stoff |
 | <img src="previews/herr_hut_kopf.png" width="110" alt="herr_hut_kopf"> | **Passant – Kopf**<br>`herr_hut_kopf` | 900 / 900 | 0,29 × 0,34 × 0,35 | haare, haut, keramik, plastik, stoff |
 | <img src="previews/herr_hut_rumpf.png" width="110" alt="herr_hut_rumpf"> | **Passant – Rumpf**<br>`herr_hut_rumpf` | 770 / 900 | 0,37 × 0,29 × 0,71 | plastik, stoff |
 | <img src="previews/herr_hut_arm_l.png" width="110" alt="herr_hut_arm_l"> | **Passant – linker Arm**<br>`herr_hut_arm_l` | 240 / 300 | 0,15 × 0,13 × 0,76 | haut, stoff |
 | <img src="previews/herr_hut_arm_r.png" width="110" alt="herr_hut_arm_r"> | **Passant – rechter Arm**<br>`herr_hut_arm_r` | 240 / 300 | 0,15 × 0,13 × 0,76 | haut, stoff |
 | <img src="previews/herr_hut_bein_l.png" width="110" alt="herr_hut_bein_l"> | **Passant – linkes Bein**<br>`herr_hut_bein_l` | 278 / 300 | 0,17 × 0,31 × 0,99 | gummi, leder, stoff |
 | <img src="previews/herr_hut_bein_r.png" width="110" alt="herr_hut_bein_r"> | **Passant – rechtes Bein**<br>`herr_hut_bein_r` | 278 / 300 | 0,17 × 0,31 × 0,99 | gummi, leder, stoff |
+| <img src="previews/herr_hut_faust_l.png" width="110" alt="herr_hut_faust_l"> | **Passant – linker Faustarm**<br>`herr_hut_faust_l` | 212 / 300 | 0,15 × 0,13 × 0,71<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt herr_hut_arm_l an) | haut, stoff |
+| <img src="previews/herr_hut_faust_r.png" width="110" alt="herr_hut_faust_r"> | **Passant – rechter Faustarm**<br>`herr_hut_faust_r` | 212 / 300 | 0,15 × 0,13 × 0,71<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt herr_hut_arm_r an) | haut, stoff |
 | <img src="previews/studentin_kopf.png" width="110" alt="studentin_kopf"> | **Passantin – Kopf**<br>`studentin_kopf` | 796 / 900 | 0,18 × 0,24 × 0,38 | haare, haut, keramik, plastik |
 | <img src="previews/studentin_rumpf.png" width="110" alt="studentin_rumpf"> | **Passantin – Rumpf**<br>`studentin_rumpf` | 864 / 900 | 0,36 × 0,41 × 0,65 | stoff |
 | <img src="previews/studentin_arm_l.png" width="110" alt="studentin_arm_l"> | **Passantin – linker Arm**<br>`studentin_arm_l` | 240 / 300 | 0,13 × 0,11 × 0,72 | haut, stoff |
 | <img src="previews/studentin_arm_r.png" width="110" alt="studentin_arm_r"> | **Passantin – rechter Arm**<br>`studentin_arm_r` | 240 / 300 | 0,13 × 0,11 × 0,72 | haut, stoff |
 | <img src="previews/studentin_bein_l.png" width="110" alt="studentin_bein_l"> | **Passantin – linkes Bein**<br>`studentin_bein_l` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, stoff |
 | <img src="previews/studentin_bein_r.png" width="110" alt="studentin_bein_r"> | **Passantin – rechtes Bein**<br>`studentin_bein_r` | 278 / 300 | 0,17 × 0,29 × 0,96 | gummi, stoff |
+| <img src="previews/studentin_faust_l.png" width="110" alt="studentin_faust_l"> | **Passantin – linker Faustarm**<br>`studentin_faust_l` | 212 / 300 | 0,13 × 0,10 × 0,67<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt studentin_arm_l an) | haut, stoff |
+| <img src="previews/studentin_faust_r.png" width="110" alt="studentin_faust_r"> | **Passantin – rechter Faustarm**<br>`studentin_faust_r` | 212 / 300 | 0,13 × 0,10 × 0,67<br>(Faust um einen 3-cm-Griff entlang Y (Griffmitte = Griffpunkt der Figur), gestreckt in Ruhehaltung, ohne Requisiten; dockt am Punkt studentin_arm_r an) | haut, stoff |
 
 Figuren zusammen (Summe der Teile, Grenze 3.000):
 

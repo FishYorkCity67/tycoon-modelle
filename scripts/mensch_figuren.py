@@ -197,10 +197,23 @@ def rumpf_teil(K, c):
 # ==============================================================================
 
 
-def arm_teil(K, c, faust=False, extra=None):
-    """Linker Arm (für rechts spiegeln). c["oben"]["aermel"]: lang, kurz, ohne, gekrempelt."""
+def arm_teil(K, c, faust=False, extra=None, fein=False):
+    """Linker Arm (für rechts spiegeln). c["oben"]["aermel"]: lang, kurz, ohne, gekrempelt.
+    fein=True (Ich-Arme): 16 statt 8 Ecken pro Ring, Bündchen mit Rippen am langen Ärmel, Hand mit
+    dreigliedrigen Fingern (mensch_geo.hand_fein)."""
     o = c["oben"]
     sc = K.sc
+    seg = 16 if fein else g.ARM_SEG
+
+    class _G:                                   # g.arm_ring mit der Ringgröße dieses Arms, sonst wie g
+        def __getattr__(self, name):
+            return getattr(g, name)
+
+        @staticmethod
+        def arm_ring(K_, t, **kw):
+            kw.setdefault("seg", seg)
+            return g.arm_ring(K_, t, **kw)
+    gg = _G()
     typ = o["typ"]
     aermel = o.get("aermel", "lang")
     zug = o.get("zug_arm", OBEN_ZUG.get(typ, 0.008) * 0.75) * sc
@@ -222,16 +235,29 @@ def arm_teil(K, c, faust=False, extra=None):
         ringe = []
         mats = []
         t_m = t_hg - 0.014 * sc
-        rin = g.arm_ring(K, t_m, zug=0.0035 * sc)
-        rout = g.arm_ring(K, t_m, zug=zug + 0.010 * sc, min_r=0.030 * sc)
-        ringe += [rin, rout]
-        mats += [am, am]
+        rin = gg.arm_ring(K, t_m, zug=0.0035 * sc)
+        if fein:
+            # Bündchen: runde Kante, gerippter Bund (8 Rippen), darüber bauscht der Ärmel
+            def rippen(phi, x, y):
+                k = 1.0 + 0.045 * math.cos(8 * phi)
+                return x * k, y * k
+            zc = 0.0075 * sc
+            ringe += [rin, gg.arm_ring(K, t_m - 0.003 * sc, zug=zc + 0.002 * sc),
+                      gg.arm_ring(K, t_m - 0.010 * sc, zug=zc + 0.003 * sc, mod=rippen),
+                      gg.arm_ring(K, t_m - 0.042 * sc, zug=zc + 0.003 * sc, mod=rippen),
+                      gg.arm_ring(K, t_m - 0.050 * sc, zug=zc + 0.001 * sc),
+                      gg.arm_ring(K, t_m - 0.066 * sc, zug=zug + 0.012 * sc)]
+            mats += [am] * 6
+        else:
+            rout = gg.arm_ring(K, t_m, zug=zug + 0.010 * sc, min_r=0.030 * sc)
+            ringe += [rin, rout]
+            mats += [am, am]
         stellen = [(t_e + 0.050 * sc, 0.003, None),
                    (t_e + 0.018 * sc, 0.0, falten(1.0)), (t_e - 0.018 * sc, 0.0, falten(-0.6)),
                    (t_e - 0.050 * sc, 0.0, None), (0.120 * sc, 0.001, None),
                    (0.000, 0.0, None), (-0.030 * sc, -0.004, None)]
         for t, zz, mod in stellen:
-            ringe.append(g.arm_ring(K, t, zug=zug + zz * sc, mod=mod, p=o.get("arm_p", 2.2)))
+            ringe.append(gg.arm_ring(K, t, zug=zug + zz * sc, mod=mod, p=o.get("arm_p", 2.2)))
             mats.append(am)
         idx = n.loft(ringe, mats[:-1])
         n.deckel(idx[0], am, oben=False)
@@ -250,14 +276,14 @@ def arm_teil(K, c, faust=False, extra=None):
         if t_saum is not None:
             haut_st = [(t, m) for t, m in haut_st if t > t_saum + 0.012 * sc]
             haut_st.append((t_saum - 0.025 * sc, None))
-            ringe = [g.arm_ring(K, t) for t, _ in haut_st]
+            ringe = [gg.arm_ring(K, t) for t, _ in haut_st]
             idx = n.loft(ringe, "haut")      # offen: unten steckt die Hand, oben steckt er im Ärmel
             # Ärmel
             dick = 0.016 * sc if aermel == "gekrempelt" else 0.006 * sc
-            ar = [g.arm_ring(K, t_saum, zug=0.002 * sc), g.arm_ring(K, t_saum, zug=zug + dick)]
+            ar = [gg.arm_ring(K, t_saum, zug=0.002 * sc), gg.arm_ring(K, t_saum, zug=zug + dick)]
             ms = [am, am]
             if aermel == "gekrempelt":
-                ar.append(g.arm_ring(K, t_saum - 0.045 * sc, zug=zug + dick))
+                ar.append(gg.arm_ring(K, t_saum - 0.045 * sc, zug=zug + dick))
                 ms.append(am)
                 st = [(t_e - 0.018 * sc, 0.0), (t_e - 0.050 * sc, 0.0), (0.140 * sc, 0.0), (0.050 * sc, 0.002),
                       (0.0, 0.0)]
@@ -266,7 +292,7 @@ def arm_teil(K, c, faust=False, extra=None):
             st.append((-0.030 * sc, -0.004))
             for t, zz in st:
                 if t < t_saum - 0.05 * sc:
-                    ar.append(g.arm_ring(K, t, zug=zug + zz * sc))
+                    ar.append(gg.arm_ring(K, t, zug=zug + zz * sc))
                     ms.append(am)
             idx2 = n.loft(ar, ms[:-1])
             n.deckel(idx2[0], am, oben=False)
@@ -274,12 +300,12 @@ def arm_teil(K, c, faust=False, extra=None):
             n.spitze(idx2[-1], top, am, oben=True)
         else:
             haut_st += [(0.140 * sc, None), (0.050 * sc, None), (0.0, None), (-0.030 * sc, None)]
-            ringe = [g.arm_ring(K, t) for t, _ in haut_st]
+            ringe = [gg.arm_ring(K, t) for t, _ in haut_st]
             idx = n.loft(ringe, "haut")      # unten offen: dort steckt die Hand
             top = n.p(add(g.arm_achse(K, -0.048 * sc), (-0.012 * sc, 0.0, 0.0)))
             n.spitze(idx[-1], top, "haut", oben=True)
     netze = [n]
-    h = g.hand(K, faust=faust)
+    h = g.hand_fein(K, faust=faust) if fein else g.hand(K, faust=faust)
     netze.append(h)
     for fn in (extra or []):
         r = fn(K, c)
@@ -601,6 +627,30 @@ def arm_beugen(netze, K, grad):
             return p
         return g.drehen(p, achse, rad(grad) * w, E)
     return [n.abgebildet(fn) for n in netze], fn
+
+
+# Arm-Extras, die zur Kleidung gehören und auch an den Faust- und Ich-Armen bleiben (Requisiten wie Handy,
+# Aktentasche, Leine fallen dort weg; das Spiel gibt der Faust ein Werkzeug in die Hand)
+KLEIDUNG_EXTRAS = ("manschette", "uhr")
+
+
+def arm_variante(fig, seite, faust=True, fein=False):
+    """Faust- oder Ich-Arm: gestreckt in Ruhehaltung wie der Arm der Figur (gleiches Schultergelenk), gleiche
+    Kleidung, ohne Requisiten und ohne Beugung. Gibt (Netze, Gelenk, Griffpunkt, Farben) zurück; der
+    Griffpunkt ist die Mitte der Faust im Raum der stehenden Figur."""
+    c = figur_daten(fig)
+    K = g.Koerper(**c["koerper"])
+    farben = dict(FARBEN_STANDARD)
+    farben.update(c["farben"])
+    extra = [fn for fn in c.get("arm_extra_" + seite, []) if fn.__qualname__.split(".")[0] in KLEIDUNG_EXTRAS]
+    netze = arm_teil(K, c, faust=faust, extra=extra, fein=fein)
+    gp = K.griffpunkt()
+    gelenk = K.schulter
+    if seite == "r":
+        netze = [n.gespiegelt() for n in netze]
+        gp = (-gp[0], gp[1], gp[2])
+        gelenk = (-gelenk[0], gelenk[1], gelenk[2])
+    return netze, gelenk, gp, farben
 
 
 def figur(fig):
