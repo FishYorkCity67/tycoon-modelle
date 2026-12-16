@@ -3,6 +3,56 @@
 Neueste Einträge oben. Jeder Eintrag nennt die Dateien und die neuen bzw. geänderten ids.
 Vor jedem Push meldet `python3 pruefen.py` „alles in Ordnung“.
 
+## 2026-12-16 – Punkt 2: Animationen
+
+**Neue Dateien**
+
+- `animationen.json`: 19 Animationen mit 230 KB, nur Gelenkdrehungen. Das Format steht in der README unter
+  „Animationen“.
+- `QUELLEN.md`: Herkunft und Lizenz. Die Animationen sind selbst animiert, ohne Mocap und ohne Mixamo.
+- `scripts/anim_geo.py`: Gelenkrechnung in reinem Python. Es enthält das Rig aus den Punkten von
+  `kunde_normal`, Vorwärtskinematik, 2-Gelenk-IK, Bodenkontakt mit Abrollen, Gangarten und alle 19
+  Bewegungen.
+- `scripts/animationen.py`: baut in Blender das Rig `rig_menschen` (Collection „Animationen“) und eine
+  Aktion `anim_<name>` pro Animation. Danach liest es jede Aktion Bild für Bild nach der Formel der Vorgabe
+  aus und schreibt `animationen.json`. Die Abweichung zur Python-Rechnung liegt unter 0,2° (Rundung auf 4
+  Stellen); mit `-- vorschau` rendert es Kontrollbilder.
+
+**Geänderte Dateien**
+
+- `README.md`: neue Abschnitte „Animationen“ und „Neu bauen“; die Tabelle „Außerdem“ ist erweitert.
+- `pruefen.py`: hat sich nicht geändert und prüft `animationen.json` jetzt mit.
+- `blender/tycoon_modelle.blend`: enthält jetzt das Rig und 19 Aktionen.
+- Modelle, ids und Andockpunkte sind unverändert.
+
+**Animationen** (S = Schleife, E = einmal)
+
+- Ganzkörper:
+  - `stehen` (S), `warten` (S)
+  - `gehen` (S, 1,40 m/s), `gehen_langsam` (S, 0,95 m/s), `gehen_eilig` (S, 1,90 m/s), `rennen` (S, 3,80 m/s)
+  - `springen` (E), `sitzen` (S), `tippen` (S), `jubeln` (E)
+- Nur Oberkörper:
+  - `winken`, `telefonieren`, `ruehren`, `streuen` (S)
+  - `giessen`, `reichen`, `nehmen`, `bezahlen` (E)
+- Nur Arme: `tragen` (S)
+
+**Was das Spiel wissen muss**
+
+- **Gleiche Werte für alle Figuren:** Die Quaternionen gelten relativ zur Ruhelage. Das Spiel dreht um die
+  Gelenkpunkte der jeweiligen Figur aus `andockpunkte_menschen.json`. `becken_pos` und `schritt_m` werden
+  mit Hüfthöhe der Figur / 0,9307 skaliert.
+- **Gewichte für Rumpf, Arm und Bein:** Jeder Rumpf, Arm und jedes Bein ist ein einzelnes Modell und wird
+  an Taille, Ellbogen bzw. Knie im Shader zwischen zwei Knochen übergeblendet (±7 / ±3,5 / ±4 cm, siehe
+  README).
+- **Fehlende Kanäle:** Bei Oberkörper- und Arm-Animationen kommen die fehlenden Kanäle aus der laufenden
+  Grundanimation.
+- **Gang-Schleifen:** Bild 0 ist der Fersenauftritt links, und der Standfuß rutscht höchstens 2 mm. Das
+  Spiel bewegt die Figur mit `schritt_m · fps / Bilder` m/s.
+- **Sitzen:** Ursprung am Boden unter der Mitte der Hüftgelenke, Stuhl mit 46 cm Sitzhöhe, Hüftgelenke
+  8,8 cm über der Sitzfläche. `tippen` sitzt genauso, mit den Händen auf einer Tastatur bei 0,775 m.
+- **Telefonieren:** Das Handy ist in der rechten Hand. Im Modell trägt `kunde_eilig` sein Handy links; für
+  diese Animation hängt das Spiel ein eigenes Handy an `_hand_r`.
+
 ## 2026-12-16 – Punkt 1: Menschen neu gebaut
 
 **Neue Dateien**

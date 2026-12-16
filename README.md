@@ -36,6 +36,8 @@ Außerdem:
 |---|---|
 | `andockpunkte.json` | wo bewegliche und wechselbare Teile an ihrem Rahmen sitzen (Türen, Deckel, Räder, Tiergelenke) |
 | `andockpunkte_menschen.json` | Gelenke und Punkte der Menschen (14 pro Figur, siehe unten) |
+| `animationen.json` | 19 Animationen für alle Menschen, nur Gelenkdrehungen (siehe „Animationen“) |
+| `QUELLEN.md` | Herkunft und Lizenz von allem, was nicht Modell für Modell hier gebaut ist |
 | `pruefen.py` | prüft alle Dateien gegen alle Regeln, ohne Blender: `python3 pruefen.py` |
 | `AENDERUNGEN.md` | was sich wann geändert hat (Dateien, neue und geänderte ids) |
 | `models/<id>.json` | jedes Modell einzeln, gleiches Format wie die großen Dateien |
@@ -1097,6 +1099,108 @@ Figuren zusammen (Summe der Teile, Grenze 3.000):
 - `studentin` – Passantin: Studentin mit Rucksack: 2.696 Dreiecke (Grenze 3.000)
 <!-- /MODELLE -->
 
+## Animationen
+
+`animationen.json` enthält 19 Animationen, die für alle 24 Menschen gelten. Sie bestehen nur aus
+Gelenkdrehungen und wurden per Skript in Blender selbst animiert (`scripts/anim_geo.py` rechnet,
+`scripts/animationen.py` baut Rig und Aktionen und exportiert). Mocap-Daten wurden nicht verwendet.
+
+```
+{"version": 1, "spiel": "tycoon", "huefte_hoehe_m": 0.9307,
+ "animationen": {"gehen": {"fps": 30, "schleife": true, "schritt_m": 1.4,
+   "kanaele": {"becken_pos": [[x, y, z], …], "becken": [[w, x, y, z], …], "taille": […], …}}}}
+```
+
+**Rig:** `rig_menschen` liegt in der Blender-Datei (Collection „Animationen“), mit einer Aktion
+`anim_<name>` pro Animation. Die Armature sitzt im Ursprung, ohne Drehung, Maßstab 1. Die Knochen heißen wie
+die Kanäle; ihre Köpfe liegen auf den Punkten von `kunde_normal`:
+
+| Kanal | Eltern | Gelenkpunkt |
+|---|---|---|
+| `becken` | – | `_rumpf` |
+| `taille` | becken | `_taille` |
+| `hals` | taille | `_kopf` |
+| `schulter_l`, `schulter_r` | taille | `_arm_l`, `_arm_r` |
+| `ellbogen_l`, `ellbogen_r` | schulter | `_ellbogen_l`, `_ellbogen_r` |
+| `huefte_l`, `huefte_r` | becken | `_bein_l`, `_bein_r` |
+| `knie_l`, `knie_r` | huefte | `_knie_l`, `_knie_r` |
+
+**Werte**
+
+- Es gibt einen Eintrag pro Bild, und alle Kanäle einer Animation sind gleich lang.
+- Quaternionen sind `[w, x, y, z]` in Blender-Achsen und gelten relativ zur Ruhelage im Raum des Elternknochens:
+  `D = pb.matrix @ pb.bone.matrix_local.inverted()`, `L = D_eltern⁻¹ · D` (beim Becken `L = D`),
+  `q = L.to_quaternion()`.
+- `becken_pos = D_becken · kopf_becken − kopf_becken` ist in Metern angegeben.
+- Alle Werte haben 4 Nachkommastellen. Aufeinanderfolgende Quaternionen liegen in derselben Hemisphäre, man
+  kann also direkt zwischen ihnen interpolieren.
+
+**Zusammensetzen:** Pro Bild wird die Kette von oben nach unten gerechnet:
+`D_becken = T(becken_pos) · R(q_becken um P_rumpf)` und `D_kind = D_eltern · R(q_kind um P_kind)`.
+Dabei ist R(q um P) die Drehung um den Gelenkpunkt P der jeweiligen Figur in Ruhelage (aus
+`andockpunkte_menschen.json`). Weil q relativ zur Ruhelage gilt, passen dieselben Werte auf alle Figuren.
+`becken_pos` und `schritt_m` skaliert man mit Hüfthöhe der Figur / `huefte_hoehe_m`; die Hüfthöhe ist z von
+`<figur>_rumpf`, beim Kind also etwa 0,66.
+
+**Welches Teil folgt welchem Knochen** (so ist auch die Vorschau in Blender gewichtet):
+
+- `kopf` folgt `hals`.
+- `rumpf` folgt unterhalb von `_taille` dem Becken und darüber der Taille. Zwischen beiden wird über ±7 cm
+  in der Höhe weich übergeblendet.
+- `arm_l` folgt `schulter_l`, ab `_ellbogen_l` dann `ellbogen_l`. Übergeblendet wird über ±3,5 cm entlang
+  der Achse Schulter → Ellbogen.
+- `bein_l` folgt `huefte_l`, ab `_knie_l` dann `knie_l`. Übergeblendet wird über ±4 cm entlang der Achse
+  Hüfte → Knie.
+- Die rechten Arme und Beine gehen genauso. Die Ringe für saubere Biegung sind in den Modellen.
+- Die Überblendung ist weich: `w = 3u² − 2u³` mit `u = (Abstand + Breite) / (2 · Breite)`, auf 0–1 begrenzt.
+
+**Regeln**
+
+- **Fortbewegung:** Die Animation bleibt am Ort; das Becken bewegt sich nur auf und ab und zur Seite. Das
+  Spiel schiebt die Figur pro Schleifendurchlauf (zwei Schritte) um `schritt_m` vorwärts, also mit
+  `schritt_m · fps / Bilder` m/s.
+- **Gang-Schleifen:** Sie beginnen mit dem Fersenauftritt links, und das letzte Bild ist keine Kopie des
+  ersten. Der Standfuß rollt über Ferse und Ballen ab und rutscht dabei höchstens 2 mm. Das Schwungbein
+  bleibt mindestens 12 mm über dem Boden, beim Rennen 30 mm.
+- **Knie und Ellbogen** drehen nur um X. Knie beugen nach hinten (x ≥ 0), Ellbogen nach vorn (x ≤ 0).
+- **Fehlende Kanäle:** Animationen für den Oberkörper haben nur ihre eigenen Kanäle. Alle übrigen nimmt das
+  Spiel aus der laufenden Grundanimation (`stehen`, `gehen` …). `tragen` enthält nur die Arme und passt
+  damit auf jede Gangart. Die Handziele der Oberkörper-Animationen hängen an der Taille und wandern mit dem
+  Oberkörper mit.
+
+Hand- und Fußpositionen unten gelten in Metern im Raum der Figur (Ursprung zwischen den Füßen, Blick −Y,
+links +X) für `kunde_normal`. Für andere Figuren skaliert man sie mit der Größe.
+
+| Name | Art | Bilder × fps | Kanäle | Was passiert |
+|---|---|---|---|---|
+| `stehen` | Schleife | 100 × 20 (5 s) | alle | ruhiges Stehen: das Gewicht pendelt leicht, der Kopf schaut umher |
+| `warten` | Schleife | 120 × 20 (6 s) | alle | Gewicht auf dem rechten Bein, schaut nach links und rechts, Blick auf die Uhr am linken Handgelenk (3,3–3,9 s) |
+| `gehen` | Schleife | 30 × 30 | alle | 1,40 m/s, `schritt_m` 1,40 |
+| `gehen_langsam` | Schleife | 38 × 30 | alle | 0,95 m/s, `schritt_m` 1,203 |
+| `gehen_eilig` | Schleife | 26 × 30 | alle | 1,90 m/s, `schritt_m` 1,647, Oberkörper leicht vorgeneigt |
+| `rennen` | Schleife | 21 × 30 | alle | 3,80 m/s, `schritt_m` 2,66, mit Flugphase |
+| `springen` | einmal | 34 × 30 (1,1 s) | alle | Sprung aus dem Stand: Ausholen, Absprung bei 0,47 s, höchster Punkt bei 0,62 s (Becken +27 cm), Landung bei 0,77 s |
+| `sitzen` | Schleife | 80 × 20 (4 s) | alle | sitzt auf einem Stuhl mit 46 cm Sitzhöhe (Details unten) |
+| `tippen` | Schleife | 60 × 20 (3 s) | alle | sitzt wie bei `sitzen` und tippt mit beiden Händen bei (±0,125, −0,44, 0,775), also für einen Schreibtisch mit ~0,75 m Höhe; kurze Pause bei 2,1–2,6 s |
+| `winken` | Schleife | 36 × 30 | taille, hals, rechter Arm | winkt mit der rechten Hand über Kopfhöhe |
+| `telefonieren` | Schleife | 80 × 20 (4 s) | taille, hals, rechter Arm | Handy in der rechten Hand am rechten Ohr (Handpunkt bei (−0,14, −0,01, 1,575)), Ellbogen vorn-unten |
+| `tragen` | Schleife | 32 × 30 | nur Arme | hält eine Kiste vor dem Bauch; die Handpunkte liegen bei (±0,205, −0,27, 1,08), die Kiste ist also etwa 35 cm breit |
+| `ruehren` | Schleife | 30 × 30 (1 s pro Runde) | taille, hals, beide Arme | linke Hand hält die Schüssel bei (0,13, −0,31, 1,00), rechte Hand rührt im Kreis (Mitte (−0,01, −0,34, 1,06), Radius ~5 cm) |
+| `giessen` | einmal | 46 × 30 (1,5 s) | taille, hals, rechter Arm | hebt mit rechts eine Kanne oder Flasche und gießt bei 0,6–1,0 s, Hand dabei bei (−0,01, −0,47, 1,02) |
+| `streuen` | Schleife | 40 × 30 | taille, hals, rechter Arm | schüttelt mit rechts einen Streuer über (−0,03, −0,40, 1,08) |
+| `reichen` | einmal | 37 × 30 (1,2 s) | taille, hals, rechter Arm | gibt etwas mit rechts nach vorn; die Hand ist bei 0,45–0,78 s an (−0,02, −0,52, 1,17) |
+| `nehmen` | einmal | 37 × 30 (1,2 s) | taille, hals, rechter Arm | greift bei 0,40–0,56 s nach (−0,03, −0,51, 1,05) und zieht die Hand zum Körper |
+| `bezahlen` | einmal | 67 × 30 (2,2 s) | taille, hals, rechter Arm | greift bei 0,45–0,68 s in die rechte Hosentasche und reicht bei 1,15–1,6 s Geld oder Karte nach vorn an (−0,02, −0,49, 1,08) |
+| `jubeln` | einmal | 58 × 30 (1,9 s) | alle | kleiner Hüpfer (Füße bis 8 cm hoch) mit beiden Armen nach oben, danach zweimal Fäuste hoch |
+
+**Sitzen** (`sitzen` und `tippen`):
+
+- Die Hüftgelenke liegen bei (±0,087, 0, 0,548), also 8,8 cm über der Sitzfläche eines 46 cm hohen Stuhls.
+- Die Oberschenkel liegen fast waagerecht; die Knie sind bei y = −0,41.
+- Die Füße stehen flach, etwa 0,43 m vor ihrer Ruhestelle.
+- Den Stuhl stellt man so, dass seine Sitzfläche unter den Hüftgelenken liegt. Das Gesäß reicht ~12 cm hinter
+  y = 0, die Sitzflächenmitte liegt also etwa bei y = −0,08.
+
 ## Annahmen
 
 - **Höhe:** `pos` darf höchstens 6 m vom Ursprung entfernt sein. Gebäude sind darum Stockwerk-Stücke zum
@@ -1119,6 +1223,7 @@ Blender 5.2, alles per Skript:
 blender -b blender/tycoon_modelle.blend --python scripts/run.py -- auftrag.json
 python scripts/check_models.py
 python scripts/readme.py
+blender -b blender/tycoon_modelle.blend --python scripts/animationen.py
 python3 pruefen.py
 ```
 
@@ -1130,4 +1235,7 @@ zusammengesetzte Figuren und Fahrzeuge). `pruefen.py` prüft unabhängig davon a
 Blender und ohne `scripts/`; vor jedem Push muss es „alles in Ordnung“ melden. Die Menschen entstehen aus
 `scripts/mensch_geo.py` (Körper, Kopf, Hände, Haare), `scripts/mensch_figuren.py` (Kleidung, die 24 Figuren)
 und `scripts/mensch_extras.py` (Kragen, Taschen, Brillen, Hüte …), alles reines Python;
-`scripts/modelle_menschen.py` baut daraus die Blender-Modelle.
+`scripts/modelle_menschen.py` baut daraus die Blender-Modelle. `scripts/animationen.py` baut das Rig und die
+Aktionen aus `scripts/anim_geo.py` (Gelenkrechnung, Bodenkontakt, Gangarten, alle Bewegungen in reinem
+Python) und schreibt `animationen.json`; mit `-- vorschau <ordner> [namen]` rendert es `kunde_normal` in den
+Animationen zur Kontrolle.
